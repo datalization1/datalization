@@ -237,6 +237,10 @@ class Command(BaseCommand):
         if opts["bezirk_zofingen"]:
             qs = qs.filter(town__in=BEZIRK_ZOFINGEN)
 
+        # Disqualifizierte überspringen: 'Kein Interesse' (z. B. Filialen/Zweig-
+        # niederlassungen grosser Firmen mit eigener Konzern-IT) und bestehende Kunden.
+        qs = qs.exclude(status__in=["no_interest", "customer"])
+
         # Lokal bereits versendete überspringen (funktioniert ohne Odoo).
         qs = qs.filter(letter_sent_at__isnull=True)
 
