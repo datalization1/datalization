@@ -30,10 +30,16 @@ in Nav, Footer, Briefkopf oder Signatur verwenden.
 | `datalization-mark-dark-1024.png` | schwarz | transparent | Auf hellem Grund (z. B. Odoo-Dokumentenlogo) |
 | `datalization-mark-white.svg` / `-white-1024.png` | weiss | transparent | Auf dunklem Grund |
 
-### Horizontale Wortmarke — Standard für Dokumente
+### Horizontale Wortmarke für Dokumente
 | Datei | Marke | Hintergrund | Einsatz |
 |---|---|---|---|
-| `datalization-horizontal.svg` / `.png` | schwarz | transparent | **Briefkopf, Odoo-Offerten/-Rechnungen.** Gewohnte Brief-Wortmarke: kräftige „d"-Marke + Schriftzug ganz schwarz, nur EIN oranger Punkt (keine orangen i-Punkte). Das Inter-Lockup war zu unruhig für Briefe (01.12.2026 zurückgesetzt). |
+| `datalization-logo-odoo.png` | schwarz | transparent | **Briefkopf (verbindlich).** Gerundete Wortmarke, „d"-Marke mit orangem Punkt oben rechts, Schriftzug ganz schwarz. Das ist das Referenzdesign aus „Brief (Datalization).pdf" – `generate_letters` nutzt genau diese Datei (`_LOGO`). |
+| `datalization-horizontal.svg` / `.png` | schwarz | transparent | Alternative Horizontal-Wortmarke (kantiger). Aktuell NICHT im Briefkopf. |
+
+> Historie Briefkopf-Logo: Inter-Lockup (orange i-Punkte) war zu unruhig →
+> kurz auf `datalization-horizontal` zurück → am 01.12.2026 auf das Referenz-/
+> Odoo-Logo `datalization-logo-odoo.png` festgelegt, damit der Brief exakt wie
+> die gewohnte Vorlage aussieht.
 
 ### Wortmarken-Lockups mit Kachel (Alternativen, Vektor)
 `datalization-lockup-inter.svg` · `-poppins.svg` · `-quicksand.svg`

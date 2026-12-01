@@ -61,7 +61,7 @@ def _data_uri(path, mime):
 
 # Offizielle Briefvorlage (= Odoo-Erstkontakt-Brief 1:1): Logo links, Slogan
 # rechts, Empfänger rechts (Fensterkuvert), Inter-Schrift, Blocksatz.
-_LOGO = _data_uri(os.path.join(settings.BASE_DIR, "brand", "datalization-horizontal.png"), "image/png")
+_LOGO = _data_uri(os.path.join(settings.BASE_DIR, "brand", "datalization-logo-odoo.png"), "image/png")
 _INTER = _data_uri(os.path.join(settings.BASE_DIR, "web", "static", "v2", "fonts", "inter-latin.woff2"), "font/woff2")
 _FONT_FACE = (f"@font-face{{font-family:'Inter';font-style:normal;font-weight:100 900;"
               f"font-display:swap;src:url({_INTER}) format('woff2');}}" if _INTER else "")
