@@ -33,7 +33,7 @@ in Nav, Footer, Briefkopf oder Signatur verwenden.
 ### Horizontale Wortmarke — Standard für Dokumente
 | Datei | Marke | Hintergrund | Einsatz |
 |---|---|---|---|
-| `datalization-horizontal.svg` / `.png` | schwarz | transparent | **Briefkopf, Odoo-Offerten/-Rechnungen.** Inter, tilelos. |
+| `datalization-horizontal.svg` / `.png` | schwarz | transparent | **Briefkopf, Odoo-Offerten/-Rechnungen.** Gewohnte Brief-Wortmarke: kräftige „d"-Marke + Schriftzug ganz schwarz, nur EIN oranger Punkt (keine orangen i-Punkte). Das Inter-Lockup war zu unruhig für Briefe (01.12.2026 zurückgesetzt). |
 
 ### Wortmarken-Lockups mit Kachel (Alternativen, Vektor)
 `datalization-lockup-inter.svg` · `-poppins.svg` · `-quicksand.svg`
