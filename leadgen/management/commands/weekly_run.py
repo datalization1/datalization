@@ -39,15 +39,17 @@ DEFAULT_DIGEST = "info@datalization.ch"
 
 # Gespeicherte Arbeits-Filter (siehe odoo_sales_views) für die Digest-Zahlen.
 DATA_TEAM = 1
+# Pipeline „Neugründer" – Phasen-IDs (statt Tags, seit 01.12.2026):
+STAGE_NEU, STAGE_CANDIDATE, STAGE_SENT = 1, 7, 8
 SNAPSHOT = {
-    "📬 Brief-Kandidaten offen": [["team_id", "=", DATA_TEAM], ["email_from", "=", False],
-                                  ["street", "!=", False], ["tag_ids", "not in", 7]],
+    "📬 Briefkandidaten offen": [["team_id", "=", DATA_TEAM], ["email_from", "=", False],
+                                 ["street", "!=", False],
+                                 ["stage_id", "in", [STAGE_NEU, STAGE_CANDIDATE]]],
     "✉️ Mail-Kandidaten offen": [["team_id", "=", DATA_TEAM], ["email_from", "!=", False],
-                                 ["tag_ids", "not in", 6], ["stage_id", "=", 1]],
+                                 ["stage_id", "=", STAGE_NEU]],
+    "📮 Brief versendet (Phase)": [["team_id", "=", DATA_TEAM], ["stage_id", "=", STAGE_SENT]],
     "⏰ Nachfass fällig": [["team_id", "=", DATA_TEAM],
                           ["activity_state", "in", ["today", "overdue"]]],
-    "🆕 Neu & unberührt": [["team_id", "=", DATA_TEAM], ["stage_id", "=", 1],
-                          ["tag_ids", "not in", [6, 8, 7]], ["activity_ids", "=", False]],
 }
 
 
@@ -320,7 +322,8 @@ class Command(BaseCommand):
         ]
         if not o["no_odoo"]:
             lines += [
-                "→ Danach in Odoo Filter '📬 Brief-Kandidaten' die Charge als 'Brief versendet' markieren.",
+                "→ Danach die Charge in Odoo in die Phase 'Brief versendet' ziehen "
+                "(Sendedatum landet in der Lead-Chronik, Anruf-Aktivität +10 Tage).",
                 "",
                 "Deine Tagesliste: Odoo → Aktivitäten (Filter '⏰ Nachfass fällig').",
             ]

@@ -35,9 +35,14 @@ from django.utils import timezone
 from leadgen import odoo_crm
 from leadgen.models import NewCompany
 
-SENT_TAG = "Brief versendet"
-CAND_TAG = "Brief-Kandidat"            # markiert die vorbereitete Brief-Charge
-BRIEF_ACTIVITY = "Brief"              # mail.activity.type
+# Odoo-Pipeline „Neugründer" – Phasen statt Tags (seit 01.12.2026):
+STAGE_CANDIDATE = "Briefkandidat"        # frische Firmen aus der Verkaufsregion
+STAGE_SENT = "Brief versendet"           # Brief raus; Sendedatum in die Lead-Chronik
+CALL_ACTIVITY = "Telefonischer Kontakt"  # mail.activity.type für den Nachfass-Anruf
+CALL_DELAY_DAYS = 10                      # Anruf ~10 Tage nach Versand
+# Phasen, die „bereits kontaktiert/weiter" bedeuten → aus der Briefauswahl ausschliessen
+STAGES_CONTACTED = ["Brief versendet", "Telefonischer Kontakt", "Interesse",
+                    "Offerte", "Gewonnen"]
 CRM_LEAD_MODEL_ID = 2655
 LEGAL_RANK = [("aktien", 3), ("gmbh", 2), ("kollektiv", 2)]  # Rest = 1
 
@@ -180,50 +185,67 @@ class Command(BaseCommand):
         pub = r.publication_date.toordinal() if hasattr(r.publication_date, "toordinal") else 0
         return (has_phone, legal, bezirk, pub)
 
-    def _tag_candidates(self, client, records, activity_days):
-        """Taggt die erzeugten Firmen mit 'Brief-Kandidat' und legt je eine
-        'Brief'-Nachfass-Aktivität an (idempotent: keine doppelten Aktivitäten)."""
+    @staticmethod
+    def _stage_id(client, name):
+        f = client._execute("crm.stage", "search", [["name", "=", name]], limit=1)
+        return f[0] if f else None
+
+    def _set_candidate_stage(self, client, records):
+        """Setzt die erzeugten Firmen auf Phase 'Briefkandidat' – aber nur, wenn sie
+        noch in 'Neu' bzw. ohne Phase stehen (fortgeschrittene Leads bleiben unberührt)."""
+        sid = self._stage_id(client, STAGE_CANDIDATE)
+        neu = self._stage_id(client, "Neu")
         ids = [r.odoo_lead_id for r in records if r.odoo_lead_id]
-        if not ids:
-            self.stdout.write(self.style.WARNING(
-                "Keine der erzeugten Firmen hat eine Odoo-Lead-ID – nichts getaggt."))
+        if not (sid and ids):
             return
-
-        cand_tag = client.tag_id(CAND_TAG)
-        client._execute("crm.lead", "write", ids, {"tag_ids": [(4, cand_tag)]})
-
-        at = client._execute("mail.activity.type", "search",
-                             [["name", "=", BRIEF_ACTIVITY]], limit=1)
-        act_type = at[0] if at else client._execute(
-            "mail.activity.type", "create", {"name": BRIEF_ACTIVITY})
-
-        deadline = (timezone.localdate() + timedelta(days=activity_days)).isoformat()
-        created = 0
-        for r in records:
-            lead_id = r.odoo_lead_id
-            if not lead_id:
-                continue
-            exists = client._execute("mail.activity", "search",
-                                     [["res_model", "=", "crm.lead"],
-                                      ["res_id", "=", lead_id],
-                                      ["activity_type_id", "=", act_type]], limit=1)
-            if exists:
-                continue
-            client._execute("mail.activity", "create", {
-                "activity_type_id": act_type,
-                "res_model_id": CRM_LEAD_MODEL_ID,
-                "res_id": lead_id,
-                "user_id": client.uid,
-                "date_deadline": deadline,
-                "summary": "Erstkontakt-Brief – nachfassen",
-                "note": f"Neugründung {r.town}. Erstkontakt-Brief erzeugt (Stapel-PDF), "
-                        f"versenden und danach telefonisch nachfassen"
-                        f"{' (' + r.phone + ')' if r.phone else ''}.",
-            })
-            created += 1
+        move = [lid for lid in ids
+                if (client._execute("crm.lead", "read", [lid], fields=["stage_id"])[0]["stage_id"]
+                    or [None])[0] in (neu, None)]
+        if move:
+            client._execute("crm.lead", "write", move, {"stage_id": sid})
         self.stdout.write(self.style.SUCCESS(
-            f"{len(ids)} Firmen in Odoo mit '{CAND_TAG}' getaggt, "
-            f"{created} Nachfass-Aktivität(en) angelegt (fällig {deadline})."))
+            f"{len(move)} Firmen in Odoo auf Phase '{STAGE_CANDIDATE}' gesetzt."))
+
+    def _mark_sent_odoo(self, client, records, when):
+        """Verschiebt die Firmen auf Phase 'Brief versendet', schreibt das Sendedatum
+        in die Lead-Chronik (KEIN Tag) und legt je einen Nachfass-Anruf
+        (+CALL_DELAY_DAYS Tage) als Aktivität an (idempotent)."""
+        sid = self._stage_id(client, STAGE_SENT)
+        ids = [r.odoo_lead_id for r in records if r.odoo_lead_id]
+        if not (sid and ids):
+            self.stdout.write(self.style.WARNING("Keine Odoo-Lead-IDs – Odoo nicht aktualisiert."))
+            return
+        client._execute("crm.lead", "write", ids, {"stage_id": sid})
+        at = client._execute("mail.activity.type", "search", [["name", "=", CALL_ACTIVITY]], limit=1)
+        act_type = at[0] if at else client._execute(
+            "mail.activity.type", "create", {"name": CALL_ACTIVITY})
+        deadline = (when + timedelta(days=CALL_DELAY_DAYS)).isoformat()
+        datum = when.strftime("%d.%m.%Y")
+        for r in records:
+            lid = r.odoo_lead_id
+            if not lid:
+                continue
+            client._execute("crm.lead", "message_post", [lid],
+                            body=f"📬 Brief versendet am {datum}",
+                            message_type="comment", subtype_xmlid="mail.mt_note")
+            exists = client._execute("mail.activity", "search",
+                                     [["res_model", "=", "crm.lead"], ["res_id", "=", lid],
+                                      ["activity_type_id", "=", act_type]], limit=1)
+            if not exists:
+                client._execute("mail.activity", "create", {
+                    "activity_type_id": act_type,
+                    "res_model_id": CRM_LEAD_MODEL_ID,
+                    "res_id": lid,
+                    "user_id": client.uid,
+                    "date_deadline": deadline,
+                    "summary": "Telefonisch nachfassen",
+                    "note": f"Erstkontakt-Brief an {r.name} ({r.town}) versendet am {datum}. "
+                            f"Jetzt telefonisch nachfassen"
+                            f"{' (' + r.phone + ')' if r.phone else ''}.",
+                })
+        self.stdout.write(self.style.SUCCESS(
+            f"{len(ids)} Firmen → Phase '{STAGE_SENT}', Sendedatum in Chronik, "
+            f"Anruf-Aktivität fällig {deadline}."))
 
     def handle(self, *args, **opts):
         qs = (NewCompany.objects
@@ -244,18 +266,19 @@ class Command(BaseCommand):
         # Lokal bereits versendete überspringen (funktioniert ohne Odoo).
         qs = qs.filter(letter_sent_at__isnull=True)
 
-        # Zusätzlich: bereits versendete (Odoo-Tag 'Brief versendet') überspringen
+        # Zusätzlich: in Odoo bereits kontaktierte Leads (Phase ≥ 'Brief versendet')
+        # überspringen.
         client = None
-        sent_tag = None
         if odoo_crm.enabled():
             client = odoo_crm.OdooClient()
-            sent_tag = client.tag_id(SENT_TAG)
-            sent_ids = client._execute("crm.lead", "search_read",
-                                       [["tag_ids", "in", sent_tag]], fields=["id"])
-            sent = {x["id"] for x in sent_ids}
-            if sent:
-                qs = qs.exclude(odoo_lead_id__in=sent)
-                self.stdout.write(f"{len(sent)} bereits mit '{SENT_TAG}' getaggt → übersprungen.")
+            stage_ids = client._execute("crm.stage", "search", [["name", "in", STAGES_CONTACTED]])
+            if stage_ids:
+                done = client._execute("crm.lead", "search_read",
+                                       [["stage_id", "in", stage_ids]], fields=["id"])
+                done_ids = {x["id"] for x in done}
+                if done_ids:
+                    qs = qs.exclude(odoo_lead_id__in=done_ids)
+                    self.stdout.write(f"{len(done_ids)} bereits kontaktiert (Phase) → übersprungen.")
 
         records = sorted(qs, key=self._rank, reverse=True)[:opts["limit"]]
         if not records:
@@ -271,17 +294,14 @@ class Command(BaseCommand):
             tel = f"☎ {r.phone}" if r.phone else "(kein Tel.)"
             self.stdout.write(f"  • {r.name[:40]:40} {r.town:14} {r.legal_form[:18]:18} {tel}")
 
+        # Versand in Odoo nachführen: Phase 'Brief versendet' + Sendedatum in die
+        # Chronik + Nachfass-Anruf-Aktivität (+10 Tage).
         if opts["mark"] and client:
-            ids = [r.odoo_lead_id for r in records if r.odoo_lead_id]
-            if ids:
-                client._execute("crm.lead", "write", ids, {"tag_ids": [(4, sent_tag)]})
-                self.stdout.write(self.style.SUCCESS(
-                    f"{len(ids)} Firmen in Odoo mit '{SENT_TAG}' getaggt."))
+            self._mark_sent_odoo(client, records, today)
 
-        # Vorbereitete Charge in Odoo markieren: Tag 'Brief-Kandidat' + Nachfass-
-        # Aktivität auf genau den erzeugten Firmen (so bleiben PDF und Odoo synchron).
-        if client and not opts["no_tag"]:
-            self._tag_candidates(client, records, opts["activity_days"])
+        # Sonst: erzeugte Charge als 'Briefkandidat' in die Pipeline setzen.
+        elif client and not opts["no_tag"]:
+            self._set_candidate_stage(client, records)
 
         html = (f"<!DOCTYPE html><html lang='de'><head><meta charset='utf-8'>"
                 f"<title>Serienbrief Neugründungen</title><style>{PAGE_CSS}</style></head>"
