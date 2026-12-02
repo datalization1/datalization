@@ -22,18 +22,49 @@ def enabled():
     return all(_config())
 
 
-class OdooClient:
-    """Dünner XML-RPC-Wrapper; authentifiziert einmal pro Instanz."""
+class _TimeoutTransport(xmlrpc.client.Transport):
+    def __init__(self, timeout=None, **kw):
+        super().__init__(**kw)
+        self._timeout = timeout
 
-    def __init__(self):
+    def make_connection(self, host):
+        conn = super().make_connection(host)
+        if self._timeout is not None:
+            conn.timeout = self._timeout
+        return conn
+
+
+class _TimeoutSafeTransport(xmlrpc.client.SafeTransport):
+    def __init__(self, timeout=None, **kw):
+        super().__init__(**kw)
+        self._timeout = timeout
+
+    def make_connection(self, host):
+        conn = super().make_connection(host)
+        if self._timeout is not None:
+            conn.timeout = self._timeout
+        return conn
+
+
+class OdooClient:
+    """Dünner XML-RPC-Wrapper; authentifiziert einmal pro Instanz.
+
+    `timeout` (Sekunden) begrenzt jeden API-Call – wichtig für synchrone Aufrufe
+    aus einem Web-Request (öffentliches Formular darf nie an Odoo hängen bleiben).
+    """
+
+    def __init__(self, timeout=None):
         self.url, self.db, self.user, self.key = _config()
         if not all((self.url, self.db, self.user, self.key)):
             raise RuntimeError("Odoo ist nicht konfiguriert (ODOO_URL/DB/USERNAME/API_KEY).")
-        common = xmlrpc.client.ServerProxy(f"{self.url}/xmlrpc/2/common", allow_none=True)
+        tcls = _TimeoutSafeTransport if self.url.startswith("https") else _TimeoutTransport
+        common = xmlrpc.client.ServerProxy(f"{self.url}/xmlrpc/2/common", allow_none=True,
+                                           transport=tcls(timeout=timeout))
         self.uid = common.authenticate(self.db, self.user, self.key, {})
         if not self.uid:
             raise RuntimeError("Odoo-Authentifizierung fehlgeschlagen (Login/API-Key prüfen).")
-        self.models = xmlrpc.client.ServerProxy(f"{self.url}/xmlrpc/2/object", allow_none=True)
+        self.models = xmlrpc.client.ServerProxy(f"{self.url}/xmlrpc/2/object", allow_none=True,
+                                                transport=tcls(timeout=timeout))
         self._country_ch = None
         self._tags = {}
         self._teams = {}

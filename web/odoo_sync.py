@@ -44,7 +44,8 @@ def push_contact(msg):
         return msg.odoo_lead_id
     if not odoo_crm.enabled():
         return None
-    client = odoo_crm.OdooClient()
+    # Kurzes Timeout: ein langsames/abwesendes Odoo darf das Formular nicht blockieren.
+    client = odoo_crm.OdooClient(timeout=6)
     lead_id = client._execute("crm.lead", "create", _lead_values(msg))
     msg.odoo_lead_id = lead_id
     msg.odoo_synced_at = timezone.now()
