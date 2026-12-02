@@ -489,6 +489,16 @@ def contact(request):
                 except Exception:
                     pass
 
+                # ---------- Direkt ins Odoo-CRM ----------
+                # Anfrage landet sofort als Chance im Team „Datalization – Neu-Akquise".
+                # Fehler hier dürfen die Anfrage NICHT abbrechen – sie ist gespeichert
+                # und gemailt; nicht gepushte holt `push_unsynced_contacts` nach.
+                try:
+                    from web.odoo_sync import push_contact
+                    push_contact(msg)
+                except Exception:
+                    pass
+
             # Erfolgsmeldung Richtung Browser
             success_text = (
                 "Danke! Wir melden uns in Kürze."

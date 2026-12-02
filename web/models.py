@@ -112,6 +112,11 @@ class ContactMessage(models.Model):
 
     handled = models.BooleanField(_("Processed"), default=False)
 
+    # Direkt-Push ins Odoo-CRM (Website-Anfrage → crm.lead). Für Nachverfolgung
+    # und Retry, falls Odoo beim Absenden nicht erreichbar war.
+    odoo_lead_id = models.IntegerField(_("Odoo lead id"), null=True, blank=True)
+    odoo_synced_at = models.DateTimeField(_("Odoo synced at"), null=True, blank=True)
+
     class Meta:
         ordering = ["-created"]
         verbose_name = _("Contact message")
