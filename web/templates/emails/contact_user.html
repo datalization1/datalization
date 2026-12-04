@@ -1,17 +1,15 @@
-<!DOCTYPE html>
-<html lang="{{ msg.language|default:'de' }}">
-  <body style="font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color:#111;">
-    <p>Hallo {{ msg.first_name }},</p>
+{% extends "emails/_base_ci.html" %}
+{% block content %}
+<p style="margin:0 0 16px;">Hallo {{ msg.first_name }},</p>
 
-    <p>vielen Dank für Ihre Anfrage bei <strong>datalization</strong>.
-       Wir melden uns in Kürze mit weiteren Informationen.</p>
+<p style="margin:0 0 16px;">vielen Dank f&uuml;r Ihre Anfrage bei <strong>Datalization</strong>.
+Wir haben sie erhalten und melden uns in K&uuml;rze bei Ihnen.</p>
 
-    <p><strong>Ihre Nachricht:</strong></p>
-    <p style="white-space: pre-line;">{{ msg.message }}</p>
+<p style="margin:0 0 6px; font-weight:600;">Ihre Nachricht</p>
+<p style="margin:0 0 20px; white-space:pre-line; background:#F5F2EC; border-left:3px solid #F48B2D;
+          border-radius:8px; padding:12px 14px; color:#333;">{{ msg.message }}</p>
 
-    <p style="margin-top:24px;">
-      Beste Grüsse<br>
-      <strong>datalization</strong>
-    </p>
-  </body>
-</html>
+<p style="margin:22px 0 0;">Freundliche Gr&uuml;sse<br>
+<strong>Tihomir Danesic</strong><br>
+<span style="color:#6C6860;">Inhaber &middot; Datalization</span></p>
+{% endblock %}
