@@ -121,9 +121,26 @@
             if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
           });
         }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
-        document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+        document.querySelectorAll('.reveal, .reveal-group').forEach(function (el) { io.observe(el); });
       } else {
-        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+        document.querySelectorAll('.reveal, .reveal-group').forEach(function (el) { el.classList.add('in'); });
+      }
+
+      // Hero: weicher Lichtkegel folgt dem Mauszeiger (nur Maus/Trackpad)
+      var hero = document.querySelector('.hero');
+      if (hero && !reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        var raf = 0, mx = 0, my = 0;
+        hero.addEventListener('pointermove', function (e) {
+          var r = hero.getBoundingClientRect();
+          mx = e.clientX - r.left; my = e.clientY - r.top;
+          if (!raf) raf = requestAnimationFrame(function () {
+            hero.style.setProperty('--mx', mx + 'px');
+            hero.style.setProperty('--my', my + 'px');
+            raf = 0;
+          });
+          hero.classList.add('is-lit');
+        });
+        hero.addEventListener('pointerleave', function () { hero.classList.remove('is-lit'); });
       }
 
       // Jahr im Footer

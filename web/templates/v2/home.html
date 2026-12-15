@@ -33,16 +33,23 @@
       <path class="fl" style="animation-delay: .45s, 1.9s" d="M150 212 L 392 212"></path>
       <path class="fl" style="animation-delay: .6s, 1.9s" d="M150 296 C 280 296, 300 212, 392 212"></path>
       <path class="fl" style="animation-delay: .75s, 1.9s" d="M150 380 C 290 380, 300 212, 392 212"></path>
-      <g class="chip"><rect x="0.5" y="22.5" width="149" height="43" rx="12"></rect><text x="20" y="49">{% trans "Offerten" %}</text></g>
-      <g class="chip"><rect x="0.5" y="106.5" width="149" height="43" rx="12"></rect><text x="20" y="133">{% trans "Rechnungen" %}</text></g>
-      <g class="chip"><rect x="0.5" y="190.5" width="149" height="43" rx="12"></rect><text x="20" y="217">{% trans "Lager" %}</text></g>
-      <g class="chip"><rect x="0.5" y="274.5" width="149" height="43" rx="12"></rect><text x="20" y="301">{% trans "Buchhaltung" %}</text></g>
-      <g class="chip"><rect x="0.5" y="358.5" width="149" height="43" rx="12"></rect><text x="20" y="385">{% trans "Excel-Listen" %}</text></g>
+      {# Datenpakete: laufen nach dem Intro endlos von den Quellen ins System #}
+      <path class="pk" pathLength="100" style="--d: 2.3s" d="M150 44 C 290 44, 300 212, 392 212"></path>
+      <path class="pk" pathLength="100" style="--d: 3.9s" d="M150 128 C 280 128, 300 212, 392 212"></path>
+      <path class="pk" pathLength="100" style="--d: 2.9s" d="M150 212 L 392 212"></path>
+      <path class="pk" pathLength="100" style="--d: 4.5s" d="M150 296 C 280 296, 300 212, 392 212"></path>
+      <path class="pk" pathLength="100" style="--d: 3.4s" d="M150 380 C 290 380, 300 212, 392 212"></path>
+      <g class="chip" style="--d: 2.3s"><rect x="0.5" y="22.5" width="149" height="43" rx="12"></rect><text x="20" y="49">{% trans "Offerten" %}</text></g>
+      <g class="chip" style="--d: 3.9s"><rect x="0.5" y="106.5" width="149" height="43" rx="12"></rect><text x="20" y="133">{% trans "Rechnungen" %}</text></g>
+      <g class="chip" style="--d: 2.9s"><rect x="0.5" y="190.5" width="149" height="43" rx="12"></rect><text x="20" y="217">{% trans "Lager" %}</text></g>
+      <g class="chip" style="--d: 4.5s"><rect x="0.5" y="274.5" width="149" height="43" rx="12"></rect><text x="20" y="301">{% trans "Buchhaltung" %}</text></g>
+      <g class="chip" style="--d: 3.4s"><rect x="0.5" y="358.5" width="149" height="43" rx="12"></rect><text x="20" y="385">{% trans "Excel-Listen" %}</text></g>
       <circle class="halo" cx="458" cy="212" r="120" fill="url(#glow)"></circle>
       <g class="hub">
         <g transform="translate(392,146) scale(0.2578)">
           <rect x="4" y="4" width="504" height="504" rx="108" fill="#161616" stroke="#F48B2D" stroke-opacity="0.55" stroke-width="8"></rect>
           <path fill="#FFFFFF" fill-rule="evenodd" d="M 269.5 118.5 A 30.5 30.5 0 0 1 330.5 118.5 L 330.5 322.5 A 38 38 0 0 0 368.5 360.5 L 393.5 360.5 A 30.5 30.5 0 0 1 393.5 421.5 L 202 421.5 A 120 120 0 0 1 202 181.5 L 251.5 181.5 A 18 18 0 0 0 269.5 163.5 Z M 253.5 242.5 A 16 16 0 0 1 269.5 258.5 L 269.5 344.5 A 16 16 0 0 1 253.5 360.5 L 202 360.5 A 59 59 0 0 1 202 242.5 Z"></path>
+          <circle class="ping" cx="393.5" cy="208" r="34" fill="none" stroke="#F48B2D" stroke-width="10"></circle>
           <circle class="pop" cx="393.5" cy="208" r="34" fill="#F48B2D"></circle>
         </g>
       </g>
@@ -57,26 +64,26 @@
       <h2>{% trans "Womit ich Ihnen helfe" %}</h2>
       <span class="idx" aria-hidden="true">01 — 04</span>
     </div>
-    <div class="cards cards-2">
-      <article class="card reveal">
+    <div class="cards cards-2 reveal-group">
+      <article class="card">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"></rect></svg></div>
         <h3>{% trans "Ihr Betrieb in einem System" %}</h3>
         <p>{% blocktrans trimmed %}Offerten, Rechnungen, Lager, Projekte und Buchhaltung an einem Ort – statt in fünf Programmen und zwanzig Excel-Listen.{% endblocktrans %}</p>
         <a class="more" href="{% url 'v2:odoo' %}">{% trans "Mehr zur Geschäftssoftware" %} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
       </article>
-      <article class="card reveal">
+      <article class="card">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11M11 3l4 4-4 4"></path><path d="M20 17H9M13 13l-4 4 4 4"></path></svg></div>
         <h3>{% trans "Digitalisieren ohne Datenverlust" %}</h3>
         <p>{% blocktrans trimmed %}Ich hole Ihre Daten sauber aus den alten Systemen, automatisiere das Wiederkehrende und baue, was fehlt.{% endblocktrans %}</p>
         <a class="more" href="{% url 'v2:digitalisierung' %}">{% trans "Mehr zu Digitalisierung & Entwicklung" %} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
       </article>
-      <article class="card reveal">
+      <article class="card">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"></path><path d="M14 3.5v5h5M9 13h6M9 17h4"></path></svg></div>
         <h3>{% trans "Dokumente teilen, ohne E-Mail-Chaos" %}</h3>
         <p>{% blocktrans trimmed %}Ein Portal, in dem Ihre Kunden ihre Unterlagen finden – statt Anhängen in zehn Mail-Verläufen.{% endblocktrans %}</p>
         <a class="more" href="{% url 'v2:monekey' %}">{% trans "Mehr zu Monekey" %} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
       </article>
-      <article class="card reveal">
+      <article class="card">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="3.5"></circle><path d="M6 6l3.5 3.5M14.5 14.5 18 18M18 6l-3.5 3.5M9.5 14.5 6 18"></path></svg></div>
         <h3>{% trans "Onboarding, Begleitung und Support" %}</h3>
         <p>{% blocktrans trimmed %}Ihr Team lernt die Business Software sicher bedienen. Nach dem Go-Live begleiten wir Sie im Alltag und helfen bei Fragen und Anpassungen.{% endblocktrans %}</p>
@@ -94,7 +101,7 @@
       <span class="idx" aria-hidden="true">01 — 06</span>
     </div>
     <p class="x-lead reveal">{% blocktrans trimmed %}Von der Geschäftssoftware über eigene Anwendungen bis zum IT-Betrieb: Datalization deckt ab, was ein kleiner Betrieb für seine Digitalisierung braucht – und verbindet es zu einem Ganzen.{% endblocktrans %}</p>
-    <div class="xgrid reveal">
+    <div class="xgrid reveal-group">
       <a class="xitem" href="{% url 'v2:odoo' %}">
         <span class="xno">01</span>
         <h3>{% trans "Odoo & Geschäftssoftware" %}</h3>
@@ -126,7 +133,7 @@
         <p>{% trans "Lizenzen, Geräte, E-Mail und Sicherheit – damit Ihre IT läuft und Sie arbeiten können." %}</p>
       </a>
     </div>
-    <p class="xtools reveal"><span>{% trans "Werkzeuge" %}</span> Odoo · Microsoft 365 · Azure · Power BI · Python / Django</p>
+    <p class="xtools reveal-group"><span class="xt-lbl">{% trans "Werkzeuge" %}</span><span class="tl">Odoo</span><span class="tl">Microsoft 365</span><span class="tl">Azure</span><span class="tl">Power BI</span><span class="tl">Python / Django</span></p>
   </div>
 </section>
 
@@ -138,9 +145,9 @@
       <h2>{% trans "Umgesetzte Projekte" %}</h2>
       <span class="idx" aria-hidden="true">{% trans "Auswahl" %}</span>
     </div>
-    <div class="cards cards-2">
+    <div class="cards cards-2 reveal-group">
       {% for p in projects %}
-      <article class="card pcase reveal">
+      <article class="card pcase">
         {% if p.category %}<span class="pcat">{{ p.category }}</span>{% endif %}
         <h3>{{ p.title }}</h3>
         {% if p.points %}
@@ -170,7 +177,7 @@
       <li class="step"><span class="node last"></span><span class="idx">04</span><h3>{% trans "Betreuung." %}</h3><p>{% blocktrans trimmed %}Nach dem Go-Live lasse ich Sie nicht allein: Support, Updates und Weiterentwicklung gehören dazu.{% endblocktrans %}</p></li>
     </ol>
     <div class="promise reveal">
-      <span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+      <span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
       <p style="margin:0"><strong>{% trans "Sie wissen vorher, was es kostet." %}</strong> {% blocktrans trimmed %}Jedes Projekt startet mit einer Pauschale und einem klar umrissenen Umfang. Mehraufwand gibt es nur, wenn Sie ihm vorher zustimmen – keine Überraschungen.{% endblocktrans %}</p>
     </div>
   </div>
@@ -210,7 +217,7 @@
 {# ==================== ABSCHLUSS-CTA ==================== #}
 <section class="cta" id="termin">
   <div class="wrap">
-    <svg class="cta-mark" viewBox="0 0 512 512" aria-hidden="true"><rect x="6" y="6" width="500" height="500" rx="104" fill="#161616" stroke="#2E2E2E" stroke-width="8"></rect><path fill="#FFFFFF" fill-rule="evenodd" d="M 269.5 118.5 A 30.5 30.5 0 0 1 330.5 118.5 L 330.5 322.5 A 38 38 0 0 0 368.5 360.5 L 393.5 360.5 A 30.5 30.5 0 0 1 393.5 421.5 L 202 421.5 A 120 120 0 0 1 202 181.5 L 251.5 181.5 A 18 18 0 0 0 269.5 163.5 Z M 253.5 242.5 A 16 16 0 0 1 269.5 258.5 L 269.5 344.5 A 16 16 0 0 1 253.5 360.5 L 202 360.5 A 59 59 0 0 1 202 242.5 Z"></path><circle cx="393.5" cy="208" r="34" fill="#F48B2D"></circle></svg>
+    <svg class="cta-mark" viewBox="0 0 512 512" aria-hidden="true"><rect x="6" y="6" width="500" height="500" rx="104" fill="#161616" stroke="#2E2E2E" stroke-width="8"></rect><path fill="#FFFFFF" fill-rule="evenodd" d="M 269.5 118.5 A 30.5 30.5 0 0 1 330.5 118.5 L 330.5 322.5 A 38 38 0 0 0 368.5 360.5 L 393.5 360.5 A 30.5 30.5 0 0 1 393.5 421.5 L 202 421.5 A 120 120 0 0 1 202 181.5 L 251.5 181.5 A 18 18 0 0 0 269.5 163.5 Z M 253.5 242.5 A 16 16 0 0 1 269.5 258.5 L 269.5 344.5 A 16 16 0 0 1 253.5 360.5 L 202 360.5 A 59 59 0 0 1 202 242.5 Z"></path><circle class="ping" cx="393.5" cy="208" r="34" fill="none" stroke="#F48B2D" stroke-width="10"></circle><circle cx="393.5" cy="208" r="34" fill="#F48B2D"></circle></svg>
     <h2>{% trans "Reden wir über Ihren Betrieb." %}</h2>
     <p>{% blocktrans trimmed %}30 Minuten, kostenlos, unverbindlich – danach wissen Sie, ob und wie sich Digitalisierung für Sie lohnt.{% endblocktrans %}</p>
     <div class="cta-actions">
