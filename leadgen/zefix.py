@@ -39,6 +39,10 @@ def by_uid(uid, timeout=20):
         if not rec:
             return None
         lf = rec.get("legalForm") or {}
+        # Gründungsdatum = Tagesregister-Datum der Neueintragung (sonst ältester Eintrag)
+        pubs = [p for p in rec.get("sogcPub") or [] if p.get("registryOfCommerceJournalDate")]
+        neu = [p for p in pubs if "(Neueintragung)" in (p.get("message") or "")]
+        first = min(neu or pubs, key=lambda p: p["registryOfCommerceJournalDate"], default=None)
         return {
             "name": rec.get("name", ""),
             "status": rec.get("status", ""),
@@ -46,6 +50,7 @@ def by_uid(uid, timeout=20):
             "legal_form_short": (lf.get("shortName") or {}).get("de", ""),
             "zefix_url": (rec.get("zefixDetailWeb") or {}).get("de", ""),
             "excerpt_url": rec.get("cantonalExcerptWeb", ""),
+            "founded_on": first["registryOfCommerceJournalDate"] if first else None,
         }
     except Exception:
         return None

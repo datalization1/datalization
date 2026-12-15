@@ -259,6 +259,7 @@ class Command(BaseCommand):
             brief_out = "(keine Brief-Charge)"
 
         self._step(8, "FC-Oftringen-Report erzeugen + mailen")
+        self._call(dry, "backfill_founded_on")
         self._fc_report(dry, today, o)
 
         self._step(9, "Digest an dich")

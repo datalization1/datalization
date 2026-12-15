@@ -41,7 +41,20 @@ def contact_risk(r):
     return "🟡 Firma generisch"
 
 
+def _d(v):
+    """Datum/Datetime → date (lokal), sonst None – Excel bekommt echte Datumswerte."""
+    if v is None or v == "":
+        return None
+    if hasattr(v, "hour"):  # datetime → lokales Datum
+        from django.utils import timezone
+        return timezone.localtime(v).date() if timezone.is_aware(v) else v.date()
+    return v
+
+
 COLUMNS = [
+    ("In Liste seit", lambda r: _d(r.created_at)),
+    ("Gründung (HR-Eintrag)", lambda r: _d(r.founded_on)),
+    ("SHAB-Publikation", lambda r: _d(r.publication_date)),
     ("Kontakt-Risiko", contact_risk),
     ("Firma", "name"),
     ("Rechtsform", "legal_form"),
@@ -52,13 +65,14 @@ COLUMNS = [
     ("Telefon", "phone"),
     ("E-Mail", "email"),
     ("Website", "website"),
-    ("Gründungsdatum", lambda r: r.publication_date.strftime("%d.%m.%Y")
-     if hasattr(r.publication_date, "strftime") else (r.publication_date or "")),
     ("UID", "uid"),
     ("Register-Status", "zefix_status"),
     ("Zefix", "zefix_url"),
     ("HR-Auszug", "zefix_excerpt_url"),
 ]
+
+
+DATE_COLS = {"In Liste seit", "Gründung (HR-Eintrag)", "SHAB-Publikation"}
 
 
 class Command(BaseCommand):
@@ -105,7 +119,9 @@ class Command(BaseCommand):
             qs = qs.filter(town__in=towns)
         if opts["active_only"]:
             qs = qs.filter(zefix_status="ACTIVE")
-        qs = qs.order_by("town", "name")
+        # Chronologisch nach Aufnahme in unsere Liste → neue Firmen hängen unten an,
+        # die Liste lässt sich Monat für Monat inkrementell fortschreiben.
+        qs = qs.order_by("created_at", "founded_on", "name")
 
         # Risiko-Filter (in Python, da zusammengesetzte Logik)
         risk = opts["risk"]
@@ -126,8 +142,11 @@ class Command(BaseCommand):
             row = []
             for _, accessor in COLUMNS:
                 val = accessor(r) if callable(accessor) else getattr(r, accessor, "")
-                row.append(val or "")
+                row.append(val if val else None)
             ws.append(row)
+            for i, (header, _) in enumerate(COLUMNS, start=1):
+                if header in DATE_COLS:
+                    ws.cell(row=ws.max_row, column=i).number_format = "DD.MM.YYYY"
             n += 1
 
         # Spaltenbreiten grob setzen

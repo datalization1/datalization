@@ -30,6 +30,10 @@ class NewCompany(models.Model):
     shab_id = models.CharField(max_length=64, unique=True)
     publication_number = models.CharField(max_length=40, blank=True)
     publication_date = models.DateField(null=True, blank=True)
+    # Gründung = Tagesregister-Eintrag im Handelsregister (Zefix
+    # registryOfCommerceJournalDate der Neueintragung); liegt einige Tage vor
+    # der SHAB-Publikation. Seit wann in unserer Liste = created_at.
+    founded_on = models.DateField(_("Gründung (HR-Eintrag)"), null=True, blank=True)
     shab_url = models.URLField(blank=True)
 
     # Firmendaten aus dem Handelsregister

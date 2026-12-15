@@ -333,6 +333,8 @@ class Command(BaseCommand):
         data["zefix_status"] = info.get("status", "")
         data["zefix_url"] = info.get("zefix_url", "")
         data["zefix_excerpt_url"] = info.get("excerpt_url", "")
+        if info.get("founded_on"):
+            data["founded_on"] = info["founded_on"]
         if info.get("canton") and not data.get("canton"):
             data["canton"] = info["canton"]
 
