@@ -62,8 +62,29 @@ def _flag(request, name):
     return request.GET.get(name) == "1"
 
 
+def _home_projects(request, limit=4):
+    """Umgesetzte Projekte für die Startseite: veröffentlichte Referenzen
+    (custom-admin → Referenzen, Haken „Aktiv"), neueste zuerst."""
+    from .models import CaseStudy
+
+    en = getattr(request, "LANGUAGE_CODE", "de") == "en"
+    out = []
+    for c in CaseStudy.objects.filter(published=True).order_by("-date")[:limit]:
+        raw = (c.result_points_en if en and c.result_points_en else c.result_points) or ""
+        points = [p.strip(" •-–\t") for p in raw.splitlines() if p.strip(" •-–\t")]
+        out.append({
+            "title": c.title,
+            "category": c.category,
+            "client": c.client_brief,
+            "problem": (c.problem_brief_en if en and c.problem_brief_en else c.problem_brief),
+            "points": points[:3],
+        })
+    return out
+
+
 def v2_home(request):
     return render(request, "v2/home.html", {
+        "projects": _home_projects(request),
         # Platzhalter (Foto, Odoo-Badge, Referenz) – Standard aus, siehe HANDOFF.md.
         "show_foto": _flag(request, "foto"),
         "show_badge": _flag(request, "badge"),

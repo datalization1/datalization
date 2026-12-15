@@ -55,9 +55,9 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <h2>{% trans "Womit ich Ihnen helfe" %}</h2>
-      <span class="idx" aria-hidden="true">01 — 03</span>
+      <span class="idx" aria-hidden="true">01 — 04</span>
     </div>
-    <div class="cards">
+    <div class="cards cards-2">
       <article class="card reveal">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"></rect></svg></div>
         <h3>{% trans "Ihr Betrieb in einem System" %}</h3>
@@ -76,9 +76,84 @@
         <p>{% blocktrans trimmed %}Ein Portal, in dem Ihre Kunden ihre Unterlagen finden – statt Anhängen in zehn Mail-Verläufen.{% endblocktrans %}</p>
         <a class="more" href="{% url 'v2:monekey' %}">{% trans "Mehr zu Monekey" %} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
       </article>
+      <article class="card reveal">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="3.5"></circle><path d="M6 6l3.5 3.5M14.5 14.5 18 18M18 6l-3.5 3.5M9.5 14.5 6 18"></path></svg></div>
+        <h3>{% trans "Onboarding, Begleitung und Support" %}</h3>
+        <p>{% blocktrans trimmed %}Ihr Team lernt die Business Software sicher bedienen. Nach dem Go-Live begleiten wir Sie im Alltag und helfen bei Fragen und Anpassungen.{% endblocktrans %}</p>
+        <a class="more" href="{% url 'v2:odoo_einfuehrung' %}">{% trans "Mehr zur Einführung" %} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </article>
     </div>
   </div>
 </section>
+
+{# ==================== EXPERTISE ==================== #}
+<section class="sec sec-alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>{% trans "Expertise aus einer Hand" %}</h2>
+      <span class="idx" aria-hidden="true">01 — 06</span>
+    </div>
+    <p class="x-lead reveal">{% blocktrans trimmed %}Von der Geschäftssoftware über eigene Anwendungen bis zum IT-Betrieb: Datalization deckt ab, was ein kleiner Betrieb für seine Digitalisierung braucht – und verbindet es zu einem Ganzen.{% endblocktrans %}</p>
+    <div class="xgrid reveal">
+      <a class="xitem" href="{% url 'v2:odoo' %}">
+        <span class="xno">01</span>
+        <h3>{% trans "Odoo & Geschäftssoftware" %}</h3>
+        <p>{% trans "Einführung, Einrichtung und Schulung – Offerten, Rechnungen, Lager, Projekte und Buchhaltung in einem System." %}</p>
+      </a>
+      <a class="xitem" href="{% url 'v2:digitalisierung' %}">
+        <span class="xno">02</span>
+        <h3>{% trans "Digitalisierung & Datenübernahme" %}</h3>
+        <p>{% trans "Abläufe aufnehmen, Papier ablösen, Daten verlustfrei aus alten Systemen übernehmen." %}</p>
+      </a>
+      <a class="xitem" href="{% url 'v2:softwareentwicklung' %}">
+        <span class="xno">03</span>
+        <h3>{% trans "Softwareentwicklung" %}</h3>
+        <p>{% trans "Apps, Kundenportale und Schnittstellen, wenn Standardsoftware nicht reicht." %}</p>
+      </a>
+      <a class="xitem" href="{% url 'v2:data_analytics' %}">
+        <span class="xno">04</span>
+        <h3>{% trans "Daten & Analyse" %}</h3>
+        <p>{% trans "Saubere Daten, automatische Auswertungen und Dashboards – Ihre Zahlen auf einen Blick." %}</p>
+      </a>
+      <a class="xitem" href="{% url 'v2:it_projektleitung' %}">
+        <span class="xno">05</span>
+        <h3>{% trans "IT-Projektleitung" %}</h3>
+        <p>{% trans "Planung, Anbieter-Koordination und Einführung – Ihr IT-Projekt sauber geführt bis zum Ziel." %}</p>
+      </a>
+      <a class="xitem" href="{% url 'v2:it_support' %}">
+        <span class="xno">06</span>
+        <h3>{% trans "IT-Support & Microsoft 365" %}</h3>
+        <p>{% trans "Lizenzen, Geräte, E-Mail und Sicherheit – damit Ihre IT läuft und Sie arbeiten können." %}</p>
+      </a>
+    </div>
+    <p class="xtools reveal"><span>{% trans "Werkzeuge" %}</span> Odoo · Microsoft 365 · Azure · Power BI · Python / Django</p>
+  </div>
+</section>
+
+{# ==================== UMGESETZTE PROJEKTE ==================== #}
+{% if projects %}
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>{% trans "Umgesetzte Projekte" %}</h2>
+      <span class="idx" aria-hidden="true">{% trans "Auswahl" %}</span>
+    </div>
+    <div class="cards cards-2">
+      {% for p in projects %}
+      <article class="card pcase reveal">
+        {% if p.category %}<span class="pcat">{{ p.category }}</span>{% endif %}
+        <h3>{{ p.title }}</h3>
+        {% if p.points %}
+        <ul class="pres">
+          {% for pt in p.points %}<li>{{ pt }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
 
 {# ==================== SO LÄUFT ES AB ==================== #}
 <section class="sec sec-alt">

@@ -289,6 +289,27 @@ a:hover { color: #0A0A0A; }
 .more svg { width: 16px; height: 16px; transition: transform .2s ease; }
 .card:hover .more svg { transform: translateX(4px); }
 
+/* Startseite: Expertise + umgesetzte Projekte */
+.sec > .wrap > p.x-lead { max-width: 720px; margin: -24px 0 48px; }
+.xgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #DADAD5; border-left: 1px solid #DADAD5; }
+.xitem { display: flex; flex-direction: column; gap: 10px; padding: 32px; border-right: 1px solid #DADAD5; border-bottom: 1px solid #DADAD5; text-decoration: none; color: inherit; transition: background .2s ease; }
+.xitem:hover { background: #FFFFFF; }
+.xitem h3 { font-size: 21px; line-height: 1.25; margin: 0; }
+.xitem p { margin: 0; color: #4F4F4F; font-size: 16px; }
+.xno { font-size: 13px; font-weight: 600; letter-spacing: .08em; color: #F48B2D; font-variant-numeric: tabular-nums; }
+.sec > .wrap > p.xtools { margin-top: 32px; font-size: 15px; color: #4F4F4F; }
+.xtools span { font-weight: 600; color: #0A0A0A; margin-right: 12px; }
+.pcat { align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #6B6B6B; padding: 6px 10px; border: 1px solid #E4E4E0; border-radius: 999px; }
+.cards.cards-2, .cards.pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pcase h3 { margin-top: 0; }
+.card p.pclient { flex: 0; font-size: 15px; color: #6B6B6B; }
+.pres { list-style: none; margin: auto 0 0; padding: 18px 0 0; border-top: 1px solid #EDEDEA; display: grid; gap: 10px; }
+.pres li { position: relative; padding-left: 24px; font-size: 15px; color: #0A0A0A; }
+.pres li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: #F48B2D; }
+@media (max-width: 1080px) { .xgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .xgrid { grid-template-columns: minmax(0, 1fr); } .xitem { padding: 24px; } }
+@media (max-width: 768px) { .cards.cards-2, .cards.pgrid { grid-template-columns: minmax(0, 1fr); } }
+
 /* ---------- Reise-Route (Geschäftssoftware: "Was Sie bekommen") ---------- */
 .journey { position: relative; margin-top: 44px; }
 .journey::before {
