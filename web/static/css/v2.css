@@ -84,7 +84,9 @@ a:hover { color: #0A0A0A; }
 .hero h1 { font-size: 68px; line-height: 1.04; letter-spacing: -0.04em; animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
 .hero h1 em { font-style: normal; color: #8F8F8F; }
 .hero p { color: #BDBDBD; font-size: 19px; max-width: 540px; margin: 28px 0 40px; animation: rise .9s .12s cubic-bezier(.2, .7, .2, 1) both; }
-.hero-slogan { color: #F48B2D; font-family: var(--head); font-weight: 700; font-size: 24px; letter-spacing: -0.02em; margin: 18px 0 0; animation: rise .9s .08s cubic-bezier(.2, .7, .2, 1) both; }
+.hero .hero-slogan { display: flex; max-width: none; align-items: center; gap: 18px; color: #FFFFFF; font-family: var(--head); font-weight: 700; font-size: 34px; line-height: 1.15; letter-spacing: -0.03em; margin: 30px 0 0; animation: rise .9s .08s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-slogan .hs-line { flex: none; width: 44px; height: 3px; border-radius: 2px; background: #F48B2D; }
+.hero-slogan .hs-dot { color: #F48B2D; }
 .hero .btn { animation: rise .9s .24s cubic-bezier(.2, .7, .2, 1) both; }
 
 /* Hero-Grafik */
@@ -626,7 +628,8 @@ a:hover { color: #0A0A0A; }
   .hero .wrap { grid-template-columns: minmax(0, 1fr); padding-top: 72px; padding-bottom: 88px; gap: 48px; }
   .hero--sub .wrap { padding-top: 64px; padding-bottom: 80px; }
   .hero h1 { font-size: 44px; }
-  .hero-slogan { font-size: 20px; }
+  .hero .hero-slogan { font-size: 24px; gap: 14px; }
+  .hero-slogan .hs-line { width: 28px; }
   .hero--sub h1 { font-size: 38px; }
   .hero p { font-size: 17px; }
   .sec { padding: 88px 0; }
