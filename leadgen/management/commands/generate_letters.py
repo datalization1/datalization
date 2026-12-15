@@ -132,12 +132,14 @@ def render_letter(r, datum):
     <p>herzlichen Glückwunsch zur Gründung von <strong>{firma}</strong>. Wir haben Ihren Eintrag im
        Handelsregister (SHAB) gesehen und wünschen Ihnen einen erfolgreichen Start.</p>
     <p>Wir sind <strong>Datalization</strong> aus Zofingen und bauen für kleine Betriebe die ganze
-       digitale Basis auf – von der IT bis zu den Abläufen:</p>
+       digitale Basis auf – von der IT über die Geschäftssoftware bis zur künstlichen Intelligenz:</p>
     <ul>
       <li><strong>IT aus einer Hand</strong>: Hardware, Software-Lizenzen, Einrichtung und
           laufender Betrieb</li>
-      <li>Offerten, Rechnungen und Buchhaltung ohne Zettelwirtschaft</li>
-      <li>Kundenverwaltung (CRM) – häufig mit <strong>Odoo</strong></li>
+      <li><strong>Odoo als zentrale Geschäftssoftware</strong>: Offerten, Rechnungen, Buchhaltung
+          und Kundenverwaltung (CRM) in einem System – von uns eingerichtet, angepasst und betreut</li>
+      <li><strong>KI-Assistenten für Ihren Betrieb</strong>: wir bauen KI ein, die E-Mails
+          vorformuliert, Offerten vorbereitet und Belege erfasst – auf Wunsch direkt in Odoo</li>
       <li>wiederkehrende Abläufe automatisieren – mehr Zeit fürs Kerngeschäft</li>
     </ul>
     <p>Gerade am Anfang spart ein durchdachtes Setup später viel Zeit und Ärger. Gerne zeigen wir Ihnen
