@@ -308,7 +308,9 @@
     var stepsList = $q('.steps-list'), stepLis = stepsList ? $a('li', stepsList) : [];
     updaters.push(function () {
       if (mkVis) {
-        var r = mkVis.getBoundingClientRect(), t = reduce ? 1 : clamp((vh * .92 - r.top) / (vh * .7));
+        /* Startet erst, wenn der Abschnitt gut sichtbar ist (Oberkante bei 60 % der Fensterhöhe),
+           fertig, wenn er oben angekommen ist (Prototyp: 92 % → zu früh, Rückmeldung 16.12.) */
+        var r = mkVis.getBoundingClientRect(), t = reduce ? 1 : clamp((vh * .6 - r.top) / (vh * .5));
         mails.forEach(function (m, i) { m.style.setProperty('--t', easeIO(clamp((t - .12 - i * .045) / .45)).toFixed(3)); });
       }
       if (stepsList) {
