@@ -28,25 +28,18 @@ from .forms import ContactForm, StartForm
 from .models import ContactMessage
 
 # ---------------------------------------------------------------------------
-# Vorschau Scroll-Relaunch (v3): dieselben Views laufen unter /<lang>/v3/ mit dem
-# Instanz-Namespace "v3". Dort wird v3/<template> genommen, falls vorhanden,
-# sonst das v2-Template (Seiten ohne Entwurf). v2 selbst bleibt unverändert.
+# Scroll-Relaunch (v3) ist seit dem Umschalten die produktive Gestaltung am Root:
+# jede Seite nimmt v3/<template>, falls vorhanden, sonst das v2-Template (Rückfall).
+# Die frühere Vorschau unter /<lang>/v3/ leitet per 301 auf die Root-Adresse
+# (datalization_site/urls.py, redirect_v3_preview). URL-Namen bleiben "v2:…".
 # ---------------------------------------------------------------------------
-def _ns(request):
-    match = getattr(request, "resolver_match", None)
-    return match.namespace if match and match.namespace == "v3" else "v2"
-
-
 def _render(request, name, context=None):
-    if _ns(request) == "v3":
-        template = select_template([f"v3/{name}", f"v2/{name}"])
-        return HttpResponse(template.render(context or {}, request))
-    return render(request, f"v2/{name}", context)
+    template = select_template([f"v3/{name}", f"v2/{name}"])
+    return HttpResponse(template.render(context or {}, request))
 
 
 def _redirect(request, url_name):
-    ns = _ns(request)
-    return redirect(reverse(f"v2:{url_name}", current_app=ns))
+    return redirect(reverse(f"v2:{url_name}"))
 
 
 # Booking-Formular: die <select>-Werte sind Maschinen-Codes. Fürs Mail lesbar

@@ -11,8 +11,6 @@
   <meta name="description" content="{% block meta_description %}{% endblock %}">
 
   {# v2 ist seit dem Go-live die produktive Seite am Root und wird regulär indexiert. #}
-  {# Ausnahme: v2-Template als Platzhalter in der v3-Vorschau (/…/v3/…) → nicht indexieren. #}
-  {% if request.resolver_match.namespace == 'v3' %}<meta name="robots" content="noindex, nofollow">{% endif %}
 
   {# --- Canonical --- #}
   {% if request %}<link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">{% endif %}

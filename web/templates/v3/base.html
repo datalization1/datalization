@@ -10,8 +10,7 @@
   <title>{% block title %}Datalization{% endblock %}</title>
   <meta name="description" content="{% block meta_description %}{% endblock %}">
 
-  {# Vorschau Scroll-Relaunch: nicht indexieren. Beim Befördern entfernen (UEBERGABE.md, Schritt 12). #}
-  <meta name="robots" content="noindex, nofollow">
+  {# Produktive Seite: regulär indexiert (Ausnahme: Danke-Seite setzt noindex selbst). #}
 
   {# --- Canonical --- #}
   {% if request %}<link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">{% endif %}

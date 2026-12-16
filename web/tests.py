@@ -41,7 +41,7 @@ class SiteIconRoutesTests(TestCase):
 
     @NO_MANIFEST
     def test_homepage_includes_favicon_links(self):
-        for url in ("/de/", "/de/v3/"):
+        for url in ("/de/", "/en/"):
             response = self.client.get(url)
             html = response.content.decode("utf-8")
             self.assertEqual(response.status_code, 200, url)
@@ -105,13 +105,10 @@ class ContactFormProtectionTests(TestCase):
         self.assertEqual(ContactMessage.objects.count(), 1)
         self.assertEqual(len(mail.outbox), 2)   # Eingangsmail + Bestätigung
 
-    def test_preview_submission_redirects_within_preview(self):
-        url = self._url("v3")
-        self.assertTrue(url.startswith("/de/v3/"))
-        response = self.client.post(url, self._payload(url))
-        self.assertEqual(response.status_code, 302)
-        self.assertEqual(response["Location"], url)
-        self.assertEqual(ContactMessage.objects.count(), 1)
+    def test_old_preview_contact_url_redirects(self):
+        response = self.client.get("/de/v3/kontakt/")
+        self.assertEqual(response.status_code, 301)
+        self.assertEqual(response["Location"], "/de/kontakt/")
 
     def test_honeypot_submission_is_rejected(self):
         url = self._url()
@@ -143,7 +140,7 @@ class ContactFormProtectionTests(TestCase):
 
     @override_settings(TURNSTILE_ENABLED=True, TURNSTILE_SITE_KEY="site-key", TURNSTILE_SECRET_KEY="secret-key")
     def test_contact_page_renders_turnstile_widget_when_enabled(self):
-        for ns in ("v2", "v3"):
+        for ns in ("v2",):
             response = self.client.get(self._url(ns))
             html = response.content.decode("utf-8")
             self.assertEqual(response.status_code, 200, ns)
