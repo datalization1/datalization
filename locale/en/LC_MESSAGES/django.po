@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 15:57+0100\n"
+"POT-Creation-Date: 2026-12-16 16:02+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -750,7 +750,7 @@ msgstr "Skip to content"
 #: web/templates/v3/seo_buchhaltung.html:17
 #: web/templates/v3/seo_erp_kmu.html:17 web/templates/v3/seo_handwerk.html:17
 #: web/templates/v3/seo_olten.html:17 web/templates/v3/seo_treuhand.html:17
-#: web/templates/v3/ueber_datalization.html:18
+#: web/templates/v3/ueber_datalization.html:16
 msgid "Startseite"
 msgstr "Home"
 
@@ -1038,7 +1038,8 @@ msgstr "Your business in one system – <em>instead of five programs.</em>"
 #: web/templates/v2/ueber_datalization.html:47
 #: web/templates/v2/ueber_datalization.html:70 web/templates/v3/home.html:195
 #: web/templates/v3/partials/footer.html:11
-#: web/templates/v3/ueber_datalization.html:51
+#: web/templates/v3/ueber_datalization.html:30
+#: web/templates/v3/ueber_datalization.html:65
 #: web/templates/v3/ueber_datalization.html:74
 msgid "Einfache Lösungen schaffen"
 msgstr "Creating simple solutions"
@@ -1307,7 +1308,7 @@ msgid "Arbeiten am Schreibtisch mit Laptop, Notizen und Auswertungen"
 msgstr "Working at a desk with laptop, notes and reports"
 
 #: web/templates/v2/home.html:185 web/templates/v2/ueber_datalization.html:54
-#: web/templates/v3/home.html:190 web/templates/v3/ueber_datalization.html:58
+#: web/templates/v3/home.html:190 web/templates/v3/ueber_datalization.html:70
 msgid "Wofür Datalization steht"
 msgstr "What Datalization stands for"
 
@@ -3717,17 +3718,17 @@ msgstr ""
 #: web/templates/v2/ueber_datalization.html:7
 #: web/templates/v2/ueber_datalization.html:34 web/templates/v3/home.html:197
 #: web/templates/v3/ueber_datalization.html:7
-#: web/templates/v3/ueber_datalization.html:38
+#: web/templates/v3/ueber_datalization.html:50
 msgid "Über Datalization"
 msgstr "About Datalization"
 
 #: web/templates/v2/ueber_datalization.html:16
-#: web/templates/v3/ueber_datalization.html:20
+#: web/templates/v3/ueber_datalization.html:17
 msgid "Digitalisierung, die kleinen Betrieben wirklich hilft."
 msgstr "Digitalization that genuinely helps small companies."
 
 #: web/templates/v2/ueber_datalization.html:17
-#: web/templates/v3/ueber_datalization.html:21
+#: web/templates/v3/ueber_datalization.html:19
 msgid ""
 "Datalization stellt kleine Betriebe digital so auf, dass der Alltag leichter "
 "wird – nicht komplizierter. Ein System statt fünf, ein Ansprechpartner, ein "
@@ -3740,17 +3741,15 @@ msgstr ""
 "reachable afterwards."
 
 #: web/templates/v2/ueber_datalization.html:22
-#: web/templates/v3/ueber_datalization.html:26
 msgid "Tihomir Danesic, Gründer von Datalization"
 msgstr "Tihomir Danesic, founder of Datalization"
 
 #: web/templates/v2/ueber_datalization.html:24
-#: web/templates/v3/ueber_datalization.html:28
 msgid "Laptop und Kaffee auf einem Holztisch im warmen Licht"
 msgstr "A laptop and coffee on a wooden table in warm light"
 
 #: web/templates/v2/ueber_datalization.html:36
-#: web/templates/v3/ueber_datalization.html:40
+#: web/templates/v3/ueber_datalization.html:51
 msgid ""
 "Datalization wurde 2025 gegründet, mit einem klaren Fokus: kleine Betriebe "
 "digital so aufzustellen, dass der Alltag leichter wird. Weniger "
@@ -3763,7 +3762,7 @@ msgstr ""
 "the business, not the other way around."
 
 #: web/templates/v2/ueber_datalization.html:37
-#: web/templates/v3/ueber_datalization.html:41
+#: web/templates/v3/ueber_datalization.html:52
 msgid ""
 "Dahinter steht Tihomir Danesic, Betriebsökonom (BSc FHNW) und Data Scientist "
 "(MSc HSLU). Er verbindet das Betriebswirtschaftliche – Abläufe, Zahlen, "
@@ -3778,17 +3777,16 @@ msgstr ""
 "still reachable next year."
 
 #: web/templates/v2/ueber_datalization.html:46
-#: web/templates/v3/ueber_datalization.html:50
+#: web/templates/v3/ueber_datalization.html:64
 msgid "Wenn im Betrieb etwas mühsam ist –"
 msgstr "When something in your business feels tedious –"
 
 #: web/templates/v2/ueber_datalization.html:47
-#: web/templates/v3/ueber_datalization.html:51
 msgid "mit Datalization."
 msgstr "with Datalization."
 
 #: web/templates/v2/ueber_datalization.html:58 web/templates/v3/home.html:193
-#: web/templates/v3/ueber_datalization.html:62
+#: web/templates/v3/ueber_datalization.html:72
 msgid "Loyal leben"
 msgstr "Living loyalty"
 
@@ -3809,7 +3807,7 @@ msgstr ""
 "quick deal."
 
 #: web/templates/v2/ueber_datalization.html:64 web/templates/v3/home.html:194
-#: web/templates/v3/ueber_datalization.html:68
+#: web/templates/v3/ueber_datalization.html:73
 msgid "Eigenständig lernen"
 msgstr "Learning independently"
 
@@ -3818,7 +3816,7 @@ msgid "„Neugier statt Besserwisserei.“"
 msgstr "\"Curiosity over know-it-all.\""
 
 #: web/templates/v2/ueber_datalization.html:66
-#: web/templates/v3/ueber_datalization.html:70
+#: web/templates/v3/ueber_datalization.html:73
 msgid ""
 "Bei Datalization kommt zuerst die Frage, nicht die fertige Meinung. Zuerst "
 "verstehen, wie Sie wirklich arbeiten – dann bauen. Und Ihr Team wird so "
@@ -3833,7 +3831,7 @@ msgid "„Ruhe nach dem Chaos.“"
 msgstr "\"Calm after the chaos.\""
 
 #: web/templates/v2/ueber_datalization.html:72
-#: web/templates/v3/ueber_datalization.html:76
+#: web/templates/v3/ueber_datalization.html:74
 msgid ""
 "Gute Digitalisierung macht den Alltag leichter, nicht komplizierter. "
 "Datalization reduziert, statt Funktionen anzuhäufen: klare Abläufe, saubere "
@@ -3844,12 +3842,12 @@ msgstr ""
 "data, one system instead of five. The goal is calm – not one more tool."
 
 #: web/templates/v2/ueber_datalization.html:82
-#: web/templates/v3/ueber_datalization.html:86
+#: web/templates/v3/ueber_datalization.html:81
 msgid "Lernen wir uns kennen."
 msgstr "Let's get to know each other."
 
 #: web/templates/v2/ueber_datalization.html:83
-#: web/templates/v3/ueber_datalization.html:87
+#: web/templates/v3/ueber_datalization.html:82
 msgid ""
 "30 Minuten, kostenlos, unverbindlich – danach wissen Sie, ob wir zueinander "
 "passen."
@@ -3858,7 +3856,8 @@ msgstr ""
 "fit."
 
 #: web/templates/v2/ueber_datalization.html:84
-#: web/templates/v3/ueber_datalization.html:88
+#: web/templates/v3/ueber_datalization.html:20
+#: web/templates/v3/ueber_datalization.html:83
 msgid "Erstgespräch buchen"
 msgstr "Book a call"
 
@@ -4051,6 +4050,7 @@ msgstr "A plate with biscuits and chocolate"
 #: web/templates/v3/it_projektleitung.html:82
 #: web/templates/v3/it_support_m365.html:72 web/templates/v3/monekey.html:112
 #: web/templates/v3/odoo.html:84 web/templates/v3/softwareentwicklung.html:83
+#: web/templates/v3/ueber_datalization.html:85
 msgid "Kaffee oder Cappuccino? Beides steht bereit."
 msgstr "Coffee or cappuccino? Both are ready."
 
@@ -4496,7 +4496,7 @@ msgstr ""
 "We listen first: 30 minutes, free and without a sales pitch. Afterwards you "
 "know whether we are a good fit."
 
-#: web/templates/v3/home.html:181
+#: web/templates/v3/home.html:181 web/templates/v3/ueber_datalization.html:34
 msgid "Digitalisierungs-Check"
 msgstr "Digitalization check"
 
@@ -4509,10 +4509,11 @@ msgstr ""
 "including a fixed-price quote."
 
 #: web/templates/v3/home.html:182 web/templates/v3/it_projektleitung.html:35
+#: web/templates/v3/ueber_datalization.html:35
 msgid "Umsetzung"
 msgstr "Implementation"
 
-#: web/templates/v3/home.html:183
+#: web/templates/v3/home.html:183 web/templates/v3/ueber_datalization.html:36
 msgid "Betreuung"
 msgstr "Ongoing support"
 
@@ -4524,7 +4525,7 @@ msgstr ""
 "After go-live we do not leave you on your own: support, updates and further "
 "development are part of it."
 
-#: web/templates/v3/home.html:193
+#: web/templates/v3/home.html:193 web/templates/v3/ueber_datalization.html:72
 msgid "Loyalität ist sehr teuer. Nicht jeder kann es sich leisten."
 msgstr "Loyalty is very expensive. Not everyone can afford it."
 
@@ -4537,13 +4538,13 @@ msgstr ""
 "We keep our goal in sight, even when another path would be more comfortable. "
 "We stand by our decisions – and what we promise holds."
 
-#: web/templates/v3/home.html:194
+#: web/templates/v3/home.html:194 web/templates/v3/ueber_datalization.html:73
 msgid "Lernen, ohne zu denken, ist eitel; denken, ohne zu lernen, gefährlich."
 msgstr ""
 "Learning without thought is labour lost; thought without learning is "
 "perilous."
 
-#: web/templates/v3/home.html:194 web/templates/v3/ueber_datalization.html:69
+#: web/templates/v3/home.html:194 web/templates/v3/ueber_datalization.html:73
 msgid "Konfuzius"
 msgstr "Confucius"
 
@@ -4555,11 +4556,11 @@ msgstr ""
 "First understand how you really work – then build. Your team is trained so "
 "that you end up independent, not dependent."
 
-#: web/templates/v3/home.html:195
+#: web/templates/v3/home.html:195 web/templates/v3/ueber_datalization.html:74
 msgid "Wir können den Wind nicht ändern, aber die Segel anders setzen."
 msgstr "We cannot change the wind, but we can adjust the sails."
 
-#: web/templates/v3/home.html:195 web/templates/v3/ueber_datalization.html:75
+#: web/templates/v3/home.html:195 web/templates/v3/ueber_datalization.html:74
 msgid "Aristoteles"
 msgstr "Aristotle"
 
@@ -4849,6 +4850,7 @@ msgstr ""
 "operations and documentation."
 
 #: web/templates/v3/it_projektleitung.html:58
+#: web/templates/v3/ueber_datalization.html:33
 msgid "Erstgespräch"
 msgstr "First call"
 
@@ -5362,11 +5364,137 @@ msgstr ""
 "Tell us about it in the free first call. Before every project you receive a "
 "fixed-price quote, so you know where you stand."
 
-#: web/templates/v3/ueber_datalization.html:63
-msgid "„Loyalität ist sehr teuer. Nicht jeder kann es sich leisten.“"
-msgstr "\"Loyalty is very expensive. Not everyone can afford it.\""
+#: web/templates/v3/ueber_datalization.html:22
+#: web/templates/v3/ueber_datalization.html:33
+msgid "Januar: Erstgespräch"
+msgstr "January: first call"
 
-#: web/templates/v3/ueber_datalization.html:64
+#: web/templates/v3/ueber_datalization.html:33
+#: web/templates/v3/ueber_datalization.html:38
+msgid "Januar"
+msgstr "January"
+
+#: web/templates/v3/ueber_datalization.html:33
+msgid "Schritt 1"
+msgstr "Step 1"
+
+#: web/templates/v3/ueber_datalization.html:34
+msgid "Februar: Digitalisierungs-Check"
+msgstr "February: digitalization check"
+
+#: web/templates/v3/ueber_datalization.html:34
+msgid "Februar"
+msgstr "February"
+
+#: web/templates/v3/ueber_datalization.html:34
+msgid "Schritt 2"
+msgstr "Step 2"
+
+#: web/templates/v3/ueber_datalization.html:35
+msgid "April: Umsetzung"
+msgstr "April: implementation"
+
+#: web/templates/v3/ueber_datalization.html:35
+msgid "April"
+msgstr "April"
+
+#: web/templates/v3/ueber_datalization.html:35
+msgid "Schritt 3"
+msgstr "Step 3"
+
+#: web/templates/v3/ueber_datalization.html:36
+msgid "Juli: Betreuung"
+msgstr "July: ongoing support"
+
+#: web/templates/v3/ueber_datalization.html:36
+msgid "Juli"
+msgstr "July"
+
+#: web/templates/v3/ueber_datalization.html:36
+msgid "Schritt 4"
+msgstr "Step 4"
+
+#: web/templates/v3/ueber_datalization.html:37
+msgid "Oktober: kurze Frage, kurzer Anruf"
+msgstr "October: quick question, quick call"
+
+#: web/templates/v3/ueber_datalization.html:37
+msgid "Oktober"
+msgstr "October"
+
+#: web/templates/v3/ueber_datalization.html:37
+msgid "danach"
+msgstr "afterwards"
+
+#: web/templates/v3/ueber_datalization.html:37
+msgid "Kurze Frage? Kurzer Anruf."
+msgstr "Quick question? Quick call."
+
+#: web/templates/v3/ueber_datalization.html:38
+msgid "Ein Jahr später: weiter auf Kurs."
+msgstr "A year later: still on course."
+
+#: web/templates/v3/ueber_datalization.html:38
+msgid "ein Jahr später"
+msgstr "a year later"
+
+#: web/templates/v3/ueber_datalization.html:38
+msgid "Weiter auf Kurs."
+msgstr "Still on course."
+
+#: web/templates/v3/ueber_datalization.html:39
+msgid "Beispielablauf"
+msgstr "Example timeline"
+
+#: web/templates/v3/ueber_datalization.html:55
+msgid "BSc FHNW"
+msgstr "BSc FHNW"
+
+#: web/templates/v3/ueber_datalization.html:55
+msgid "Betriebsökonom"
+msgstr "Business economist"
+
+#: web/templates/v3/ueber_datalization.html:55
+msgid "Abläufe"
+msgstr "Processes"
+
+#: web/templates/v3/ueber_datalization.html:55
+msgid "Zahlen"
+msgstr "Figures"
+
+#: web/templates/v3/ueber_datalization.html:55
+msgid "Kosten-Nutzen"
+msgstr "Cost-benefit"
+
+#: web/templates/v3/ueber_datalization.html:56
+msgid "MSc HSLU"
+msgstr "MSc HSLU"
+
+#: web/templates/v3/ueber_datalization.html:56
+msgid "Data Scientist"
+msgstr "Data scientist"
+
+#: web/templates/v3/ueber_datalization.html:56
+msgid "Software"
+msgstr "Software"
+
+#: web/templates/v3/ueber_datalization.html:56
+msgid "Daten"
+msgstr "Data"
+
+#: web/templates/v3/ueber_datalization.html:56
+msgid "Schnittstellen"
+msgstr "Interfaces"
+
+#: web/templates/v3/ueber_datalization.html:58
+msgid "Eine Person für beides."
+msgstr "One person for both."
+
+#: web/templates/v3/ueber_datalization.html:65
+msgid "mit Datalization"
+msgstr "with Datalization"
+
+#: web/templates/v3/ueber_datalization.html:72
 msgid ""
 "Datalization folgt einer klaren Vision: einfache Lösungen, die im Alltag "
 "tragen. Diesem Weg bleiben wir treu, auch wenn eine Abkürzung verlockender "
@@ -5377,17 +5505,6 @@ msgstr ""
 "everyday work. We stay true to this path, even when a shortcut would be more "
 "tempting. We stand by our decisions, say openly what we do and what we don't "
 "– and keep what we promise."
-
-#: web/templates/v3/ueber_datalization.html:69
-msgid ""
-"„Lernen, ohne zu denken, ist eitel; denken, ohne zu lernen, gefährlich.“"
-msgstr ""
-"\"Learning without thought is labour lost; thought without learning is "
-"perilous.\""
-
-#: web/templates/v3/ueber_datalization.html:75
-msgid "„Wir können den Wind nicht ändern, aber die Segel anders setzen.“"
-msgstr "\"We cannot change the wind, but we can adjust the sails.\""
 
 #: web/views.py:210
 msgid "Danke! Wir melden uns in Kürze."
@@ -5429,6 +5546,18 @@ msgstr ""
 #: web/views.py:512
 msgid "Ihre Nachricht wurde erfolgreich gesendet."
 msgstr ""
+
+#~ msgid "„Loyalität ist sehr teuer. Nicht jeder kann es sich leisten.“"
+#~ msgstr "\"Loyalty is very expensive. Not everyone can afford it.\""
+
+#~ msgid ""
+#~ "„Lernen, ohne zu denken, ist eitel; denken, ohne zu lernen, gefährlich.“"
+#~ msgstr ""
+#~ "\"Learning without thought is labour lost; thought without learning is "
+#~ "perilous.\""
+
+#~ msgid "„Wir können den Wind nicht ändern, aber die Segel anders setzen.“"
+#~ msgstr "\"We cannot change the wind, but we can adjust the sails.\""
 
 #~ msgid "Ruhe nach dem Chaos."
 #~ msgstr "Calm after the chaos."

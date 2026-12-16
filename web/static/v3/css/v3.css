@@ -517,3 +517,62 @@ section[id] { scroll-margin-top: var(--nav); }
   .sp-hero{margin-bottom:calc(var(--slack)*-1)}
   .sp-hero~*{position:relative;z-index:1}
 }
+
+/* =====================================================================
+   Seite Über Datalization: ein Jahr im Abreisskalender (Prototyp-Ansicht «ueber»)
+   ===================================================================== */
+/* Über Datalization: ein Jahr im Abreisskalender. Die Blätter fliegen weg, Visitenkarte, Kaffee und Pflanze bleiben liegen. */
+.pad{position:absolute;left:35%;top:48%;width:min(50%,calc(64cqh*.8),330px);aspect-ratio:4/5;transform:translate(-50%,-50%) rotate(-3deg);z-index:5;container-type:inline-size}
+.pad::before{content:"";position:absolute;inset:2.4% -1.8% -2.6% 1.8%;border-radius:2.6cqw;background:#EFE5D3;box-shadow:1.6cqw 1.8cqw 0 -.4cqw #E6DAC5,0 9cqw 10cqw -7cqw rgba(70,46,12,.55)}
+.sheet-m{position:absolute;inset:0;display:grid;grid-template-rows:auto auto 1fr auto;background:var(--white);border-radius:2.4cqw;overflow:hidden;box-shadow:0 1px 1px rgba(46,32,12,.16);will-change:transform;
+  transform:translate(calc(var(--t,0)*var(--dx)*1cqw),calc(var(--t,0)*-150cqw)) rotate(calc(var(--t,0)*var(--dr)*1deg));opacity:calc(1 - max(0,var(--t,0) - .68)*3.2)}
+.sheet-m header{height:12cqw;background:var(--ink);display:flex;justify-content:center;align-items:center;gap:36cqw}
+.sheet-m header i{width:4.2cqw;height:4.2cqw;border-radius:50%;background:var(--desk)}
+.sheet-m .mo{padding:7cqw 8cqw 0;font-size:15.5cqw;font-weight:700;letter-spacing:-.045em;line-height:1;color:var(--ink)}
+.sheet-m .mo small{display:block;margin-top:1.8cqw;font-size:4.9cqw;font-weight:400;letter-spacing:0;color:var(--mute)}
+.sheet-m .days{position:relative;margin:5cqw 8cqw 3cqw;background:radial-gradient(circle,rgba(46,32,12,.2) 1cqw,transparent 1.15cqw) 0 0/14.2857% 20%}
+.sheet-m .days b{position:absolute;left:calc((var(--c) + .5)*14.2857%);top:calc((var(--rw) + .5)*20%);width:6cqw;height:6cqw;border-radius:50%;background:var(--dot);transform:translate(-50%,-50%)}
+.sheet-m .say{padding:0 8cqw 7cqw;font-size:11.5cqw;line-height:.98;font-weight:600;color:#1D1A16}
+.pad .fine{position:absolute;left:0;right:0;top:calc(100% + 6cqw);text-align:center}
+.ab-vis .bcard{left:auto;top:auto;right:3%;bottom:calc(6% + var(--slack));width:clamp(150px,44cqmin,280px);padding:clamp(11px,3.4cqmin,22px) clamp(13px,3.9cqmin,25px);transform:rotate(7deg);z-index:7}
+.ab-vis .sprout{transform:scale(var(--g,1.14)) rotate(-8deg)}
+/* Zwei Ausbildungen, eine Person */
+.ab-about{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:5vw;align-items:center}
+.ab-copy{display:grid;gap:22px;justify-items:start}
+.ab-copy p:not(.lead){font-size:17px;max-width:34em}
+.duo{position:relative;display:grid;grid-template-columns:1fr 1fr;justify-self:center;width:min(100%,580px);padding:6px 0 0}
+.duo article{display:grid;gap:9px;align-content:start;padding:clamp(18px,2.5vw,36px);background:var(--white);box-shadow:0 1px 1px rgba(46,32,12,.1),0 30px 40px -30px rgba(70,46,12,.5);will-change:transform;
+  transform:translateX(calc((1 - var(--d,1))*var(--s)*16%)) rotate(calc((1 - var(--d,1))*var(--s)*5deg))}
+.duo-a{border-radius:16px 0 0 16px} .duo-b{border-radius:0 16px 16px 0;box-shadow:inset 1px 0 0 var(--rule),0 1px 1px rgba(46,32,12,.1),0 30px 40px -30px rgba(70,46,12,.5)}
+.duo small{font-size:13px;color:var(--mute)}
+.duo h3{font-size:clamp(19px,2vw,29px);line-height:1.1;letter-spacing:-.025em}
+.duo ul{display:grid;gap:5px;margin-top:8px;font-size:17px}
+.duo li{position:relative;padding-left:16px} .duo li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.duo-dot{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-8px 0 0 -11px;border-radius:50%;background:var(--dot);box-shadow:0 0 0 6px var(--white);transform:scale(calc(var(--d,1)*var(--d,1)));z-index:2}
+.duo-say{grid-column:1/-1;margin-top:18px;text-align:center;font-size:clamp(24px,2.3vw,31px);line-height:1;opacity:calc(var(--d,1)*2 - 1)}
+/* Slogan */
+.ab-slogan{display:grid;gap:18px;justify-items:start}
+.ab-slogan .stance-big{max-width:14em;opacity:calc(.22 + var(--k,1)*.78);transform:translateX(calc((1 - var(--k,1))*-2.5vw))}
+.ab-slogan .dot{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--dot);margin-left:.05em;transform:scale(calc(var(--k,1)*var(--k,1)))}
+.ab-slogan .with{color:var(--mute);white-space:nowrap}
+/* Werte: je ein Klebezettel auf der Linie */
+.ab-vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4vw;margin-top:clamp(64px,7vw,104px)}
+.ab-vals article{border-top:2px solid var(--ink);padding:0 0 12px;display:grid;gap:12px;align-content:start;justify-items:start}
+.vnote{position:relative;width:clamp(150px,15vw,208px);aspect-ratio:1;margin:clamp(-64px,-5vw,-44px) 0 8px;padding:clamp(30px,3.1vw,44px) clamp(13px,1.4vw,20px) 0;background:var(--c);color:#1D1A16;font-size:clamp(23px,2.25vw,32px);line-height:1.02;font-weight:600;
+  box-shadow:0 1px 1px rgba(0,0,0,.14),0 14px 20px -10px rgba(0,0,0,.34);will-change:transform;
+  transform:translateY(calc((1 - var(--t,1))*-34px)) rotate(calc(var(--r)*1deg + (1 - var(--t,1))*var(--r)*3deg)) scale(calc(1.12 - var(--t,1)*.12));opacity:calc(var(--t,1)*1.6)}
+.vnote::before{content:"";position:absolute;left:0;right:0;top:0;height:15%;background:rgba(0,0,0,.055)}
+.ab-vals h3{font-size:clamp(21px,1.9vw,28px);line-height:1.15;letter-spacing:-.02em}
+.ab-vals article>p:not(.vnote){font-size:17px;max-width:30em}
+@media (max-width:900px){.ab-about{grid-template-columns:minmax(0,1fr);gap:40px}}
+@media (max-width:760px){
+  .pad{left:38%;top:45%;width:min(56%,calc(78cqh*.8))}
+  .ab-vis .bcard{right:3%;bottom:4%;width:clamp(124px,40cqmin,180px)}
+  .ab-vals{grid-template-columns:minmax(0,1fr);gap:76px 0;margin-top:72px}
+  .duo ul{font-size:15px}
+}
+
+/* Lange Zitate auf den Zetteln (Entscheid 16.12.: Loyalität, Konfuzius, Aristoteles) kleiner, Quelle darunter */
+.vnote.long{font-size:clamp(17px,1.45vw,21px);line-height:1.08;padding-top:clamp(26px,2.6vw,36px)}
+.vnote .by{display:block;margin-top:8px;font-size:.85em;color:rgba(29,26,22,.65)}
+@media (max-width:760px){.vnote.long{width:clamp(180px,56vw,220px);font-size:19px}}

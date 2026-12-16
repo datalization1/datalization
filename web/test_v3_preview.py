@@ -12,7 +12,8 @@ PAGES = [p.name for p in urls_v2.urlpatterns if p.name != "booking_submit"]
 # Alle Seiten haben ein eigenes v3-Template (Szenen-Seiten, Textseiten, Seiten ohne Entwurf im v2c-Kleid).
 V3_TEMPLATES = PAGES
 SCENE_PAGES = {"home": "home", "odoo": "odoo", "it_fuer_kmu": "it", "monekey": "mk", "data_analytics": "daten",
-               "digitalisierung": "dig", "softwareentwicklung": "sw", "it_projektleitung": "pl", "it_support": "sup"}
+               "digitalisierung": "dig", "softwareentwicklung": "sw", "it_projektleitung": "pl", "it_support": "sup",
+               "ueber_datalization": "ueber"}
 
 
 @NO_MANIFEST

@@ -540,6 +540,28 @@
     child(6, draw);
   };
 
+  /* ---------- Über Datalization: ein Jahr im Abreisskalender ---------- */
+  PAGES.ueber = function () {
+    var hero = $q('.sp-hero'), sheets = $a('.sheet-m', hero), grow = $q('.sprout', hero), tallyEl = $q('.sp-stage .tally span', hero);
+    var duo = $q('.duo'), slog = $q('.ab-slogan'), notes = $a('.vnote'), last = sheets.length - 1;
+    function draw(p) {
+      var top = 0;
+      sheets.forEach(function (s, i) { if (i === last) return; var t = clamp((p - (.1 + i * .16)) / .14); if (t > .5) top = i + 1; s.style.setProperty('--t', easeIO(t).toFixed(3)); });
+      if (grow) grow.style.setProperty('--g', lerp(.78, 1.14, easeIO(clamp((p - .06) / .84))).toFixed(3));
+      txt(tallyEl, data(sheets[top], 'tally'));
+    }
+    subInit(hero, draw);
+    /* Kleine Bewegungen im Inhalt: zwei Ausbildungen rücken zusammen, der Slogan kommt an, die Zettel kleben fest.
+       Standardwert der Variablen ist 1 → bei reduzierter Bewegung (oder ohne Skript) ist alles sichtbar. */
+    updaters.push(function () {
+      if (reduce) return false;
+      if (duo) duo.style.setProperty('--d', easeIO(prog(duo, .94, .52)).toFixed(3));
+      if (slog) slog.style.setProperty('--k', easeIO(prog(slog, .96, .5)).toFixed(3));
+      notes.forEach(function (n, i) { n.style.setProperty('--t', easeIO(clamp(prog(n.parentNode, .98, .6) * 1.3 - i * .14)).toFixed(3)); });
+      return false;
+    });
+  };
+
   /* =====================================================================
      Scroll-Motor
      ===================================================================== */
