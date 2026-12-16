@@ -31,6 +31,19 @@ class V3PreviewTests(TestCase):
                 self.assertEqual(resp.status_code, 200, f"{name} [{lang}]")
                 self.assertContains(resp, 'name="robots" content="noindex', msg_prefix=f"{name} [{lang}]")
 
+    def test_no_template_syntax_leaks_into_pages(self):
+        """Mehrzeilige {# … #}-Kommentare o. Ä. dürfen nie als Text erscheinen."""
+        from web.models import CaseStudy
+        CaseStudy.objects.create(title="Leak-Test", category="K", published=True, date="2026-12-01", slug="leak")
+        for name in PAGES:
+            for lang in ("de", "en"):
+                with translation.override(lang):
+                    html = self.client.get(reverse(f"v3:{name}")).content.decode()
+                import re
+                html = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", "", html, flags=re.S)   # JSON-LD enthält legitim }}
+                for marker in ("{#", "#}", "{%", "%}", "{{", "}}"):
+                    self.assertNotIn(marker, html, f"{name} [{lang}]: {marker}")
+
     def test_v2_pages_stay_indexable(self):
         for name in PAGES:
             with translation.override("de"):
@@ -95,10 +108,10 @@ class V3PreviewTests(TestCase):
             resp = self.client.get(reverse("v3:home"))
         html = resp.content.decode()
         self.assertEqual(html.count('class="pj-tab'), 4)
-        self.assertEqual(html.count('role="tabpanel"'), 4)
+        self.assertEqual(html.count('role="region" id="pj-p'), 4)
         self.assertNotIn("Projekt Versteckt", html)
         # neueste zuerst: Delta ist das erste, gewählte Register
-        self.assertRegex(html, r'id="pj-t0"[^>]*aria-selected="true"[^>]*>.*?Projekt Delta')
+        self.assertRegex(html, r'id="pj-t0"[^>]*aria-expanded="true"[^>]*>.*?Projekt Delta')
         # Alpha: alle Blöcke, max. 5 Resultate, Tech-Liste ohne leere Einträge
         alpha = html.split("Projekt Alpha", 1)[1].split('class="pj-tab', 1)[0]
         for needle in ("Kunde", "KMU (Schweiz)", "Ausgangslage", "Vorher mühsam", "Lösung", "Die Lösung",

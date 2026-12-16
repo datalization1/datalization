@@ -13,7 +13,7 @@
 
     <div class="foot-cols">
       <div class="foot-col">
-        <h4>{% if LANGUAGE_CODE == 'de' %}Angebot{% else %}Services{% endif %}</h4>
+        <p class="foot-h">{% if LANGUAGE_CODE == 'de' %}Angebot{% else %}Services{% endif %}</p>
         <a href="{% url 'v2:odoo' %}">Odoo</a>
         <a href="{% url 'v2:it_fuer_kmu' %}">{% if LANGUAGE_CODE == 'de' %}IT für KMU{% else %}IT for SMEs{% endif %}</a>
         <a href="{% url 'v2:digitalisierung' %}">{% if LANGUAGE_CODE == 'de' %}Digitalisierung{% else %}Digitalization{% endif %}</a>
@@ -23,7 +23,7 @@
       </div>
 
       <div class="foot-col">
-        <h4>{% if LANGUAGE_CODE == 'de' %}Branchen &amp; Regionen{% else %}Sectors &amp; regions{% endif %}</h4>
+        <p class="foot-h">{% if LANGUAGE_CODE == 'de' %}Branchen &amp; Regionen{% else %}Sectors &amp; regions{% endif %}</p>
         <a href="{% url 'v2:odoo_partner' %}">Odoo Partner Zofingen</a>
         <a href="{% url 'v2:seo_olten' %}">Odoo Partner Olten</a>
         <a href="{% url 'v2:seo_erp_kmu' %}">{% if LANGUAGE_CODE == 'de' %}Geschäftssoftware für KMU{% else %}Business software for SMEs{% endif %}</a>
@@ -33,7 +33,7 @@
       </div>
 
       <div class="foot-col">
-        <h4>{% if LANGUAGE_CODE == 'de' %}Unternehmen{% else %}Company{% endif %}</h4>
+        <p class="foot-h">{% if LANGUAGE_CODE == 'de' %}Unternehmen{% else %}Company{% endif %}</p>
         <a href="{% url 'v2:ueber_datalization' %}">{% if LANGUAGE_CODE == 'de' %}Über Datalization{% else %}About Datalization{% endif %}</a>
         <a href="{% url 'v2:kontakt' %}">{% if LANGUAGE_CODE == 'de' %}Kontakt{% else %}Contact{% endif %}</a>
         <a href="{% url 'v2:booking' %}">{% if LANGUAGE_CODE == 'de' %}Erstgespräch buchen{% else %}Book a first meeting{% endif %}</a>
