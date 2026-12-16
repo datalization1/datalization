@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-29 11:31+0100\n"
+"POT-Creation-Date: 2026-12-16 12:51+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,441 +18,739 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "Client"
-msgstr ""
-
-msgid "Deutsche Version"
-msgstr ""
-
-msgid "Beim Result jeweils eine Aussage pro Zeile."
-msgstr ""
-
-msgid "English Version"
-msgstr ""
-
-msgid "Optional. Falls leer, wird auf die deutsche Version zurückgegriffen."
-msgstr ""
-
-msgid "KPIs & Tech"
-msgstr ""
-
+#: leadgen/admin.py:29 leadgen/admin.py:114 leadgen/admin.py:177
 msgid "Firma"
 msgstr ""
 
+#: leadgen/admin.py:31 leadgen/admin.py:115 web/admin.py:79 web/admin.py:98
+#: web/templates/partials_footer.html:54
 msgid "Kontakt"
 msgstr ""
 
+#: leadgen/admin.py:32
 msgid "Zefix (Handelsregister)"
 msgstr ""
 
+#: leadgen/admin.py:33 leadgen/admin.py:116 leadgen/admin.py:179
 msgid "Lead"
 msgstr ""
 
+#: leadgen/admin.py:34 leadgen/admin.py:117 leadgen/admin.py:180
 msgid "Odoo CRM"
 msgstr ""
 
+#: leadgen/admin.py:35 leadgen/admin.py:118 leadgen/admin.py:181
+#: leadgen/models.py:109
 msgid "Quelle"
 msgstr ""
 
+#: leadgen/admin.py:43 web/admin.py:17
 msgid "Als CSV exportieren (Excel)"
 msgstr ""
 
+#: leadgen/admin.py:62 leadgen/admin.py:188
 msgid "Ausgewählte als Leads nach Odoo pushen"
 msgstr ""
 
+#: leadgen/admin.py:67
 msgid "Odoo ist nicht konfiguriert (ODOO_URL/DB/USERNAME/API_KEY)."
 msgstr ""
 
+#: leadgen/admin.py:89 leadgen/admin.py:153 leadgen/admin.py:213
 #, python-format
 msgid "Odoo: %(p)d gepusht, %(s)d bereits vorhanden, %(f)d fehlgeschlagen."
 msgstr ""
 
+#: leadgen/admin.py:126
 msgid "Ausgewählte als Leads nach Odoo pushen (Monekey)"
 msgstr ""
 
+#: leadgen/admin.py:131 leadgen/admin.py:193
 msgid "Odoo ist nicht konfiguriert."
 msgstr ""
 
+#: leadgen/admin.py:178
 msgid "Einschätzung"
 msgstr ""
 
-msgid "Vorname"
-msgstr ""
-
-msgid "Nachname"
-msgstr ""
-
-msgid "Firma (optional)"
-msgstr ""
-
-msgid "Ihre E-Mail"
-msgstr ""
-
-msgid "Telefon (optional)"
-msgstr ""
-
-msgid "Ihre Nachricht…"
-msgstr ""
-
-msgid "Solution (DE)"
-msgstr ""
-
-msgid "Deutsche Version des Lösungstexts."
-msgstr ""
-
-msgid "Solution (EN)"
-msgstr ""
-
-msgid "English version of the solution text."
-msgstr ""
-
-msgid "Kurzbeschreibung des Kunden (keine Namen)."
-msgstr ""
-
-msgid "Problem (DE)"
-msgstr ""
-
-msgid "Deutsche Version: Welches Problem/Engpass bestand?"
-msgstr ""
-
-msgid "Problem (EN)"
-msgstr ""
-
-msgid "English version of the challenge description."
-msgstr ""
-
-msgid "Result Bullet points (DE)"
-msgstr ""
-
-msgid "Deutsche Aufzählung, je Zeile ein Punkt."
-msgstr ""
-
-msgid "Result Bullet points (EN)"
-msgstr ""
-
-msgid "English bullet points, one per line."
-msgstr ""
-
-msgid "Aktiv"
-msgstr ""
-
-msgid "Steuert, ob diese Case Study auf der Website angezeigt wird."
-msgstr ""
-
-msgid "First name"
-msgstr ""
-
-msgid "Last name"
-msgstr ""
-
-msgid "Company"
-msgstr ""
-
-msgid "Email"
-msgstr ""
-
-msgid "Phone"
-msgstr ""
-
-msgid "Requested service"
-msgstr ""
-
-msgid "Auswahl aus dem Kontaktformular."
-msgstr ""
-
-msgid "Message"
-msgstr ""
-
-msgid "Language"
-msgstr ""
-
-msgid "Processed"
-msgstr ""
-
-msgid "Contact message"
-msgstr ""
-
-msgid "Contact messages"
-msgstr ""
-
-msgid "Branches"
-msgstr ""
-
-msgid "Challenges"
-msgstr ""
-
-msgid "Start mode"
-msgstr ""
-
-msgid "Notes"
-msgstr ""
-
-msgid "Start request"
-msgstr ""
-
-msgid "Start requests"
-msgstr ""
-
+#: leadgen/models.py:23 web/templates/custom_admin.html:68
 msgid "Neu"
 msgstr ""
 
+#: leadgen/models.py:24
 msgid "Kontaktiert"
 msgstr ""
 
+#: leadgen/models.py:25
 msgid "Kein Interesse"
 msgstr ""
 
+#: leadgen/models.py:26
 msgid "Kunde"
 msgstr ""
 
+#: leadgen/models.py:36
+msgid "Gründung (HR-Eintrag)"
+msgstr ""
+
+#: leadgen/models.py:42
 msgid "Rechtsform"
 msgstr ""
 
+#: leadgen/models.py:43
 msgid "Sitz"
 msgstr ""
 
+#: leadgen/models.py:44
 msgid "Kanton"
 msgstr ""
 
+#: leadgen/models.py:45 leadgen/models.py:104
 msgid "Strasse"
 msgstr ""
 
+#: leadgen/models.py:48 leadgen/models.py:103 leadgen/models.py:143
 msgid "Ort"
 msgstr ""
 
+#: leadgen/models.py:49
 msgid "Zweck"
 msgstr ""
 
+#: leadgen/models.py:52 leadgen/models.py:107 leadgen/models.py:145
 msgid "Telefon"
 msgstr ""
 
+#: leadgen/models.py:53 leadgen/models.py:108
 msgid "E-Mail"
 msgstr ""
 
-#, fuzzy
-#| msgid "Website & Shop"
+#: leadgen/models.py:54 leadgen/models.py:106 web/templates/v3/odoo.html:47
 msgid "Website"
-msgstr "Website & shop"
+msgstr "Website"
 
+#: leadgen/models.py:55
 msgid "Kontaktperson"
 msgstr ""
 
+#: leadgen/models.py:58 leadgen/models.py:112 leadgen/models.py:152
+#: web/admin.py:81 web/admin.py:103
 msgid "Status"
 msgstr ""
 
+#: leadgen/models.py:59 leadgen/models.py:113 leadgen/models.py:153
 msgid "Notizen"
 msgstr ""
 
+#: leadgen/models.py:63
 msgid "Register-Status"
 msgstr ""
 
+#: leadgen/models.py:64
 msgid "Zefix-Link"
 msgstr ""
 
+#: leadgen/models.py:65
 msgid "HR-Auszug"
 msgstr ""
 
+#: leadgen/models.py:68 leadgen/models.py:116 leadgen/models.py:156
 msgid "Odoo-Lead-ID"
 msgstr ""
 
+#: leadgen/models.py:73
+msgid "Brief versendet am"
+msgstr ""
+
+#: leadgen/models.py:77
 msgid "Neue Firma"
 msgstr ""
 
+#: leadgen/models.py:78
 msgid "Neue Firmen"
 msgstr ""
 
+#: leadgen/models.py:105 leadgen/models.py:144
 msgid "Adresse"
 msgstr ""
 
+#: leadgen/models.py:110
 msgid "Marktplatz"
 msgstr ""
 
+#: leadgen/models.py:121
 msgid "Immobilienfirma (Monekey)"
 msgstr ""
 
+#: leadgen/models.py:122
 msgid "Immobilienfirmen (Monekey)"
 msgstr ""
 
+#: leadgen/models.py:142
 msgid "Segment"
 msgstr ""
 
+#: leadgen/models.py:146
 msgid "Prio"
 msgstr ""
 
+#: leadgen/models.py:147
 msgid "Grösse"
 msgstr ""
 
+#: leadgen/models.py:148
 #, fuzzy
 #| msgid "Mit wem Sie arbeiten"
 msgid "Mitarbeitende"
 msgstr "Who you work with"
 
+#: leadgen/models.py:149
 msgid "Quelle Grösse"
 msgstr ""
 
+#: leadgen/models.py:150
 msgid "Gesprächseinstieg"
 msgstr ""
 
+#: leadgen/models.py:161
 #, fuzzy
 #| msgid "Über Datalization"
 msgid "Akquise-Lead (Datalization)"
 msgstr "About Datalization"
 
+#: leadgen/models.py:162
 #, fuzzy
 #| msgid "Über Datalization"
 msgid "Akquise-Leads (Datalization)"
 msgstr "About Datalization"
 
+#: web/admin.py:13 web/templates/v2/partials/nav.html:15
+#: web/templates/v2/partials/odoo_subnav.html:3
+#: web/templates/v3/partials/nav.html:13
+msgid "Übersicht"
+msgstr "Overview"
+
+#: web/admin.py:31
+msgid "Als erledigt markieren"
+msgstr ""
+
+#: web/admin.py:34
+#, python-format
+msgid "%(n)d als erledigt markiert."
+msgstr ""
+
+#: web/admin.py:37
+msgid "Als offen markieren"
+msgstr ""
+
+#: web/admin.py:40
+#, python-format
+msgid "%(n)d als offen markiert."
+msgstr ""
+
+#: web/admin.py:56 web/models.py:16 web/templates/case_detail.html:39
+msgid "Client"
+msgstr ""
+
+#: web/admin.py:57
+msgid "Deutsche Version"
+msgstr ""
+
+#: web/admin.py:59
+msgid "Beim Result jeweils eine Aussage pro Zeile."
+msgstr ""
+
+#: web/admin.py:60
+msgid "English Version"
+msgstr ""
+
+#: web/admin.py:62
+msgid "Optional. Falls leer, wird auf die deutsche Version zurückgegriffen."
+msgstr ""
+
+#: web/admin.py:63
+msgid "KPIs & Tech"
+msgstr ""
+
+#: web/admin.py:80
+msgid "Anliegen & Nachricht"
+msgstr ""
+
+#: web/admin.py:99
+msgid "Anfrage"
+msgstr ""
+
+#: web/admin.py:101
+msgid ""
+"Hinweis zu den Feldnamen: branches = Thema/Anliegen · pains = Wunschdatum · "
+"start_mode = Wunschzeit."
+msgstr ""
+
+#: web/admin.py:106
+msgid "Anliegen"
+msgstr ""
+
+#: web/admin_views.py:42 web/views.py:256
+msgid "Falsches Passwort."
+msgstr ""
+
+#: web/admin_views.py:69
+msgid "Als erledigt markiert."
+msgstr ""
+
+#: web/admin_views.py:73
+msgid "Als offen markiert."
+msgstr ""
+
+#: web/admin_views.py:76
+msgid "Gelöscht."
+msgstr ""
+
+#: web/admin_views.py:139
+msgid "Sichtbarkeit geändert."
+msgstr ""
+
+#: web/admin_views.py:142
+msgid "Referenz gelöscht."
+msgstr ""
+
+#: web/admin_views.py:157
+msgid "Referenz gespeichert."
+msgstr ""
+
+#: web/admin_views.py:172
+msgid "Inhalts-Block gelöscht."
+msgstr ""
+
+#: web/admin_views.py:187
+msgid "Inhalts-Block gespeichert."
+msgstr ""
+
+#: web/forms.py:18
+msgid "leer = aus Titel"
+msgstr ""
+
+#: web/forms.py:49
+msgid "Vorname"
+msgstr ""
+
+#: web/forms.py:50
+msgid "Nachname"
+msgstr ""
+
+#: web/forms.py:51
+msgid "Firma (optional)"
+msgstr ""
+
+#: web/forms.py:52
+msgid "Ihre E-Mail"
+msgstr ""
+
+#: web/forms.py:53
+msgid "Telefon (optional)"
+msgstr ""
+
+#: web/forms.py:54
+msgid "Ihre Nachricht…"
+msgstr ""
+
+#: web/forms.py:61 web/forms.py:72
+msgid "Bitte wählen Sie ein Anliegen."
+msgstr ""
+
+#: web/models.py:10
+msgid "Solution (DE)"
+msgstr ""
+
+#: web/models.py:11
+msgid "Deutsche Version des Lösungstexts."
+msgstr ""
+
+#: web/models.py:12
+msgid "Solution (EN)"
+msgstr ""
+
+#: web/models.py:13
+msgid "English version of the solution text."
+msgstr ""
+
+#: web/models.py:17
+msgid "Kurzbeschreibung des Kunden (keine Namen)."
+msgstr ""
+
+#: web/models.py:18
+msgid "Problem (DE)"
+msgstr ""
+
+#: web/models.py:19
+msgid "Deutsche Version: Welches Problem/Engpass bestand?"
+msgstr ""
+
+#: web/models.py:20
+msgid "Problem (EN)"
+msgstr ""
+
+#: web/models.py:21
+msgid "English version of the challenge description."
+msgstr ""
+
+#: web/models.py:22
+msgid "Result Bullet points (DE)"
+msgstr ""
+
+#: web/models.py:23
+msgid "Deutsche Aufzählung, je Zeile ein Punkt."
+msgstr ""
+
+#: web/models.py:24
+msgid "Result Bullet points (EN)"
+msgstr ""
+
+#: web/models.py:25
+msgid "English bullet points, one per line."
+msgstr ""
+
+#: web/models.py:31
+msgid "Aktiv"
+msgstr ""
+
+#: web/models.py:33
+msgid "Steuert, ob diese Case Study auf der Website angezeigt wird."
+msgstr ""
+
+#: web/models.py:100 web/models.py:132
+msgid "First name"
+msgstr ""
+
+#: web/models.py:101 web/models.py:133
+msgid "Last name"
+msgstr ""
+
+#: web/models.py:102 web/models.py:134
+msgid "Company"
+msgstr ""
+
+#: web/models.py:104 web/models.py:135
+msgid "Email"
+msgstr ""
+
+#: web/models.py:105 web/models.py:136
+msgid "Phone"
+msgstr ""
+
+#: web/models.py:107
+msgid "Requested service"
+msgstr ""
+
+#: web/models.py:108
+msgid "Auswahl aus dem Kontaktformular."
+msgstr ""
+
+#: web/models.py:110
+msgid "Message"
+msgstr ""
+
+#: web/models.py:111 web/models.py:141
+msgid "Language"
+msgstr ""
+
+#: web/models.py:113 web/models.py:143
+msgid "Processed"
+msgstr ""
+
+#: web/models.py:117
+msgid "Odoo lead id"
+msgstr ""
+
+#: web/models.py:118
+msgid "Odoo synced at"
+msgstr ""
+
+#: web/models.py:122
+msgid "Contact message"
+msgstr ""
+
+#: web/models.py:123
+msgid "Contact messages"
+msgstr ""
+
+#: web/models.py:137
+msgid "Branches"
+msgstr ""
+
+#: web/models.py:138
+msgid "Challenges"
+msgstr ""
+
+#: web/models.py:139
+msgid "Start mode"
+msgstr ""
+
+#: web/models.py:140
+msgid "Notes"
+msgstr ""
+
+#: web/models.py:147
+msgid "Start request"
+msgstr ""
+
+#: web/models.py:148
+msgid "Start requests"
+msgstr ""
+
+#: web/models.py:169
+msgid "Schlüssel"
+msgstr ""
+
+#: web/models.py:170
+msgid "Technischer Name, z. B. home_hero_title."
+msgstr ""
+
+#: web/models.py:171
+#, fuzzy
+#| msgid "Rechnungen"
+msgid "Bezeichnung"
+msgstr "Invoices"
+
+#: web/models.py:172
+msgid "Für dich: wo/was ist dieser Block?"
+msgstr ""
+
+#: web/models.py:173
+msgid "Text (DE)"
+msgstr ""
+
+#: web/models.py:174
+msgid "Text (EN)"
+msgstr ""
+
+#: web/models.py:175
+msgid "Bild"
+msgstr ""
+
+#: web/models.py:180
+msgid "Inhalts-Block"
+msgstr ""
+
+#: web/models.py:181
+msgid "Inhalts-Blöcke"
+msgstr ""
+
+#: web/templates/base.html:145
 msgid "Skip to content"
 msgstr ""
 
+#: web/templates/case_detail.html:12 web/templates/case_detail.html:123
 msgid "Zur Übersicht"
 msgstr ""
 
+#: web/templates/case_detail.html:44
 msgid "Problem"
 msgstr ""
 
+#: web/templates/case_detail.html:49
 msgid "Result"
 msgstr ""
 
+#: web/templates/case_detail.html:64
 msgid "Technology Stack"
 msgstr ""
 
+#: web/templates/custom_admin.html:18 web/templates/custom_admin.html:31
 msgid "Dashboard"
 msgstr ""
 
+#: web/templates/custom_admin.html:19 web/templates/custom_admin.html:44
+#: web/templates/custom_admin.html:58
 msgid "Kontaktanfragen"
 msgstr ""
 
+#: web/templates/custom_admin.html:20 web/templates/custom_admin.html:39
+#: web/templates/custom_admin.html:99
 msgid "Case Studies"
 msgstr ""
 
+#: web/templates/custom_admin.html:21 web/templates/custom_admin.html:49
 msgid "Kurz-Check Leads"
 msgstr ""
 
+#: web/templates/custom_admin.html:24
 msgid "Abmelden"
 msgstr ""
 
+#: web/templates/custom_admin.html:32
 msgid "Willkommen zurück! Hier ist deine Übersicht."
 msgstr ""
 
+#: web/templates/custom_admin.html:34
 msgid "Logout"
 msgstr ""
 
+#: web/templates/custom_admin.html:41
 msgid "aktiv"
 msgstr ""
 
+#: web/templates/custom_admin.html:41
 msgid "verborgen"
 msgstr ""
 
+#: web/templates/custom_admin.html:46 web/templates/custom_admin.html:51
 msgid "offen"
 msgstr ""
 
+#: web/templates/custom_admin.html:46 web/templates/custom_admin.html:51
 msgid "erledigt"
 msgstr ""
 
+#: web/templates/custom_admin.html:59
 msgid "Verwalte eingehende Anfragen"
 msgstr ""
 
+#: web/templates/custom_admin.html:62
 msgid "Suche nach Name oder E-Mail"
 msgstr ""
 
+#: web/templates/custom_admin.html:63
 msgid "Alle Status"
 msgstr ""
 
+#: web/templates/custom_admin.html:69
 msgid "Abgeschlossen"
 msgstr ""
 
+#: web/templates/custom_admin.html:82
 msgid "Erledigt,Neu"
 msgstr ""
 
+#: web/templates/custom_admin.html:87
 msgid "Keine Einträge."
 msgstr ""
 
+#: web/templates/custom_admin.html:91
 msgid "Wähle eine Anfrage aus, um Details anzuzeigen."
 msgstr ""
 
+#: web/templates/custom_admin.html:100
 msgid "Projekte verwalten"
 msgstr ""
 
+#: web/templates/custom_admin.html:103
 msgid "Suche nach Titel oder Kunde"
 msgstr ""
 
+#: web/templates/custom_admin.html:104
 msgid "Neue Case Study"
 msgstr ""
 
+#: web/templates/custom_admin.html:119
 msgid "Veröffentlicht"
 msgstr ""
 
+#: web/templates/custom_admin.html:119
 msgid "Entwurf"
 msgstr ""
 
+#: web/templates/custom_admin.html:134
 msgid "Verstecken"
 msgstr ""
 
+#: web/templates/custom_admin.html:134
 msgid "Veröffentlichen"
 msgstr ""
 
+#: web/templates/custom_admin.html:140
 msgid "Keine Case Studies gefunden."
 msgstr ""
 
+#: web/templates/custom_admin.html:149
 msgid "Kunden"
 msgstr ""
 
+#: web/templates/custom_admin.html:150
 msgid "Verwalte Kundendaten"
 msgstr ""
 
+#: web/templates/custom_admin.html:152
 msgid "Neuer Kunde"
 msgstr ""
 
+#: web/templates/custom_admin.html:154
 msgid ""
 "Keine Kundendaten hinterlegt. Dies ist ein Platzhalter – bitte anpassen, "
 "sobald ein Kundenmodell existiert."
 msgstr ""
 
+#: web/templates/custom_admin.html:160
 msgid "Inhalte"
 msgstr ""
 
+#: web/templates/custom_admin.html:161
 msgid "Texte verwalten"
 msgstr ""
 
+#: web/templates/custom_admin.html:164
 msgid "DE"
 msgstr ""
 
+#: web/templates/custom_admin.html:165
 msgid "EN"
 msgstr ""
 
+#: web/templates/custom_admin.html:168
 msgid ""
 "Content-Editing noch nicht angebunden. Sobald ein CMS/Modelle vorhanden "
 "sind, können hier Felder erscheinen."
 msgstr ""
 
+#: web/templates/custom_admin_login.html:13
 msgid "Admin Login"
 msgstr ""
 
+#: web/templates/custom_admin_login.html:14
 msgid "Bitte Passwort eingeben, um das interne Admin-Panel zu öffnen."
 msgstr ""
 
+#: web/templates/custom_admin_login.html:17
 msgid "Passwort"
 msgstr ""
 
+#: web/templates/custom_admin_login.html:19
 msgid "Anmelden"
 msgstr ""
 
+#: web/templates/partials_nav.html:9 web/templates/v2/partials/nav.html:44
+#: web/templates/v3/partials/nav.html:42
 msgid "Menü öffnen"
 msgstr "Open menu"
 
+#: web/templates/v2/base_v2.html:87 web/templates/v3/base.html:84
 msgid "Zum Inhalt springen"
 msgstr "Skip to content"
 
+#: web/templates/v2/booking.html:13 web/templates/v2/data_analytics.html:13
+#: web/templates/v2/datenschutz.html:13
+#: web/templates/v2/digitalisierung.html:13 web/templates/v2/impressum.html:13
+#: web/templates/v2/kontakt.html:13 web/templates/v2/monekey.html:14
+#: web/templates/v2/odoo.html:13 web/templates/v2/odoo_einfuehrung.html:13
+#: web/templates/v2/odoo_partner_zofingen.html:13
+#: web/templates/v2/odoo_vergleich.html:13 web/templates/v2/odoo_wieso.html:13
+#: web/templates/v2/partials/footer.html:7 web/templates/v2/partials/nav.html:5
+#: web/templates/v2/seo_buchhaltung.html:13
+#: web/templates/v2/seo_erp_kmu.html:13 web/templates/v2/seo_handwerk.html:13
+#: web/templates/v2/seo_olten.html:13 web/templates/v2/seo_treuhand.html:13
+#: web/templates/v2/softwareentwicklung.html:13
+#: web/templates/v2/ueber_datalization.html:14 web/templates/v3/odoo.html:16
+#: web/templates/v3/partials/footer.html:7 web/templates/v3/partials/nav.html:5
 msgid "Startseite"
 msgstr "Home"
 
+#: web/templates/v2/data_analytics.html:5
 msgid "Dashboards & Reporting für KMU – Zahlen auf einen Blick | Datalization"
 msgstr ""
 "Dashboards & reporting for small businesses – your numbers at a glance | "
 "Datalization"
 
+#: web/templates/v2/data_analytics.html:6
 msgid ""
 "Auswertungen und Dashboards für kleine Betriebe: Ihre wichtigsten Kennzahlen "
 "auf einen Blick, automatisch statt von Hand. Auf moderner Microsoft-"
@@ -462,9 +760,12 @@ msgstr ""
 "automatically instead of by hand. Built on modern Microsoft technology "
 "(Power BI, Microsoft Fabric)."
 
+#: web/templates/v2/data_analytics.html:7
+#: web/templates/v2/data_analytics.html:14
 msgid "Ihre Zahlen auf einen Blick."
 msgstr "Your numbers at a glance."
 
+#: web/templates/v2/data_analytics.html:15
 msgid ""
 "Die wichtigsten Kennzahlen Ihres Betriebs sind da – nur verteilt über Odoo, "
 "Excel und ein paar Vorsysteme. Ich bringe sie zusammen und mache sichtbar, "
@@ -474,15 +775,20 @@ msgstr ""
 "Excel and a few other systems. I bring them together and make it clear how "
 "your business is really doing. Without Excel tinkering on the weekend."
 
+#: web/templates/v2/data_analytics.html:18
 msgid "Person betrachtet Balkendiagramme auf einem Laptop"
 msgstr "A person looking at bar charts on a laptop"
 
+#: web/templates/v2/data_analytics.html:25
+#: web/templates/v2/digitalisierung.html:25
 msgid "Was ich für Sie tue"
 msgstr "What I do for you"
 
+#: web/templates/v2/data_analytics.html:29
 msgid "Saubere Datengrundlage"
 msgstr "A clean data foundation"
 
+#: web/templates/v2/data_analytics.html:30
 msgid ""
 "Ich hole Ihre Zahlen aus Odoo, Excel und Vorsystemen zusammen, bereinige sie "
 "und bringe sie an einen Ort, dem Sie vertrauen können."
@@ -490,9 +796,11 @@ msgstr ""
 "I pull your figures together from Odoo, Excel and other systems, clean them "
 "up and bring them to one place you can trust."
 
+#: web/templates/v2/data_analytics.html:34
 msgid "Dashboards, die Sie verstehen"
 msgstr "Dashboards you understand"
 
+#: web/templates/v2/data_analytics.html:35
 msgid ""
 "Umsatz, offene Posten, Auslastung: die Kennzahlen, die für Sie zählen – "
 "aktuell, verständlich und ohne Fachchinesisch."
@@ -500,9 +808,11 @@ msgstr ""
 "Revenue, open items, capacity: the figures that matter to you – up to date, "
 "clear and without the jargon."
 
+#: web/templates/v2/data_analytics.html:39
 msgid "Schluss mit Excel-Bastelei"
 msgstr "No more Excel tinkering"
 
+#: web/templates/v2/data_analytics.html:40
 msgid ""
 "Ihre Auswertungen aktualisieren sich automatisch, statt dass Sie sie am "
 "Sonntagabend von Hand zusammenklicken."
@@ -510,9 +820,11 @@ msgstr ""
 "Your reports update automatically, instead of you piecing them together by "
 "hand on a Sunday evening."
 
+#: web/templates/v2/data_analytics.html:44
 msgid "Wächst mit Ihrem Betrieb"
 msgstr "Grows with your business"
 
+#: web/templates/v2/data_analytics.html:45
 msgid ""
 "Vom einfachen Report bis zur Datenplattform – wenn Ihr Betrieb mehr braucht, "
 "skaliert die Lösung mit, ohne neu anzufangen."
@@ -520,9 +832,11 @@ msgstr ""
 "From a simple report to a full data platform – when your business needs "
 "more, the solution scales with you, without starting over."
 
+#: web/templates/v2/data_analytics.html:53
 msgid "Auf solider Technik gebaut"
 msgstr "Built on solid technology"
 
+#: web/templates/v2/data_analytics.html:55
 msgid ""
 "Ich arbeite mit Werkzeugen, die auch grosse Unternehmen einsetzen – richtig "
 "dimensioniert für einen Kleinbetrieb. So bekommen Sie professionelle "
@@ -532,6 +846,7 @@ msgstr ""
 "business. So you get professional reporting without needing your own data "
 "team."
 
+#: web/templates/v2/data_analytics.html:70
 msgid ""
 "Im kostenlosen Erstgespräch schauen wir, welche Zahlen Ihnen heute fehlen – "
 "und wie wir sie sichtbar machen."
@@ -539,9 +854,21 @@ msgstr ""
 "In a free first call we look at which figures you're missing today – and how "
 "we make them visible."
 
+#: web/templates/v2/data_analytics.html:72
+#: web/templates/v2/digitalisierung.html:58 web/templates/v2/home.html:19
+#: web/templates/v2/odoo.html:143 web/templates/v2/odoo_einfuehrung.html:204
+#: web/templates/v2/odoo_vergleich.html:116
+#: web/templates/v2/odoo_wieso.html:195
+#: web/templates/v2/seo_buchhaltung.html:76
+#: web/templates/v2/seo_erp_kmu.html:76 web/templates/v2/seo_handwerk.html:76
+#: web/templates/v2/seo_olten.html:61 web/templates/v2/seo_treuhand.html:84
+#: web/templates/v2/softwareentwicklung.html:16
+#: web/templates/v2/softwareentwicklung.html:87 web/templates/v3/odoo.html:21
+#: web/templates/v3/odoo.html:80
 msgid "Kostenloses Erstgespräch"
 msgstr "Book a free call"
 
+#: web/templates/v2/digitalisierung.html:5
 #, fuzzy
 #| msgid ""
 #| "Datenmigration, Automatisierung & Softwareentwicklung für KMU | "
@@ -551,6 +878,7 @@ msgstr ""
 "Data migration, automation & software development for SMEs | Datalization "
 "Zofingen"
 
+#: web/templates/v2/digitalisierung.html:6
 #, fuzzy
 #| msgid ""
 #| "Daten sauber aus Altsystemen übernehmen, Abläufe automatisieren und "
@@ -566,9 +894,12 @@ msgstr ""
 "missing software individually. Digitalization & software development for "
 "small businesses – without data loss, at a fixed price."
 
+#: web/templates/v2/digitalisierung.html:7
+#: web/templates/v2/digitalisierung.html:14
 msgid "Digitalisieren, ohne dass Daten verloren gehen."
 msgstr "Digitalize without losing data."
 
+#: web/templates/v2/digitalisierung.html:15
 msgid ""
 "Der heikelste Moment jeder Digitalisierung ist der Umzug: Kundendaten, "
 "Artikel, Belege und Historie stecken im alten System – und sollen "
@@ -578,12 +909,15 @@ msgstr ""
 "products, receipts and history are stuck in the old system – and need to "
 "arrive complete and correct in the new one. That's exactly my core expertise."
 
+#: web/templates/v2/digitalisierung.html:18
 msgid "Laptop mit Code-Editor und Kaffee im warmen Licht"
 msgstr "A laptop with a code editor and coffee in warm light"
 
+#: web/templates/v2/digitalisierung.html:32
 msgid "Datenübernahme bei Systemwechseln."
 msgstr "Data migration when switching systems."
 
+#: web/templates/v2/digitalisierung.html:32
 msgid ""
 "Ich hole Ihre Daten aus dem Altsystem, bereinige sie und bringe sie "
 "strukturiert ins neue – nachvollziehbar und geprüft."
@@ -591,9 +925,11 @@ msgstr ""
 "I pull your data from the old system, clean it up and bring it into the new "
 "one in a structured way – traceable and verified."
 
+#: web/templates/v2/digitalisierung.html:33
 msgid "Automatisierung wiederkehrender Abläufe."
 msgstr "Automation of recurring processes."
 
+#: web/templates/v2/digitalisierung.html:33
 msgid ""
 "Rechnungen, Mahnungen, Berichte, Dateiablage: Was sich wiederholt, kann der "
 "Computer übernehmen."
@@ -601,9 +937,11 @@ msgstr ""
 "Invoices, reminders, reports, file storage: whatever repeats, the computer "
 "can take over."
 
+#: web/templates/v2/digitalisierung.html:34
 msgid "Individuelle Softwareentwicklung."
 msgstr "Custom software development."
 
+#: web/templates/v2/digitalisierung.html:34
 msgid ""
 "Wo Standardsoftware aufhört, baue ich das fehlende Stück: massgeschneiderte "
 "Anwendungen, Schnittstellen und Erweiterungen."
@@ -611,9 +949,11 @@ msgstr ""
 "Where standard software ends, I build the missing piece: bespoke "
 "applications, interfaces and extensions."
 
+#: web/templates/v2/digitalisierung.html:35
 msgid "IT-Support und Betrieb."
 msgstr "IT support and operations."
 
+#: web/templates/v2/digitalisierung.html:35
 msgid ""
 "Ich betreue bestehende Anwendungen und halte sie am Laufen – zuverlässig und "
 "erreichbar."
@@ -621,9 +961,11 @@ msgstr ""
 "I look after existing applications and keep them running – reliably and "
 "reachable."
 
+#: web/templates/v2/digitalisierung.html:44
 msgid "So gehen wir vor"
 msgstr "How we proceed"
 
+#: web/templates/v2/digitalisierung.html:46
 msgid ""
 "Am Anfang steht der Digitalisierungs-Check: Ich schaue mir Ihre heutigen "
 "Abläufe an und zeige Ihnen, wo Digitalisierung wirklich etwas bringt – und "
@@ -635,6 +977,10 @@ msgstr ""
 "You get a concrete proposal with a fixed-price quote. Only then do you "
 "decide."
 
+#: web/templates/v2/digitalisierung.html:56 web/templates/v2/monekey.html:127
+#: web/templates/v2/odoo.html:140 web/templates/v2/odoo_einfuehrung.html:201
+#: web/templates/v2/odoo_partner_zofingen.html:63
+#: web/templates/v2/softwareentwicklung.html:85
 msgid ""
 "Vor jedem Projekt erhalten Sie eine Festpreisofferte. Was sie kostet und "
 "enthält, besprechen wir im kostenlosen Erstgespräch."
@@ -642,9 +988,11 @@ msgstr ""
 "Before every project you receive a fixed-price quote. What it costs and "
 "includes, we discuss in a free first call."
 
+#: web/templates/v2/home.html:5
 msgid "ERP & CRM für Kleinbetriebe | Odoo Partner Zofingen – Datalization"
 msgstr "ERP & CRM for small businesses | Odoo Partner Zofingen – Datalization"
 
+#: web/templates/v2/home.html:6
 msgid ""
 "Geschäftssoftware, Automatisierung und saubere Daten für kleine Betriebe. "
 "Odoo-Einführung mit Festpreisofferte. Kostenloses Erstgespräch in der Region "
@@ -654,15 +1002,22 @@ msgstr ""
 "implementation with a fixed-price quote. Free first call in the Zofingen "
 "region."
 
+#: web/templates/v2/home.html:7
 msgid "Ihr Betrieb in einem System – statt in fünf Programmen."
 msgstr "Your business in one system – instead of five programs."
 
+#: web/templates/v2/home.html:16
 msgid "Ihr Betrieb in einem System – <em>statt in fünf Programmen.</em>"
 msgstr "Your business in one system – <em>instead of five programs.</em>"
 
+#: web/templates/v2/home.html:17 web/templates/v2/partials/footer.html:11
+#: web/templates/v2/ueber_datalization.html:47
+#: web/templates/v2/ueber_datalization.html:70
+#: web/templates/v3/partials/footer.html:11
 msgid "Einfache Lösungen schaffen"
 msgstr "Creating simple solutions"
 
+#: web/templates/v2/home.html:18
 msgid ""
 "Datalization macht kleine Betriebe digital effizient: Geschäftssoftware, "
 "Automatisierung und saubere Daten, alles aus einer Hand. Für Betriebe ohne "
@@ -672,27 +1027,41 @@ msgstr ""
 "automation and clean data, all from one source. For businesses without their "
 "own IT department – in the Zofingen region and beyond."
 
+#: web/templates/v2/home.html:36
 msgid "Offerten"
 msgstr "Quotes"
 
+#: web/templates/v2/home.html:37 web/templates/v2/odoo.html:24
+#: web/templates/v3/odoo.html:30
 msgid "Rechnungen"
 msgstr "Invoices"
 
+#: web/templates/v2/home.html:38 web/templates/v2/odoo.html:22
+#: web/templates/v2/odoo.html:42 web/templates/v2/odoo.html:85
+#: web/templates/v3/odoo.html:30 web/templates/v3/odoo.html:47
+#: web/templates/v3/odoo.html:57
 msgid "Lager"
 msgstr "Inventory"
 
+#: web/templates/v2/home.html:39 web/templates/v2/odoo.html:25
+#: web/templates/v2/odoo.html:41 web/templates/v3/odoo.html:30
+#: web/templates/v3/odoo.html:47
 msgid "Buchhaltung"
 msgstr "Accounting"
 
+#: web/templates/v2/home.html:40
 msgid "Excel-Listen"
 msgstr "Excel lists"
 
+#: web/templates/v2/home.html:57
 msgid "Womit ich Ihnen helfe"
 msgstr "How I can help you"
 
+#: web/templates/v2/home.html:63
 msgid "Ihr Betrieb in einem System"
 msgstr "Your business in one system"
 
+#: web/templates/v2/home.html:64
 msgid ""
 "Offerten, Rechnungen, Lager, Projekte und Buchhaltung an einem Ort – statt "
 "in fünf Programmen und zwanzig Excel-Listen."
@@ -700,12 +1069,15 @@ msgstr ""
 "Quotes, invoices, inventory, projects and accounting in one place – instead "
 "of five programs and twenty Excel lists."
 
+#: web/templates/v2/home.html:65
 msgid "Mehr zur Geschäftssoftware"
 msgstr "More on business software"
 
+#: web/templates/v2/home.html:69
 msgid "Digitalisieren ohne Datenverlust"
 msgstr "Digitalize without data loss"
 
+#: web/templates/v2/home.html:70
 msgid ""
 "Ich hole Ihre Daten sauber aus den alten Systemen, automatisiere das "
 "Wiederkehrende und baue, was fehlt."
@@ -713,12 +1085,15 @@ msgstr ""
 "I pull your data cleanly out of the old systems, automate the recurring work "
 "and build what's missing."
 
+#: web/templates/v2/home.html:71
 msgid "Mehr zu Digitalisierung & Entwicklung"
 msgstr "More on digitalization & development"
 
+#: web/templates/v2/home.html:75
 msgid "Dokumente teilen, ohne E-Mail-Chaos"
 msgstr "Share documents without the email chaos"
 
+#: web/templates/v2/home.html:76
 msgid ""
 "Ein Portal, in dem Ihre Kunden ihre Unterlagen finden – statt Anhängen in "
 "zehn Mail-Verläufen."
@@ -726,21 +1101,135 @@ msgstr ""
 "A portal where your clients find their documents – instead of attachments in "
 "ten email threads."
 
+#: web/templates/v2/home.html:77 web/templates/v2/seo_treuhand.html:55
 msgid "Mehr zu Monekey"
 msgstr "More on Monekey"
 
+#: web/templates/v2/home.html:81
+msgid "Onboarding, Begleitung und Support"
+msgstr ""
+
+#: web/templates/v2/home.html:82
+msgid ""
+"Ihr Team lernt die Business Software sicher bedienen. Nach dem Go-Live "
+"begleiten wir Sie im Alltag und helfen bei Fragen und Anpassungen."
+msgstr ""
+
+#: web/templates/v2/home.html:83
+#, fuzzy
+#| msgid "Einführung"
+msgid "Mehr zur Einführung"
+msgstr "Rollout"
+
+#: web/templates/v2/home.html:93
+msgid "Expertise aus einer Hand"
+msgstr ""
+
+#: web/templates/v2/home.html:96
+msgid ""
+"Von der Geschäftssoftware über eigene Anwendungen bis zum IT-Betrieb: "
+"Datalization deckt ab, was ein kleiner Betrieb für seine Digitalisierung "
+"braucht – und verbindet es zu einem Ganzen."
+msgstr ""
+
+#: web/templates/v2/home.html:100
+#, fuzzy
+#| msgid "Mehr zur Geschäftssoftware"
+msgid "Odoo & Geschäftssoftware"
+msgstr "More on business software"
+
+#: web/templates/v2/home.html:101
+#, fuzzy
+#| msgid "Offerten, Rechnungen, Lager und Buchhaltung – endlich an einem Ort."
+msgid ""
+"Einführung, Einrichtung und Schulung – Offerten, Rechnungen, Lager, Projekte "
+"und Buchhaltung in einem System."
+msgstr "Quotes, invoices, inventory and accounting – finally in one place."
+
+#: web/templates/v2/home.html:105
+#, fuzzy
+#| msgid "Digitalisieren ohne Datenverlust"
+msgid "Digitalisierung & Datenübernahme"
+msgstr "Digitalize without data loss"
+
+#: web/templates/v2/home.html:106
+msgid ""
+"Abläufe aufnehmen, Papier ablösen, Daten verlustfrei aus alten Systemen "
+"übernehmen."
+msgstr ""
+
+#: web/templates/v2/home.html:110
+#, fuzzy
+#| msgid "Individuelle Softwareentwicklung."
+msgid "Softwareentwicklung"
+msgstr "Custom software development."
+
+#: web/templates/v2/home.html:111
+msgid ""
+"Apps, Kundenportale und Schnittstellen, wenn Standardsoftware nicht reicht."
+msgstr ""
+
+#: web/templates/v2/home.html:115
+msgid "Daten & Analyse"
+msgstr ""
+
+#: web/templates/v2/home.html:116
+msgid ""
+"Saubere Daten, automatische Auswertungen und Dashboards – Ihre Zahlen auf "
+"einen Blick."
+msgstr ""
+
+#: web/templates/v2/home.html:120
+#, fuzzy
+#| msgid "Projekte"
+msgid "IT-Projektleitung"
+msgstr "Projects"
+
+#: web/templates/v2/home.html:121
+msgid ""
+"Planung, Anbieter-Koordination und Einführung – Ihr IT-Projekt sauber "
+"geführt bis zum Ziel."
+msgstr ""
+
+#: web/templates/v2/home.html:125
+msgid "IT-Support & Microsoft 365"
+msgstr ""
+
+#: web/templates/v2/home.html:126
+msgid ""
+"Lizenzen, Geräte, E-Mail und Sicherheit – damit Ihre IT läuft und Sie "
+"arbeiten können."
+msgstr ""
+
+#: web/templates/v2/home.html:129
+msgid "Werkzeuge"
+msgstr ""
+
+#: web/templates/v2/home.html:138
+msgid "Umgesetzte Projekte"
+msgstr ""
+
+#: web/templates/v2/home.html:139
+msgid "Auswahl"
+msgstr ""
+
+#: web/templates/v2/home.html:162
 msgid "Vier Schritte – ohne Überraschungen"
 msgstr "Four steps – no surprises"
 
+#: web/templates/v2/home.html:167
 msgid "Erstgespräch (kostenlos)."
 msgstr "First call (free)."
 
+#: web/templates/v2/home.html:167
 msgid "Wir schauen in 30 Minuten, ob es passt. Unverbindlich."
 msgstr "We take 30 minutes to see whether it's a fit. No obligation."
 
+#: web/templates/v2/home.html:168
 msgid "Digitalisierungs-Check."
 msgstr "Digitalization check."
 
+#: web/templates/v2/home.html:168
 msgid ""
 "Ich analysiere Ihre heutigen Abläufe und zeige konkret, was sich lohnt – "
 "inklusive Festpreisofferte."
@@ -748,15 +1237,19 @@ msgstr ""
 "I analyze your current processes and show concretely what's worthwhile – "
 "including a fixed-price quote."
 
+#: web/templates/v2/home.html:169
 msgid "Umsetzung."
 msgstr "Implementation."
 
+#: web/templates/v2/home.html:169
 msgid "Einführung, Datenübernahme, Schulung – zum vereinbarten Festpreis."
 msgstr "Setup, data migration, training – at the agreed fixed price."
 
+#: web/templates/v2/home.html:170
 msgid "Betreuung."
 msgstr "Ongoing support."
 
+#: web/templates/v2/home.html:170
 msgid ""
 "Nach dem Go-Live lasse ich Sie nicht allein: Support, Updates und "
 "Weiterentwicklung gehören dazu."
@@ -764,9 +1257,11 @@ msgstr ""
 "After go-live I don't leave you on your own: support, updates and further "
 "development are all part of it."
 
+#: web/templates/v2/home.html:174
 msgid "Sie wissen vorher, was es kostet."
 msgstr "You know what it costs upfront."
 
+#: web/templates/v2/home.html:174
 msgid ""
 "Jedes Projekt startet mit einer Pauschale und einem klar umrissenen Umfang. "
 "Mehraufwand gibt es nur, wenn Sie ihm vorher zustimmen – keine "
@@ -775,15 +1270,19 @@ msgstr ""
 "Every project starts with a fixed fee and a clearly defined scope. Extra "
 "work only happens if you agree to it in advance – no surprises."
 
+#: web/templates/v2/home.html:183
 msgid "Arbeiten am Schreibtisch mit Laptop, Notizen und Auswertungen"
 msgstr "Working at a desk with laptop, notes and reports"
 
+#: web/templates/v2/home.html:185 web/templates/v2/ueber_datalization.html:54
 msgid "Wofür Datalization steht"
 msgstr "What Datalization stands for"
 
+#: web/templates/v2/home.html:186
 msgid "Ein System, ein Ansprechpartner, ein klarer Preis."
 msgstr "One system, one contact, one clear price."
 
+#: web/templates/v2/home.html:186
 msgid ""
 "Datalization bringt die Software kleiner Betriebe in Ordnung – persönlich "
 "umgesetzt von der Person, die Ihre Lösung auch baut, zum Festpreis statt mit "
@@ -793,6 +1292,7 @@ msgstr ""
 "personally by the person who also builds your solution, at a fixed price "
 "instead of surprises."
 
+#: web/templates/v2/home.html:187
 msgid ""
 "Technik, die zum Betrieb passt – nicht umgekehrt. Und wenn ein Projekt nicht "
 "zu Datalization passt, erfahren Sie das im Erstgespräch offen – samt "
@@ -802,33 +1302,48 @@ msgstr ""
 "project isn't a fit for Datalization, you'll hear it openly in the first "
 "call – including a pointer to who would be the better choice."
 
+#: web/templates/v2/home.html:199
 msgid "Vorher"
 msgstr "Before"
 
+#: web/templates/v2/home.html:200
 msgid "Nachher"
 msgstr "After"
 
+#: web/templates/v2/home.html:201
 msgid "[Platzhalter ab Projekt 1: Referenzgeschichte mit Zahlen]"
 msgstr "[Placeholder from project 1: reference story with figures]"
 
+#: web/templates/v2/home.html:214
 msgid "Reden wir über Ihren Betrieb."
 msgstr "Let's talk about your business."
 
+#: web/templates/v2/home.html:215
 msgid ""
 "30 Minuten, kostenlos, unverbindlich – danach wissen Sie, ob und wie sich "
 "Digitalisierung für Sie lohnt."
-msgstr "30 minutes, free, non-binding – afterwards you'll know whether and how digitalization pays off for you."
+msgstr ""
+"30 minutes, free, non-binding – afterwards you'll know whether and how "
+"digitalization pays off for you."
 
+#: web/templates/v2/home.html:217
 msgid "Termin wählen"
 msgstr "Pick a time"
 
+#: web/templates/v2/home.html:218 web/templates/v2/odoo.html:144
+#: web/templates/v2/odoo_einfuehrung.html:205
+#: web/templates/v2/odoo_vergleich.html:117
+#: web/templates/v2/odoo_wieso.html:196 web/templates/v3/odoo.html:22
+#: web/templates/v3/odoo.html:81
 msgid "Odoo testen"
 msgstr "Try Odoo"
 
+#: web/templates/v2/monekey.html:5
 msgid "Monekey – Dokumentenportal für Verwaltungen & Treuhänder | Datalization"
 msgstr ""
 "Monekey – document portal for property managers & fiduciaries | Datalization"
 
+#: web/templates/v2/monekey.html:6
 msgid ""
 "Ein Portal, in dem Ihre Kunden ihre Unterlagen finden – statt in E-Mail-"
 "Anhängen. Monekey, das schlanke Dokumentenportal für Immobilienverwaltungen, "
@@ -838,9 +1353,11 @@ msgstr ""
 "attachments. Monekey, the lean document portal for property managers, "
 "fiduciaries and brokers."
 
+#: web/templates/v2/monekey.html:7 web/templates/v2/monekey.html:15
 msgid "Dokumente teilen, ohne E-Mail-Chaos."
 msgstr "Share documents without the email chaos."
 
+#: web/templates/v2/monekey.html:16
 msgid ""
 "Abrechnungen, Verträge, Protokolle: Wer Immobilien verwaltet, Mandate "
 "betreut oder Kunden berät, verschickt täglich Dokumente – und sucht sie "
@@ -850,6 +1367,7 @@ msgstr ""
 "mandates or advising clients sends documents every day – and hunts for them "
 "the next day across ten email threads."
 
+#: web/templates/v2/monekey.html:20
 msgid ""
 "Monekey – Dokumente wandern in die zentrale Ablage und werden sicher ins "
 "Kundenportal freigegeben"
@@ -857,43 +1375,56 @@ msgstr ""
 "Monekey – documents move into central storage and are securely released to "
 "the client portal"
 
+#: web/templates/v2/monekey.html:28
 msgid "Das kennen Sie?"
 msgstr "Sound familiar?"
 
+#: web/templates/v2/monekey.html:31
 msgid "Heute"
 msgstr "Today"
 
+#: web/templates/v2/monekey.html:33
 msgid "Dokumente verteilt über E-Mail, Netzlaufwerk und Cloud-Ordner."
 msgstr "Documents scattered across email, network drives and cloud folders."
 
+#: web/templates/v2/monekey.html:34
 msgid "Endlose Mail-Ketten mit Anhängen – unklar, welche Version gilt."
 msgstr ""
 "Endless email chains with attachments – unclear which version is current."
 
+#: web/templates/v2/monekey.html:35
 msgid "Kunden fragen dieselben Unterlagen immer wieder an."
 msgstr "Clients keep asking for the same documents again and again."
 
+#: web/templates/v2/monekey.html:36
 msgid "Sensible Daten gehen ungeschützt per Mail hin und her."
 msgstr "Sensitive data goes back and forth unprotected by email."
 
+#: web/templates/v2/monekey.html:40
 msgid "Mit Monekey"
 msgstr "With Monekey"
 
+#: web/templates/v2/monekey.html:42
 msgid "Eine zentrale, mandantenfähige Ablage für alle Dokumente."
 msgstr "One central, multi-client repository for all documents."
 
+#: web/templates/v2/monekey.html:43
 msgid "Ein sicheres Kundenportal, in dem sich Kunden selbst bedienen."
 msgstr "A secure client portal where clients serve themselves."
 
+#: web/templates/v2/monekey.html:44
 msgid "Rollen und Berechtigungen bis auf einzelne Dokumente."
 msgstr "Roles and permissions down to individual documents."
 
+#: web/templates/v2/monekey.html:45
 msgid "Nachvollziehbare Ablage mit Versionen und Protokoll."
 msgstr "Traceable storage with versions and an audit log."
 
+#: web/templates/v2/monekey.html:56
 msgid "Ein Portal für Ihre Kunden"
 msgstr "A portal for your clients"
 
+#: web/templates/v2/monekey.html:57
 msgid ""
 "Monekey ist das Dokumentenportal von Datalization: Ihre Kunden melden sich "
 "an und finden ihre Unterlagen – aktuell, vollständig, am richtigen Ort. Sie "
@@ -903,9 +1434,11 @@ msgstr ""
 "their documents – up to date, complete, in the right place. You upload once "
 "instead of emailing three times."
 
+#: web/templates/v2/monekey.html:62
 msgid "Selbstbedienung"
 msgstr "Self-service"
 
+#: web/templates/v2/monekey.html:63
 msgid ""
 "Ihre Kunden finden und laden ihre Unterlagen selbst – rund um die Uhr, am "
 "richtigen Ort."
@@ -913,9 +1446,11 @@ msgstr ""
 "Your clients find and upload their documents themselves – around the clock, "
 "in the right place."
 
+#: web/templates/v2/monekey.html:67
 msgid "Sichere Freigabe"
 msgstr "Secure sharing"
 
+#: web/templates/v2/monekey.html:68
 msgid ""
 "Sie geben gezielt frei, verschlüsselt und rollenbasiert – statt Anhänge zu "
 "verschicken."
@@ -923,19 +1458,24 @@ msgstr ""
 "You share selectively, encrypted and role-based – instead of sending "
 "attachments."
 
+#: web/templates/v2/monekey.html:72
 msgid "Nachvollziehbar"
 msgstr "Traceable"
 
+#: web/templates/v2/monekey.html:73
 msgid ""
 "Versionen und Zugriffsprotokoll zeigen, wer wann worauf zugegriffen hat."
 msgstr "Versions and an access log show who accessed what and when."
 
+#: web/templates/v2/monekey.html:82
 msgid "Für wen Monekey gemacht ist"
 msgstr "Who Monekey is made for"
 
+#: web/templates/v2/monekey.html:86
 msgid "Immobilienverwaltung"
 msgstr "Property management"
 
+#: web/templates/v2/monekey.html:86
 msgid ""
 "Mietverträge, Grundbuchauszüge, Abrechnungen und Protokolle – je "
 "Liegenschaft geordnet, mit gezieltem Zugriff für Eigentümer und Mieter."
@@ -943,9 +1483,11 @@ msgstr ""
 "Lease agreements, land register extracts, statements and minutes – organized "
 "per property, with targeted access for owners and tenants."
 
+#: web/templates/v2/monekey.html:90
 msgid "Treuhand"
 msgstr "Fiduciary services"
 
+#: web/templates/v2/monekey.html:90
 msgid ""
 "Steuerunterlagen, Buchhaltung und Belege je Mandant gesichert – das Portal "
 "ersetzt den Mail-Anhang."
@@ -953,9 +1495,11 @@ msgstr ""
 "Tax documents, accounting and receipts secured per client – the portal "
 "replaces the email attachment."
 
+#: web/templates/v2/monekey.html:94
 msgid "Brokerage"
 msgstr "Brokerage"
 
+#: web/templates/v2/monekey.html:94
 msgid ""
 "Portfolio-Auszüge, KYC-Unterlagen und Reports – strukturiert, mit Versionen "
 "und klaren Zugriffsrechten."
@@ -963,9 +1507,11 @@ msgstr ""
 "Portfolio statements, KYC documents and reports – structured, with versions "
 "and clear access rights."
 
+#: web/templates/v2/monekey.html:98
 msgid "Aktienregister"
 msgstr "Share register"
 
+#: web/templates/v2/monekey.html:98
 msgid ""
 "Aktionärsdaten, Übertragungen und Registerauszüge – transparent, mit "
 "Protokoll und rollenbasierten Rechten."
@@ -973,12 +1519,15 @@ msgstr ""
 "Shareholder data, transfers and register extracts – transparent, with an "
 "audit log and role-based rights."
 
+#: web/templates/v2/monekey.html:107
 msgid "Bewusst schlank – und eine Schweizer Lösung"
 msgstr "Deliberately lean – and a Swiss solution"
 
+#: web/templates/v2/monekey.html:111
 msgid "Bewusst schlank"
 msgstr "Deliberately lean"
 
+#: web/templates/v2/monekey.html:111
 msgid ""
 "Monekey macht eine Sache richtig, statt hundert Dinge halb. Keine "
 "wochenlange Einführung, kein Schulungsmarathon."
@@ -986,21 +1535,26 @@ msgstr ""
 "Monekey does one thing right instead of a hundred things halfway. No weeks-"
 "long rollout, no training marathon."
 
+#: web/templates/v2/monekey.html:115
 msgid "Schweizer Lösung"
 msgstr "Swiss solution"
 
+#: web/templates/v2/monekey.html:115
 msgid "Entwickelt und betreut in der Schweiz, direkter Draht zum Entwickler."
 msgstr ""
 "Developed and supported in Switzerland, a direct line to the developer."
 
+#: web/templates/v2/monekey.html:129
 msgid "Monekey ansehen / Demo vereinbaren"
 msgstr "See Monekey / book a demo"
 
+#: web/templates/v2/odoo.html:5 web/templates/v3/odoo.html:5
 msgid ""
 "Odoo für Kleinbetriebe – Geschäftssoftware aus einer Hand | Datalization"
 msgstr ""
 "Odoo for small businesses – business software from one source | Datalization"
 
+#: web/templates/v2/odoo.html:6 web/templates/v3/odoo.html:6
 msgid ""
 "Offerten, Rechnungen, Lager und Buchhaltung in einem System. Odoo-Einführung "
 "für kleine Betriebe – mit Datenübernahme, Schulung und Festpreisofferte."
@@ -1009,9 +1563,12 @@ msgstr ""
 "implementation for small businesses – with data migration, training and a "
 "fixed-price quote."
 
+#: web/templates/v2/odoo.html:7 web/templates/v2/odoo.html:15
+#: web/templates/v3/odoo.html:7 web/templates/v3/odoo.html:17
 msgid "Offerten, Rechnungen, Lager und Buchhaltung – endlich an einem Ort."
 msgstr "Quotes, invoices, inventory and accounting – finally in one place."
 
+#: web/templates/v2/odoo.html:16
 msgid ""
 "Viele Kleinbetriebe arbeiten mit einem Programm für Offerten, einem für die "
 "Buchhaltung, Excel fürs Lager und dem Mail-Postfach als Gedächtnis. Jede "
@@ -1023,21 +1580,32 @@ msgstr ""
 "entered several times, nothing quite matches, and the overview is pieced "
 "together by hand on a Sunday evening."
 
+#: web/templates/v2/odoo.html:20 web/templates/v2/odoo.html:40
+#: web/templates/v3/odoo.html:30 web/templates/v3/odoo.html:47
 msgid "Verkauf"
 msgstr "Sales"
 
+#: web/templates/v2/odoo.html:21 web/templates/v2/odoo.html:43
+#: web/templates/v2/odoo.html:80 web/templates/v3/odoo.html:30
+#: web/templates/v3/odoo.html:47 web/templates/v3/odoo.html:56
 msgid "Einkauf"
 msgstr "Purchasing"
 
+#: web/templates/v2/odoo.html:23 web/templates/v2/odoo.html:45
+#: web/templates/v2/odoo.html:90 web/templates/v3/odoo.html:30
+#: web/templates/v3/odoo.html:47 web/templates/v3/odoo.html:58
 msgid "Projekte"
 msgstr "Projects"
 
+#: web/templates/v2/odoo.html:26 web/templates/v3/odoo.html:35
 msgid "einmal erfassen, überall verfügbar"
 msgstr "enter once, available everywhere"
 
+#: web/templates/v2/odoo.html:35 web/templates/v3/odoo.html:43
 msgid "Eine App für alle Anforderungen"
 msgstr "One app for every need"
 
+#: web/templates/v2/odoo.html:36 web/templates/v3/odoo.html:44
 msgid ""
 "Mit Odoo arbeiten weltweit Millionen von Betrieben – vom Zweipersonen-"
 "Atelier bis zum Produktionsbetrieb. Verkauf, Einkauf, Lager, Buchhaltung und "
@@ -1049,102 +1617,135 @@ msgstr ""
 "more work together in one system. You only switch on what you need today and "
 "expand later."
 
+#: web/templates/v2/odoo.html:39
 msgid "Leads und Verkaufschancen vom Erstkontakt bis zum Abschluss verfolgen."
 msgstr "Track leads and opportunities from first contact to close."
 
+#: web/templates/v2/odoo.html:40
 msgid "Offerten und Aufträge erstellen, versenden und nachverfolgen."
 msgstr "Create, send and follow up on quotes and orders."
 
+#: web/templates/v2/odoo.html:41
 msgid "Rechnungen, Zahlungen und Abschluss – sauber und automatisiert."
 msgstr "Invoices, payments and closing – clean and automated."
 
+#: web/templates/v2/odoo.html:42
 msgid "Bestände, Ein- und Ausgänge immer aktuell im Blick."
 msgstr "Keep stock and movements up to date at all times."
 
+#: web/templates/v2/odoo.html:43
 msgid "Bestellungen, Lieferanten und Nachbestellungen an einem Ort."
 msgstr "Orders, suppliers and reordering in one place."
 
+#: web/templates/v2/odoo.html:44 web/templates/v3/odoo.html:47
 msgid "Kassensystem"
 msgstr "Point of Sale"
 
+#: web/templates/v2/odoo.html:44
 msgid "Verkaufen am Tresen – direkt verbunden mit Lager und Buchhaltung."
 msgstr "Sell at the counter – linked to inventory and accounting."
 
+#: web/templates/v2/odoo.html:45
 msgid "Aufgaben, Zeiten und Fortschritt pro Projekt im Griff."
 msgstr "Tasks, time and progress under control per project."
 
+#: web/templates/v2/odoo.html:46 web/templates/v3/odoo.html:47
 msgid "Zeiterfassung"
 msgstr "Timesheets"
 
+#: web/templates/v2/odoo.html:46
 msgid "Arbeitszeiten erfassen und direkt auf Projekte und Rechnungen buchen."
 msgstr "Log work time and bill it straight to projects and invoices."
 
+#: web/templates/v2/odoo.html:47 web/templates/v3/odoo.html:47
 msgid "Fertigung"
 msgstr "Manufacturing"
 
+#: web/templates/v2/odoo.html:47
 msgid "Produktion, Stücklisten und Arbeitsaufträge planen und steuern."
 msgstr "Plan and run production, bills of materials and work orders."
 
+#: web/templates/v2/odoo.html:48 web/templates/v3/odoo.html:47
 msgid "Personal"
 msgstr "Employees"
 
+#: web/templates/v2/odoo.html:48
 msgid "Mitarbeitende, Verträge und Abwesenheiten zentral verwalten."
 msgstr "Manage staff, contracts and absences centrally."
 
+#: web/templates/v2/odoo.html:49 web/templates/v3/odoo.html:47
 msgid "Spesen"
 msgstr "Expenses"
 
+#: web/templates/v2/odoo.html:49
 msgid "Auslagen erfassen, einreichen und freigeben – ohne Zettelwirtschaft."
 msgstr "Capture, submit and approve expenses – no paper chase."
 
+#: web/templates/v2/odoo.html:50
 msgid "Eigene Website bauen – direkt mit Shop, CRM und Lager verbunden."
 msgstr "Build your own website – linked to shop, CRM and inventory."
 
+#: web/templates/v2/odoo.html:51 web/templates/v3/odoo.html:47
 msgid "Webshop"
 msgstr "eCommerce"
 
+#: web/templates/v2/odoo.html:51
 msgid "Online verkaufen – Bestellungen landen automatisch im System."
 msgstr "Sell online – orders land in the system automatically."
 
+#: web/templates/v2/odoo.html:52 web/templates/v3/odoo.html:47
 msgid "E-Mail-Marketing"
 msgstr "Email Marketing"
 
+#: web/templates/v2/odoo.html:52
 msgid "Newsletter und Kampagnen gestalten, versenden und auswerten."
 msgstr "Design, send and measure newsletters and campaigns."
 
+#: web/templates/v2/odoo.html:53
 msgid "Interne Kommunikation und Benachrichtigungen an einem Ort."
 msgstr "Internal communication and notifications in one place."
 
+#: web/templates/v2/odoo.html:54 web/templates/v3/odoo.html:47
 msgid "Kalender"
 msgstr "Calendar"
 
+#: web/templates/v2/odoo.html:54
 msgid "Termine und Aktivitäten teamübergreifend planen."
 msgstr "Plan appointments and activities across the team."
 
+#: web/templates/v2/odoo.html:55 web/templates/v3/odoo.html:47
 msgid "Veranstaltungen"
 msgstr "Events"
 
+#: web/templates/v2/odoo.html:55
 msgid "Events organisieren – von der Anmeldung bis zum Ticket."
 msgstr "Organize events – from registration to ticket."
 
+#: web/templates/v2/odoo.html:56 web/templates/v3/odoo.html:47
 msgid "Wartung"
 msgstr "Maintenance"
 
+#: web/templates/v2/odoo.html:56
 msgid "Wartungen planen und Maschinen instand halten."
 msgstr "Schedule maintenance and keep machines running."
 
+#: web/templates/v2/odoo.html:57 web/templates/v3/odoo.html:47
 msgid "Reparatur"
 msgstr "Repair"
 
+#: web/templates/v2/odoo.html:57
 msgid "Reparaturaufträge erfassen und abwickeln."
 msgstr "Log and process repair orders."
 
+#: web/templates/v2/odoo.html:58 web/templates/v3/odoo.html:47
 msgid "Fuhrpark"
 msgstr "Fleet"
 
+#: web/templates/v2/odoo.html:58
 msgid "Fahrzeuge, Kosten und Verträge im Überblick."
 msgstr "Vehicles, costs and contracts at a glance."
 
+#: web/templates/v2/odoo.html:60 web/templates/v3/odoo.html:49
 msgid ""
 "… und viele weitere. Welche Apps Sie wirklich brauchen, finden wir gemeinsam "
 "heraus."
@@ -1152,38 +1753,49 @@ msgstr ""
 "… and many more. Which apps you really need is something we work out "
 "together."
 
+#: web/templates/v2/odoo.html:71 web/templates/v3/odoo.html:53
 msgid "Was Sie in Odoo abbilden"
 msgstr "What you can run in Odoo"
 
+#: web/templates/v2/odoo.html:75 web/templates/v3/odoo.html:55
 msgid "Verkauf & CRM"
 msgstr "Sales & CRM"
 
+#: web/templates/v2/odoo.html:76 web/templates/v3/odoo.html:55
 msgid "Leads, Offerten und Aufträge – vom Erstkontakt bis zum Abschluss."
 msgstr "Leads, quotes and orders – from first contact to close."
 
+#: web/templates/v2/odoo.html:81 web/templates/v3/odoo.html:56
 msgid "Bestellungen, Lieferanten und Nachbestellung an einem Ort."
 msgstr "Purchase orders, suppliers and reordering in one place."
 
+#: web/templates/v2/odoo.html:86 web/templates/v3/odoo.html:57
 msgid "Bestände sowie Ein- und Ausgänge – immer aktuell."
 msgstr "Stock levels plus incoming and outgoing goods – always up to date."
 
+#: web/templates/v2/odoo.html:91 web/templates/v3/odoo.html:58
 msgid "Aufgaben, Zeiterfassung und Fortschritt im Blick."
 msgstr "Tasks, time tracking and progress at a glance."
 
+#: web/templates/v2/odoo.html:95 web/templates/v3/odoo.html:59
 msgid "Rechnungen & Buchhaltung"
 msgstr "Invoicing & accounting"
 
+#: web/templates/v2/odoo.html:96 web/templates/v3/odoo.html:59
 msgid "Rechnungen stellen, Zahlungen verfolgen – bis zur MwSt-Abrechnung."
 msgstr "Issue invoices, track payments – all the way to the VAT return."
 
+#: web/templates/v2/odoo.html:100 web/templates/v3/odoo.html:60
 msgid "Website & Shop"
 msgstr "Website & shop"
 
+#: web/templates/v2/odoo.html:101 web/templates/v3/odoo.html:60
 msgid ""
 "Onlineauftritt und Verkauf – direkt mit Lager und Buchhaltung verbunden."
 msgstr ""
 "Online presence and sales – connected directly to inventory and accounting."
 
+#: web/templates/v2/odoo.html:104 web/templates/v3/odoo.html:62
 msgid ""
 "… und viele weitere Module. Sie schalten nur frei, was Sie heute brauchen – "
 "und ergänzen später, was dazukommt."
@@ -1191,12 +1803,22 @@ msgstr ""
 "… and many more modules. You only switch on what you need today – and add "
 "more later as it comes."
 
+#: web/templates/v2/odoo.html:111 web/templates/v2/seo_buchhaltung.html:65
+#: web/templates/v2/seo_erp_kmu.html:65 web/templates/v2/seo_handwerk.html:65
+#: web/templates/v2/seo_olten.html:50 web/templates/v2/seo_treuhand.html:69
+#: web/templates/v3/odoo.html:66
 msgid "Mehr zu Odoo"
 msgstr "More on Odoo"
 
+#: web/templates/v2/odoo.html:115 web/templates/v2/odoo.html:117
+#: web/templates/v2/odoo_wieso.html:7 web/templates/v2/odoo_wieso.html:13
+#: web/templates/v2/odoo_wieso.html:14 web/templates/v2/partials/nav.html:16
+#: web/templates/v2/partials/odoo_subnav.html:4 web/templates/v3/odoo.html:68
+#: web/templates/v3/partials/nav.html:14
 msgid "Wieso Odoo?"
 msgstr "Why Odoo?"
 
+#: web/templates/v2/odoo.html:116 web/templates/v3/odoo.html:68
 msgid ""
 "Warum Odoo die richtige Basis für Ihren Betrieb ist – und was es von "
 "Insellösungen und Excel unterscheidet."
@@ -1204,9 +1826,15 @@ msgstr ""
 "Why Odoo is the right foundation for your business – and what sets it apart "
 "from standalone tools and Excel."
 
+#: web/templates/v2/odoo.html:121 web/templates/v2/odoo_einfuehrung.html:7
+#: web/templates/v2/odoo_einfuehrung.html:13
+#: web/templates/v2/partials/nav.html:17
+#: web/templates/v2/partials/odoo_subnav.html:5 web/templates/v3/odoo.html:69
+#: web/templates/v3/partials/nav.html:15
 msgid "Odoo einführen"
 msgstr "Implementing Odoo"
 
+#: web/templates/v2/odoo.html:122 web/templates/v3/odoo.html:69
 msgid ""
 "Vom Digitalisierungs-Check bis zum Go-Live: wie eine Einführung bei Ihnen "
 "abläuft – und was Sie bekommen."
@@ -1214,12 +1842,17 @@ msgstr ""
 "From the digitalization check to go-live: how an implementation works for "
 "you – and what you get."
 
+#: web/templates/v2/odoo.html:123 web/templates/v3/odoo.html:69
 msgid "So läuft es ab"
 msgstr "How it works"
 
+#: web/templates/v2/odoo.html:127 web/templates/v2/odoo_vergleich.html:7
+#: web/templates/v2/odoo_vergleich.html:14 web/templates/v2/seo_erp_kmu.html:66
+#: web/templates/v3/odoo.html:70
 msgid "Odoo im Vergleich"
 msgstr "Odoo compared"
 
+#: web/templates/v2/odoo.html:128 web/templates/v3/odoo.html:70
 msgid ""
 "Odoo neben Excel-Insellösungen, grossen Standard-ERPs und Eigenentwicklung – "
 "wo der Mittelweg liegt."
@@ -1227,12 +1860,15 @@ msgstr ""
 "Odoo next to Excel and standalone tools, large standard ERPs and custom "
 "development – where the middle ground lies."
 
+#: web/templates/v2/odoo.html:129 web/templates/v3/odoo.html:70
 msgid "Zum Vergleich"
 msgstr "See the comparison"
 
+#: web/templates/v2/odoo_einfuehrung.html:5
 msgid "Odoo einführen – Ablauf, Datenübernahme & Schulung | Datalization"
 msgstr "Implementing Odoo – process, data migration & training | Datalization"
 
+#: web/templates/v2/odoo_einfuehrung.html:6
 msgid ""
 "Wie eine Odoo-Einführung für kleine Betriebe abläuft: vom Digitalisierungs-"
 "Check über Datenübernahme und Schulung bis zur Betreuung – zum Festpreis."
@@ -1241,9 +1877,11 @@ msgstr ""
 "digitalization check through data migration and training to ongoing support "
 "– at a fixed price."
 
+#: web/templates/v2/odoo_einfuehrung.html:14
 msgid "Eine Einführung ohne Überraschungen."
 msgstr "An implementation without surprises."
 
+#: web/templates/v2/odoo_einfuehrung.html:15
 msgid ""
 "Am Anfang steht der Digitalisierungs-Check: Ich schaue mir Ihre heutigen "
 "Abläufe an und zeige Ihnen, wo sich Odoo lohnt – und wo nicht. Sie erhalten "
@@ -1253,42 +1891,53 @@ msgstr ""
 "and show you where Odoo pays off – and where it doesn't. You get a concrete "
 "proposal with a fixed-price quote. Only then do you decide."
 
+#: web/templates/v2/odoo_einfuehrung.html:23
 msgid "Der Digitalisierungs-Check im Detail"
 msgstr "The digitalization check in detail"
 
+#: web/templates/v2/odoo_einfuehrung.html:27
 msgid "Abläufe aufnehmen"
 msgstr "Mapping your processes"
 
+#: web/templates/v2/odoo_einfuehrung.html:28
 msgid ""
 "Ich schaue mir an, wie Sie heute wirklich arbeiten – vom Angebot bis zur "
 "Rechnung."
 msgstr "I look at how you really work today – from quote to invoice."
 
+#: web/templates/v2/odoo_einfuehrung.html:32
 msgid "Module festlegen"
 msgstr "Choosing the modules"
 
+#: web/templates/v2/odoo_einfuehrung.html:33
 msgid ""
 "Wir bestimmen, welche Odoo-Module Sie wirklich brauchen – und welche nicht."
 msgstr "We determine which Odoo modules you really need – and which you don't."
 
+#: web/templates/v2/odoo_einfuehrung.html:37
 msgid "Datenquellen sichten"
 msgstr "Reviewing data sources"
 
+#: web/templates/v2/odoo_einfuehrung.html:38
 msgid "Wir schauen, welche Daten aus Altsystemen und Excel sauber mitkommen."
 msgstr ""
 "We look at which data from legacy systems and Excel can come across cleanly."
 
+#: web/templates/v2/odoo_einfuehrung.html:42
 msgid "Festpreisofferte"
 msgstr "Fixed-price quote"
 
+#: web/templates/v2/odoo_einfuehrung.html:43
 msgid ""
 "Sie erhalten einen konkreten Vorschlag mit Festpreis. Erst dann entscheiden "
 "Sie."
 msgstr "You get a concrete proposal at a fixed price. Only then do you decide."
 
+#: web/templates/v2/odoo_einfuehrung.html:49
 msgid "Typischer Zeitrahmen"
 msgstr "Typical timeframe"
 
+#: web/templates/v2/odoo_einfuehrung.html:50
 msgid ""
 "Eine Einführung dauert bei kleinen Betrieben meist Wochen, nicht Monate – "
 "abhängig vom Umfang. Den genauen Rahmen halten wir in der Offerte fest."
@@ -1296,15 +1945,19 @@ msgstr ""
 "For small businesses an implementation usually takes weeks, not months – "
 "depending on the scope. We set out the exact timeframe in the quote."
 
+#: web/templates/v2/odoo_einfuehrung.html:58
 msgid "Was Sie bekommen"
 msgstr "What you get"
 
+#: web/templates/v2/odoo_einfuehrung.html:62
 msgid "Projektstart"
 msgstr "Project start"
 
+#: web/templates/v2/odoo_einfuehrung.html:70
 msgid "Einrichtung, die zu Ihrem Betrieb passt."
 msgstr "Setup that fits your business."
 
+#: web/templates/v2/odoo_einfuehrung.html:71
 msgid ""
 "Kein Riesensystem mit hundert Funktionen, die Sie nie brauchen – sondern "
 "genau die Module, mit denen Sie arbeiten."
@@ -1312,30 +1965,56 @@ msgstr ""
 "No giant system with a hundred features you'll never use – just the modules "
 "you actually work with."
 
+#: web/templates/v2/odoo_einfuehrung.html:76
+#: web/templates/v2/odoo_einfuehrung.html:93
+#: web/templates/v2/odoo_einfuehrung.html:110
+#: web/templates/v2/odoo_einfuehrung.html:127
+#: web/templates/v2/odoo_einfuehrung.html:144
+#: web/templates/v2/odoo_einfuehrung.html:161
+#: web/templates/v2/odoo_einfuehrung.html:178
 msgid "Was passiert"
 msgstr "What happens"
 
+#: web/templates/v2/odoo_einfuehrung.html:76
 msgid ""
 "Wir richten genau die Module ein, die Sie brauchen, und passen Odoo an Ihre "
 "Abläufe an."
 msgstr ""
 "We set up exactly the modules you need and adapt Odoo to your processes."
 
+#: web/templates/v2/odoo_einfuehrung.html:77
+#: web/templates/v2/odoo_einfuehrung.html:94
+#: web/templates/v2/odoo_einfuehrung.html:111
+#: web/templates/v2/odoo_einfuehrung.html:128
+#: web/templates/v2/odoo_einfuehrung.html:145
+#: web/templates/v2/odoo_einfuehrung.html:162
+#: web/templates/v2/odoo_einfuehrung.html:179
 msgid "Ihr Part"
 msgstr "Your part"
 
+#: web/templates/v2/odoo_einfuehrung.html:77
 msgid "Einmal zeigen, wie Sie heute arbeiten – den Rest übernehme ich."
 msgstr "Show me once how you work today – I take care of the rest."
 
+#: web/templates/v2/odoo_einfuehrung.html:78
+#: web/templates/v2/odoo_einfuehrung.html:95
+#: web/templates/v2/odoo_einfuehrung.html:112
+#: web/templates/v2/odoo_einfuehrung.html:129
+#: web/templates/v2/odoo_einfuehrung.html:146
+#: web/templates/v2/odoo_einfuehrung.html:163
+#: web/templates/v2/odoo_einfuehrung.html:180
 msgid "Ergebnis"
 msgstr "Result"
 
+#: web/templates/v2/odoo_einfuehrung.html:78
 msgid "Ein System, das sich anfühlt wie für Ihren Betrieb gemacht."
 msgstr "A system that feels made for your business."
 
+#: web/templates/v2/odoo_einfuehrung.html:87
 msgid "Ihre Daten ziehen mit."
 msgstr "Your data comes along."
 
+#: web/templates/v2/odoo_einfuehrung.html:88
 msgid ""
 "Kunden, Artikel, offene Posten, Historie: Ich übernehme Ihre bestehenden "
 "Daten sauber ins neue System. Nichts geht verloren."
@@ -1343,6 +2022,7 @@ msgstr ""
 "Customers, products, open items, history: I migrate your existing data "
 "cleanly into the new system. Nothing gets lost."
 
+#: web/templates/v2/odoo_einfuehrung.html:93
 msgid ""
 "Ich hole Ihre Daten aus dem Altsystem, bereinige sie und bringe sie "
 "strukturiert ins neue."
@@ -1350,19 +2030,24 @@ msgstr ""
 "I pull your data from the old system, clean it up and bring it into the new "
 "one in a structured way."
 
+#: web/templates/v2/odoo_einfuehrung.html:94
 msgid "Zugang zu Ihren bestehenden Daten – als Export oder Systemzugriff."
 msgstr "Access to your existing data – as an export or system access."
 
+#: web/templates/v2/odoo_einfuehrung.html:95
 msgid "Alle Daten im neuen System – nachvollziehbar und geprüft."
 msgstr "All data in the new system – traceable and verified."
 
+#: web/templates/v2/odoo_einfuehrung.html:104
 msgid "Automatisierung einrichten."
 msgstr "Setting up automation."
 
+#: web/templates/v2/odoo_einfuehrung.html:105
 msgid "Wiederkehrendes übernimmt das System – Rechnungen, Mahnungen, Berichte."
 msgstr ""
 "The system takes over the recurring work – invoices, reminders, reports."
 
+#: web/templates/v2/odoo_einfuehrung.html:110
 msgid ""
 "Ich richte in Odoo ein, was sich bei Ihnen wiederholt: Rechnungsläufe, "
 "Mahnungen, Berichte, Dateiablage."
@@ -1370,33 +2055,42 @@ msgstr ""
 "In Odoo I set up whatever repeats for you: invoice runs, reminders, reports, "
 "file storage."
 
+#: web/templates/v2/odoo_einfuehrung.html:111
 msgid "Mir zeigen, welche Routine-Aufgaben am meisten Zeit fressen."
 msgstr "Show me which routine tasks eat up the most time."
 
+#: web/templates/v2/odoo_einfuehrung.html:112
 msgid "Weniger Handarbeit, weniger Fehler – mehr Zeit fürs Wesentliche."
 msgstr "Less manual work, fewer errors – more time for what matters."
 
+#: web/templates/v2/odoo_einfuehrung.html:121
 msgid "Testen &amp; Feinschliff."
 msgstr "Testing &amp; fine-tuning."
 
+#: web/templates/v2/odoo_einfuehrung.html:122
 msgid "Sie prüfen das System an echten Fällen, ich passe an, bis es sitzt."
 msgstr "You test the system on real cases, I adjust until it fits."
 
+#: web/templates/v2/odoo_einfuehrung.html:127
 msgid "Wir gehen Ihre echten Abläufe durch; was hakt, justiere ich nach."
 msgstr "We go through your real processes; whatever snags, I fine-tune."
 
+#: web/templates/v2/odoo_einfuehrung.html:128
 msgid "Das System an Ihren eigenen Fällen ausprobieren und Rückmeldung geben."
 msgstr "Try the system out on your own cases and give feedback."
 
+#: web/templates/v2/odoo_einfuehrung.html:129
 msgid ""
 "Ein System, das im Alltag wirklich funktioniert – ohne böse Überraschungen "
 "beim Start."
 msgstr ""
 "A system that really works day to day – with no nasty surprises at launch."
 
+#: web/templates/v2/odoo_einfuehrung.html:138
 msgid "Schulung, bis es sitzt."
 msgstr "Training until it sticks."
 
+#: web/templates/v2/odoo_einfuehrung.html:139
 msgid ""
 "Ihr Team arbeitet selbständig – das ist das Ziel, nicht die Abhängigkeit vom "
 "Dienstleister."
@@ -1404,59 +2098,75 @@ msgstr ""
 "Your team works independently – that's the goal, not dependence on a service "
 "provider."
 
+#: web/templates/v2/odoo_einfuehrung.html:144
 msgid ""
 "Ich zeige Ihrem Team die tägliche Arbeit – an Ihren echten Daten, nicht an "
 "Demo-Beispielen."
 msgstr ""
 "I show your team the daily work – on your real data, not on demo examples."
 
+#: web/templates/v2/odoo_einfuehrung.html:145
 msgid "Ein paar Stunden Zeit Ihres Teams."
 msgstr "A few hours of your team's time."
 
+#: web/templates/v2/odoo_einfuehrung.html:146
 msgid "Ihr Team arbeitet selbständig – ohne Abhängigkeit vom Dienstleister."
 msgstr ""
 "Your team works independently – without depending on a service provider."
 
+#: web/templates/v2/odoo_einfuehrung.html:155
 msgid "Go-Live."
 msgstr "Go-live."
 
+#: web/templates/v2/odoo_einfuehrung.html:156
 msgid "Der kontrollierte Umstieg auf den produktiven Betrieb – ich bin dabei."
 msgstr "The controlled switch to live operation – I'm there with you."
 
+#: web/templates/v2/odoo_einfuehrung.html:161
 msgid ""
 "Wir schalten geplant auf Odoo um; am Go-Live-Tag bin ich für Sie erreichbar."
 msgstr ""
 "We switch to Odoo on a planned date; on go-live day I'm reachable for you."
 
+#: web/templates/v2/odoo_einfuehrung.html:162
 msgid "Den vereinbarten Umstiegstermin im Team freihalten."
 msgstr "Keep the agreed switch-over date free in the team."
 
+#: web/templates/v2/odoo_einfuehrung.html:163
 msgid "Sie arbeiten produktiv mit Odoo – begleitet, nicht allein gelassen."
 msgstr "You work productively with Odoo – supported, not left alone."
 
+#: web/templates/v2/odoo_einfuehrung.html:172
 msgid "Betreuung danach."
 msgstr "Support afterwards."
 
+#: web/templates/v2/odoo_einfuehrung.html:173
 msgid ""
 "Support, Updates und kleine Anpassungen, damit die Lösung im Alltag trägt."
 msgstr ""
 "Support, updates and small adjustments so the solution holds up day to day."
 
+#: web/templates/v2/odoo_einfuehrung.html:178
 msgid "Support, Updates und kleine Anpassungen nach dem Go-Live."
 msgstr "Support, updates and small adjustments after go-live."
 
+#: web/templates/v2/odoo_einfuehrung.html:179
 msgid "Melden, wenn etwas klemmt oder dazukommt."
 msgstr "Get in touch when something snags or comes up."
 
+#: web/templates/v2/odoo_einfuehrung.html:180
 msgid "Die Lösung trägt im Alltag – auch nächstes Jahr noch."
 msgstr "The solution holds up day to day – next year too."
 
+#: web/templates/v2/odoo_einfuehrung.html:186
 msgid "Im Alltag angekommen"
 msgstr "Arrived in daily operation"
 
+#: web/templates/v2/odoo_einfuehrung.html:195
 msgid "Lieber selber machen – mit Begleitung?"
 msgstr "Prefer to do it yourself – with guidance?"
 
+#: web/templates/v2/odoo_einfuehrung.html:196
 msgid ""
 "Für sehr kleine Budgets gibt es den begleiteten Weg: Sie richten Odoo selbst "
 "ein, ich coache Sie stundenweise durch die Entscheidungen und Stolpersteine. "
@@ -1466,9 +2176,11 @@ msgstr ""
 "and I coach you by the hour through the decisions and pitfalls. You get to "
 "know your system inside out – and only pay for the guidance."
 
+#: web/templates/v2/odoo_partner_zofingen.html:5
 msgid "Odoo Partner Region Zofingen & Aargau | Datalization"
 msgstr "Odoo Partner Zofingen region & Aargau | Datalization"
 
+#: web/templates/v2/odoo_partner_zofingen.html:6
 msgid ""
 "Odoo-Einführung, Datenübernahme und Betreuung für kleine Betriebe in der "
 "Region Zofingen, Olten und im Aargau. Persönlich, mit Festpreisofferte."
@@ -1476,9 +2188,12 @@ msgstr ""
 "Odoo implementation, data migration and support for small businesses in the "
 "Zofingen region, Olten and across Aargau. Personal, with a fixed-price quote."
 
+#: web/templates/v2/odoo_partner_zofingen.html:7
+#: web/templates/v2/odoo_partner_zofingen.html:15
 msgid "Ihr Odoo-Partner in der Region Zofingen"
 msgstr "Your Odoo partner in the Zofingen region"
 
+#: web/templates/v2/odoo_partner_zofingen.html:16
 msgid ""
 "Geschäftssoftware einführen heisst zusammenarbeiten – und das geht am besten "
 "in der Nähe. Datalization begleitet kleine Betriebe in Zofingen, Olten, "
@@ -1490,9 +2205,11 @@ msgstr ""
 "Langenthal and across Aargau with implementing and supporting Odoo: on site "
 "with you, not just by video call."
 
+#: web/templates/v2/odoo_partner_zofingen.html:23
 msgid "Warum ein regionaler Partner?"
 msgstr "Why a regional partner?"
 
+#: web/templates/v2/odoo_partner_zofingen.html:32
 msgid ""
 "Erstgespräch und Prozessaufnahme bei Ihnen im Betrieb – ich sehe, wie Sie "
 "wirklich arbeiten"
@@ -1500,15 +2217,19 @@ msgstr ""
 "First call and process mapping right at your business – I see how you really "
 "work"
 
+#: web/templates/v2/odoo_partner_zofingen.html:36
 msgid "Schulung vor Ort, mit Ihren echten Daten"
 msgstr "On-site training, with your real data"
 
+#: web/templates/v2/odoo_partner_zofingen.html:40
 msgid "Kurze Wege, wenn es klemmt"
 msgstr "Short distances when something snags"
 
+#: web/templates/v2/odoo_partner_zofingen.html:50
 msgid "Was ich anbiete"
 msgstr "What I offer"
 
+#: web/templates/v2/odoo_partner_zofingen.html:52
 msgid ""
 "Odoo-Einführung mit Datenübernahme und Schulung, Automatisierung Ihrer "
 "Abläufe, individuelle Erweiterungen und laufende Betreuung – alles mit "
@@ -1518,14 +2239,17 @@ msgstr ""
 "processes, custom extensions and ongoing support – all with a fixed-price "
 "quote before the project starts."
 
+#: web/templates/v2/odoo_partner_zofingen.html:65
 msgid "Kostenloses Erstgespräch in Ihrer Nähe buchen"
 msgstr "Book a free call near you"
 
+#: web/templates/v2/odoo_vergleich.html:5
 msgid ""
 "Odoo im Vergleich: Excel, grosses ERP oder Eigenentwicklung? | Datalization"
 msgstr ""
 "Odoo compared: Excel, a large ERP or custom development? | Datalization"
 
+#: web/templates/v2/odoo_vergleich.html:6
 msgid ""
 "Odoo neben Excel-Insellösungen, grossen Standard-ERPs und Eigenentwicklung: "
 "wo jede Variante an Grenzen stösst – und warum Odoo für Kleinbetriebe der "
@@ -1535,9 +2259,14 @@ msgstr ""
 "development: where each option hits its limits – and why Odoo is the middle "
 "ground for small businesses."
 
+#: web/templates/v2/odoo_vergleich.html:13
+#: web/templates/v2/partials/nav.html:18
+#: web/templates/v2/partials/odoo_subnav.html:6
+#: web/templates/v3/partials/nav.html:16
 msgid "Im Vergleich"
 msgstr "Compared"
 
+#: web/templates/v2/odoo_vergleich.html:15
 msgid ""
 "Für einen Kleinbetrieb gibt es grob drei Wege, Abläufe zu digitalisieren. "
 "Jeder hat seine Berechtigung – und seine Grenzen. Hier der ehrliche "
@@ -1546,12 +2275,16 @@ msgstr ""
 "For a small business there are roughly three ways to digitalize processes. "
 "Each has its place – and its limits. Here's the honest overview."
 
+#: web/templates/v2/odoo_vergleich.html:23
 msgid "Drei Alternativen – und wo sie anstossen"
 msgstr "Three alternatives – and where they fall short"
 
+#: web/templates/v2/odoo_vergleich.html:27
+#: web/templates/v2/odoo_vergleich.html:60
 msgid "Excel & Insellösungen"
 msgstr "Excel & standalone tools"
 
+#: web/templates/v2/odoo_vergleich.html:28
 msgid ""
 "Günstig im Start und schnell zur Hand. Aber: Jede Information wird mehrfach "
 "erfasst, nichts stimmt ganz überein, und ein Gesamtüberblick entsteht nur "
@@ -1561,9 +2294,11 @@ msgstr ""
 "several times, nothing quite matches, and an overview only comes together by "
 "hand. As the business grows, so does the chaos."
 
+#: web/templates/v2/odoo_vergleich.html:32
 msgid "Grosse Standard-ERPs"
 msgstr "Large standard ERPs"
 
+#: web/templates/v2/odoo_vergleich.html:33
 msgid ""
 "Mächtig und für Konzerne gemacht. Aber: teuer, überdimensioniert für einen "
 "Kleinbetrieb, mit langer Einführung und Beraterheeren. Sie zahlen für "
@@ -1573,9 +2308,12 @@ msgstr ""
 "small business, with a long rollout and armies of consultants. You pay for "
 "features you'll never use."
 
+#: web/templates/v2/odoo_vergleich.html:37
+#: web/templates/v2/odoo_vergleich.html:62
 msgid "Eigenentwicklung"
 msgstr "Custom development"
 
+#: web/templates/v2/odoo_vergleich.html:38
 msgid ""
 "Passt genau auf Ihren Betrieb. Aber: teuer und langwierig, und Sie sind "
 "komplett vom Entwickler abhängig – inklusive Wartung, Updates und allem, was "
@@ -1585,9 +2323,11 @@ msgstr ""
 "dependent on the developer – including maintenance, updates and everything "
 "that comes later."
 
+#: web/templates/v2/odoo_vergleich.html:45
 msgid "Odoo: der Mittelweg"
 msgstr "Odoo: the middle ground"
 
+#: web/templates/v2/odoo_vergleich.html:46
 msgid ""
 "Ein bewährter Standard, der zu Ihrem Betrieb passt – bezahlbar, in Wochen "
 "statt Monaten eingeführt, modular erweiterbar und ohne Abhängigkeit von "
@@ -1599,87 +2339,116 @@ msgstr ""
 "developer. For small businesses usually the best balance of cost, effort and "
 "flexibility."
 
+#: web/templates/v2/odoo_vergleich.html:54
 msgid "Im direkten Vergleich"
 msgstr "Side by side"
 
+#: web/templates/v2/odoo_vergleich.html:59
 msgid "Kriterium"
 msgstr "Criterion"
 
+#: web/templates/v2/odoo_vergleich.html:61
 msgid "Grosses ERP"
 msgstr "Large ERP"
 
+#: web/templates/v2/odoo_vergleich.html:68
 msgid "Kosten"
 msgstr "Cost"
 
+#: web/templates/v2/odoo_vergleich.html:69
 msgid "Niedrig im Start"
 msgstr "Low to start"
 
+#: web/templates/v2/odoo_vergleich.html:70
+#: web/templates/v2/odoo_vergleich.html:71
 msgid "Hoch"
 msgstr "High"
 
+#: web/templates/v2/odoo_vergleich.html:72
 msgid "Fair, nach Modulen"
 msgstr "Fair, by module"
 
+#: web/templates/v2/odoo_vergleich.html:75
 msgid "Einführung"
 msgstr "Rollout"
 
+#: web/templates/v2/odoo_vergleich.html:76
 msgid "Sofort, aber unstrukturiert"
 msgstr "Immediate, but unstructured"
 
+#: web/templates/v2/odoo_vergleich.html:77
 msgid "Monate"
 msgstr "Months"
 
+#: web/templates/v2/odoo_vergleich.html:78
 msgid "Langwierig"
 msgstr "Slow"
 
+#: web/templates/v2/odoo_vergleich.html:79
 msgid "Wochen"
 msgstr "Weeks"
 
+#: web/templates/v2/odoo_vergleich.html:82
 msgid "Flexibilität"
 msgstr "Flexibility"
 
+#: web/templates/v2/odoo_vergleich.html:83
 msgid "Gering"
 msgstr "Low"
 
+#: web/templates/v2/odoo_vergleich.html:84
 msgid "Hoch, aber komplex"
 msgstr "High, but complex"
 
+#: web/templates/v2/odoo_vergleich.html:85
 msgid "Maximal"
 msgstr "Maximum"
 
+#: web/templates/v2/odoo_vergleich.html:86
 msgid "Hoch, modular"
 msgstr "High, modular"
 
+#: web/templates/v2/odoo_vergleich.html:89
 msgid "Abhängigkeit"
 msgstr "Dependence"
 
+#: web/templates/v2/odoo_vergleich.html:90
 msgid "Insellösungen, kein Überblick"
 msgstr "Standalone tools, no overview"
 
+#: web/templates/v2/odoo_vergleich.html:91
 msgid "Vom Anbieter"
 msgstr "On the vendor"
 
+#: web/templates/v2/odoo_vergleich.html:92
 msgid "Vom Entwickler"
 msgstr "On the developer"
 
+#: web/templates/v2/odoo_vergleich.html:93
 msgid "Gering – offener Standard"
 msgstr "Low – open standard"
 
+#: web/templates/v2/odoo_vergleich.html:96
 msgid "Passt für"
 msgstr "Best for"
 
+#: web/templates/v2/odoo_vergleich.html:97
 msgid "Den allerersten Start"
 msgstr "The very first start"
 
+#: web/templates/v2/odoo_vergleich.html:98
 msgid "Konzerne"
 msgstr "Large corporations"
 
+#: web/templates/v2/odoo_vergleich.html:99
 msgid "Spezialfälle"
 msgstr "Special cases"
 
+#: web/templates/v2/odoo_vergleich.html:100
 msgid "Kleinbetriebe"
 msgstr "Small businesses"
 
+#: web/templates/v2/odoo_vergleich.html:113
 msgid ""
 "Welcher Weg für Sie der richtige ist, schauen wir gemeinsam an – ehrlich, "
 "auch wenn Odoo einmal nicht die Antwort ist."
@@ -1687,9 +2456,11 @@ msgstr ""
 "We'll look together at which route is right for you – honestly, even when "
 "Odoo isn't the answer."
 
+#: web/templates/v2/odoo_wieso.html:5
 msgid "Wieso Odoo? ERP-Vorteile für Kleinbetriebe | Datalization"
 msgstr "Why Odoo? ERP benefits for small businesses | Datalization"
 
+#: web/templates/v2/odoo_wieso.html:6
 msgid ""
 "Warum Odoo die richtige Geschäftssoftware für kleine Betriebe ist: ein "
 "System statt fünf, modular erweiterbar, weltweit bewährt – und persönlich "
@@ -1699,6 +2470,7 @@ msgstr ""
 "instead of five, modular, proven worldwide – and supported personally from "
 "the region."
 
+#: web/templates/v2/odoo_wieso.html:15
 msgid ""
 "Odoo ist eine Geschäftssoftware, die alles verbindet, was ein Betrieb "
 "täglich braucht – von der Offerte bis zur Buchhaltung. Statt fünf Programme "
@@ -1708,9 +2480,11 @@ msgstr ""
 "day – from the quote to the accounting. Instead of five programs side by "
 "side, you run your business in one system."
 
+#: web/templates/v2/odoo_wieso.html:23
 msgid "Ein System statt fünf"
 msgstr "One system instead of five"
 
+#: web/templates/v2/odoo_wieso.html:24
 msgid ""
 "Viele Kleinbetriebe tippen dieselbe Information mehrfach: einmal in die "
 "Offerten-Software, einmal in die Buchhaltung, einmal in eine Excel-Liste. "
@@ -1722,33 +2496,43 @@ msgstr ""
 "duplicate entry costs time and creates errors. In Odoo everything is "
 "connected – what you enter once is available everywhere."
 
+#: web/templates/v2/odoo_wieso.html:30 web/templates/v2/odoo_wieso.html:32
 msgid "Was für Odoo spricht"
 msgstr "What speaks for Odoo"
 
+#: web/templates/v2/odoo_wieso.html:34 web/templates/v2/odoo_wieso.html:74
 msgid "Ein System für alles"
 msgstr "One system for everything"
 
+#: web/templates/v2/odoo_wieso.html:35
 msgid "Verkauf bis Buchhaltung"
 msgstr "Sales to accounting"
 
+#: web/templates/v2/odoo_wieso.html:38 web/templates/v2/odoo_wieso.html:100
 msgid "Wächst mit Ihnen"
 msgstr "Grows with you"
 
+#: web/templates/v2/odoo_wieso.html:39
 msgid "Modular, Schritt für Schritt"
 msgstr "Modular, step by step"
 
+#: web/templates/v2/odoo_wieso.html:42
 msgid "Weltweit bewährt"
 msgstr "Proven worldwide"
 
+#: web/templates/v2/odoo_wieso.html:43
 msgid "Etablierter Standard"
 msgstr "An established standard"
 
+#: web/templates/v2/odoo_wieso.html:46
 msgid "Aus der Region"
 msgstr "From the region"
 
+#: web/templates/v2/odoo_wieso.html:47
 msgid "Persönlich betreut"
 msgstr "Personally supported"
 
+#: web/templates/v2/odoo_wieso.html:75
 msgid ""
 "Verkauf, Einkauf, Lager, Projekte, Rechnungen und Buchhaltung greifen "
 "ineinander. Ein Datenstand, auf den sich alle verlassen können."
@@ -1756,6 +2540,7 @@ msgstr ""
 "Sales, purchasing, inventory, projects, invoices and accounting all work "
 "together. One set of data everyone can rely on."
 
+#: web/templates/v2/odoo_wieso.html:101
 msgid ""
 "Sie starten mit den Modulen, die Sie heute brauchen, und schalten später "
 "dazu, was dazukommt. Kein Neukauf, kein Systemwechsel."
@@ -1763,9 +2548,11 @@ msgstr ""
 "You start with the modules you need today and switch on more later as it "
 "comes. No new purchase, no system change."
 
+#: web/templates/v2/odoo_wieso.html:125
 msgid "Weltweit bewährt, keine Sackgasse"
 msgstr "Proven worldwide, no dead end"
 
+#: web/templates/v2/odoo_wieso.html:126
 msgid ""
 "Millionen von Betrieben arbeiten mit Odoo. Sie setzen auf einen etablierten "
 "Standard – nicht auf ein Nischenprodukt, das morgen verschwindet."
@@ -1773,9 +2560,11 @@ msgstr ""
 "Millions of companies work with Odoo. You're betting on an established "
 "standard – not a niche product that disappears tomorrow."
 
+#: web/templates/v2/odoo_wieso.html:148
 msgid "Betreut aus der Region"
 msgstr "Supported from the region"
 
+#: web/templates/v2/odoo_wieso.html:149
 msgid ""
 "Sie sprechen mit der Person, die Odoo bei Ihnen einführt – erreichbar, in "
 "der Nähe, auch nach dem Go-Live."
@@ -1783,12 +2572,15 @@ msgstr ""
 "You talk to the person who implements Odoo for you – reachable, nearby, even "
 "after go-live."
 
+#: web/templates/v2/odoo_wieso.html:160
 msgid "Häufige Fragen"
 msgstr "Frequently asked questions"
 
+#: web/templates/v2/odoo_wieso.html:162
 msgid "Muss ich alle Odoo-Module auf einmal einführen?"
 msgstr "Do I have to roll out all Odoo modules at once?"
 
+#: web/templates/v2/odoo_wieso.html:162
 msgid ""
 "Nein. Wir starten mit den Modulen, die Sie heute brauchen, und schalten "
 "später dazu, was dazukommt – ohne Systemwechsel."
@@ -1796,9 +2588,11 @@ msgstr ""
 "No. We start with the modules you need today and switch on more later as it "
 "comes – without changing systems."
 
+#: web/templates/v2/odoo_wieso.html:163
 msgid "Bin ich danach von Ihnen abhängig?"
 msgstr "Will I be dependent on you afterwards?"
 
+#: web/templates/v2/odoo_wieso.html:163
 msgid ""
 "Nein. Das Ziel ist, dass Ihr Team selbständig arbeitet. Und weil Odoo ein "
 "verbreiteter Standard ist, sind Sie nicht an eine einzelne Person gebunden."
@@ -1806,9 +2600,11 @@ msgstr ""
 "No. The goal is for your team to work independently. And because Odoo is a "
 "widely used standard, you're not tied to a single person."
 
+#: web/templates/v2/odoo_wieso.html:164
 msgid "Läuft Odoo in der Cloud oder bei mir im Haus?"
 msgstr "Does Odoo run in the cloud or on my premises?"
 
+#: web/templates/v2/odoo_wieso.html:164
 msgid ""
 "Beides ist möglich. Wir wählen gemeinsam, was zu Ihrem Betrieb und Ihren "
 "Datenschutz-Anforderungen passt."
@@ -1816,9 +2612,11 @@ msgstr ""
 "Both are possible. We choose together what fits your business and your data "
 "protection requirements."
 
+#: web/templates/v2/odoo_wieso.html:165
 msgid "Was passiert mit meinen bestehenden Daten?"
 msgstr "What happens to my existing data?"
 
+#: web/templates/v2/odoo_wieso.html:165
 msgid ""
 "Ich übernehme Kunden, Artikel, offene Posten und Historie sauber ins neue "
 "System. Nichts geht verloren – nachvollziehbar und geprüft."
@@ -1826,9 +2624,11 @@ msgstr ""
 "I migrate customers, products, open items and history cleanly into the new "
 "system. Nothing gets lost – traceable and verified."
 
+#: web/templates/v2/odoo_wieso.html:166
 msgid "Was kostet Odoo?"
 msgstr "What does Odoo cost?"
 
+#: web/templates/v2/odoo_wieso.html:166
 msgid ""
 "Die Lizenz richtet sich nach den genutzten Modulen und Nutzern, die "
 "Einführung erhalten Sie als Festpreisofferte. Konkrete Zahlen besprechen wir "
@@ -1838,9 +2638,11 @@ msgstr ""
 "comes as a fixed-price quote. We discuss concrete figures in a free first "
 "call."
 
+#: web/templates/v2/odoo_wieso.html:167
 msgid "Ist Odoo auch für kleine Betriebe sinnvoll?"
 msgstr "Does Odoo make sense for small businesses too?"
 
+#: web/templates/v2/odoo_wieso.html:167
 msgid ""
 "Gerade dann. Sie zahlen nicht für ein Konzern-System, sondern für genau die "
 "Module, die Sie nutzen – und wachsen Schritt für Schritt."
@@ -1848,6 +2650,7 @@ msgstr ""
 "Especially then. You don't pay for a corporate system, but for exactly the "
 "modules you use – and grow step by step."
 
+#: web/templates/v2/odoo_wieso.html:192
 msgid ""
 "Ob Odoo zu Ihrem Betrieb passt, finden wir im kostenlosen Erstgespräch "
 "heraus – ehrlich und unverbindlich."
@@ -1855,18 +2658,20 @@ msgstr ""
 "Whether Odoo fits your business, we find out in a free first call – honestly "
 "and with no obligation."
 
+#: web/templates/v2/partials/footer.html:45
+#: web/templates/v3/partials/footer.html:46
 msgid "Rechtliches"
 msgstr "Legal"
 
+#: web/templates/v2/partials/nav.html:9 web/templates/v3/partials/nav.html:9
 msgid "Hauptnavigation"
 msgstr "Main navigation"
 
-msgid "Übersicht"
-msgstr "Overview"
-
+#: web/templates/v2/seo_buchhaltung.html:5
 msgid "Buchhaltungssoftware für KMU & kleine Betriebe | Datalization"
 msgstr "Accounting software for SMEs & small companies | Datalization"
 
+#: web/templates/v2/seo_buchhaltung.html:6
 msgid ""
 "Buchhaltungssoftware für kleine Betriebe: Rechnungen, Zahlungen, MwSt und "
 "Abschluss in einem System. Mit Bankabgleich, Mahnwesen und Zugang für Ihren "
@@ -1876,15 +2681,19 @@ msgstr ""
 "end in one system. With bank reconciliation, dunning and access for your "
 "fiduciary – implemented personally in the Zofingen region."
 
+#: web/templates/v2/seo_buchhaltung.html:7
 msgid "Buchhaltungssoftware, die mit Ihrem Betrieb mitdenkt"
 msgstr "Accounting software that thinks along with your business"
 
+#: web/templates/v2/seo_buchhaltung.html:13
 msgid "Buchhaltungssoftware"
 msgstr "Accounting software"
 
+#: web/templates/v2/seo_buchhaltung.html:14
 msgid "Buchhaltungssoftware, die mit Ihrem Betrieb mitdenkt."
 msgstr "Accounting software that thinks along with your business."
 
+#: web/templates/v2/seo_buchhaltung.html:15
 msgid ""
 "Rechnungen schreiben, Zahlungen abgleichen, die MwSt-Abrechnung vorbereiten "
 "– Buchhaltung frisst Zeit, wenn sie in Excel und losen Belegen stattfindet. "
@@ -1896,12 +2705,15 @@ msgstr ""
 "accounting software takes the routine off your hands and shows you at any "
 "moment where your business stands financially."
 
+#: web/templates/v2/seo_buchhaltung.html:22
 msgid "Was eine Buchhaltungssoftware für kleine Betriebe leisten muss"
 msgstr "What accounting software for small companies has to deliver"
 
+#: web/templates/v2/seo_buchhaltung.html:26
 msgid "Rechnungen & Zahlungen"
 msgstr "Invoices & payments"
 
+#: web/templates/v2/seo_buchhaltung.html:27
 msgid ""
 "Rechnungen erstellen, versenden und offene Posten verfolgen – mit QR-"
 "Rechnung und automatischem Zahlungsabgleich."
@@ -1909,9 +2721,11 @@ msgstr ""
 "Create and send invoices and track open items – with QR invoices and "
 "automatic payment reconciliation."
 
+#: web/templates/v2/seo_buchhaltung.html:31
 msgid "Bankabgleich ohne Handarbeit"
 msgstr "Bank reconciliation without manual work"
 
+#: web/templates/v2/seo_buchhaltung.html:32
 msgid ""
 "Kontoauszüge werden eingelesen und automatisch den richtigen Buchungen "
 "zugeordnet – statt Zeile für Zeile von Hand."
@@ -1919,9 +2733,11 @@ msgstr ""
 "Bank statements are imported and matched automatically to the right entries "
 "– instead of line by line by hand."
 
+#: web/templates/v2/seo_buchhaltung.html:36
 msgid "MwSt & Abschluss vorbereitet"
 msgstr "VAT & year-end prepared"
 
+#: web/templates/v2/seo_buchhaltung.html:37
 msgid ""
 "Die MwSt-Abrechnung und der Jahresabschluss sind sauber vorbereitet – Ihr "
 "Treuhänder findet alles, wo es hingehört."
@@ -1929,9 +2745,11 @@ msgstr ""
 "The VAT return and the annual closing are cleanly prepared – your fiduciary "
 "finds everything where it belongs."
 
+#: web/templates/v2/seo_buchhaltung.html:41
 msgid "Belege digital erfassen"
 msgstr "Capture receipts digitally"
 
+#: web/templates/v2/seo_buchhaltung.html:42
 msgid ""
 "Belege abfotografieren oder hochladen – sie landen direkt bei der passenden "
 "Buchung, nachvollziehbar und revisionssicher abgelegt."
@@ -1939,9 +2757,11 @@ msgstr ""
 "Photograph or upload receipts – they land directly with the matching entry, "
 "filed traceably and audit-proof."
 
+#: web/templates/v2/seo_buchhaltung.html:46
 msgid "Offene Posten & Mahnwesen"
 msgstr "Open items & dunning"
 
+#: web/templates/v2/seo_buchhaltung.html:47
 msgid ""
 "Sie sehen jederzeit, wer noch nicht bezahlt hat – Zahlungserinnerungen und "
 "Mahnungen laufen auf Wunsch automatisch."
@@ -1949,9 +2769,11 @@ msgstr ""
 "You see at any time who hasn't paid yet – payment reminders and dunning run "
 "automatically if you want."
 
+#: web/templates/v2/seo_buchhaltung.html:51
 msgid "Zugang für Ihren Treuhänder"
 msgstr "Access for your fiduciary"
 
+#: web/templates/v2/seo_buchhaltung.html:52
 msgid ""
 "Ihr Treuhandbüro arbeitet direkt im selben System mit – kein Hin- und "
 "Herschicken von Dateien mehr zum Abschluss."
@@ -1959,9 +2781,11 @@ msgstr ""
 "Your fiduciary firm works directly in the same system – no more sending "
 "files back and forth for the closing."
 
+#: web/templates/v2/seo_buchhaltung.html:61
 msgid "Buchhaltung als Teil Ihrer Geschäftssoftware"
 msgstr "Accounting as part of your business software"
 
+#: web/templates/v2/seo_buchhaltung.html:63
 msgid ""
 "Ich setze auf Odoo – dort ist die Buchhaltung kein Insel-Programm, sondern "
 "hängt direkt an Offerten, Aufträgen, Lager und Einkauf. Eine Rechnung "
@@ -1977,12 +2801,17 @@ msgstr ""
 "end. I handle the implementation personally, including a clean migration of "
 "your existing accounting data."
 
+#: web/templates/v2/seo_buchhaltung.html:66
+#: web/templates/v2/seo_erp_kmu.html:13 web/templates/v2/seo_handwerk.html:67
 msgid "Geschäftssoftware für KMU"
 msgstr "Business software for SMEs"
 
+#: web/templates/v2/seo_buchhaltung.html:67
+#: web/templates/v2/seo_treuhand.html:13
 msgid "Für Treuhänder"
 msgstr "For fiduciaries"
 
+#: web/templates/v2/seo_buchhaltung.html:74
 msgid ""
 "Im kostenlosen Erstgespräch schauen wir, wie viel Zeit Ihre Buchhaltung "
 "heute kostet – und was sich davon automatisieren lässt."
@@ -1990,9 +2819,11 @@ msgstr ""
 "In a free first call we look at how much time your accounting costs you "
 "today – and how much of it can be automated."
 
+#: web/templates/v2/seo_erp_kmu.html:5
 msgid "Geschäftssoftware & ERP für KMU in der Schweiz | Datalization"
 msgstr "Business software & ERP for SMEs in Switzerland | Datalization"
 
+#: web/templates/v2/seo_erp_kmu.html:6
 msgid ""
 "Die passende Geschäftssoftware für kleine Betriebe: Offerten, Rechnungen, "
 "Lager und Buchhaltung in einem System statt fünf Programme. ERP-Einführung "
@@ -2002,12 +2833,15 @@ msgstr ""
 "and accounting in one system instead of five programs. ERP implementation "
 "with a fixed-price quote – personal, in the Zofingen region."
 
+#: web/templates/v2/seo_erp_kmu.html:7
 msgid "Geschäftssoftware für KMU – ein System statt fünf Programme"
 msgstr "Business software for SMEs – one system instead of five programs"
 
+#: web/templates/v2/seo_erp_kmu.html:14
 msgid "Geschäftssoftware für KMU – ein System statt fünf Programme."
 msgstr "Business software for SMEs – one system instead of five programs."
 
+#: web/templates/v2/seo_erp_kmu.html:15
 msgid ""
 "Ein Programm für Offerten, eines für die Buchhaltung, Excel fürs Lager: "
 "Viele kleine Betriebe jonglieren mehrere Werkzeuge, die nicht "
@@ -2019,12 +2853,15 @@ msgstr ""
 "software brings everything into one system – less duplicate work, fewer "
 "errors, more overview."
 
+#: web/templates/v2/seo_erp_kmu.html:22
 msgid "Was eine Geschäftssoftware für kleine Betriebe können muss"
 msgstr "What business software for small companies has to do"
 
+#: web/templates/v2/seo_erp_kmu.html:26
 msgid "Alles in einem System"
 msgstr "Everything in one system"
 
+#: web/templates/v2/seo_erp_kmu.html:27
 msgid ""
 "Offerten, Aufträge, Rechnungen, Lager und Buchhaltung greifen ineinander – "
 "einmal erfasst, überall verfügbar."
@@ -2032,9 +2869,11 @@ msgstr ""
 "Quotes, orders, invoices, inventory and accounting work together – entered "
 "once, available everywhere."
 
+#: web/templates/v2/seo_erp_kmu.html:31
 msgid "Wächst mit dem Betrieb"
 msgstr "Grows with your business"
 
+#: web/templates/v2/seo_erp_kmu.html:32
 msgid ""
 "Klein starten und später erweitern, statt in ein starres System gezwängt zu "
 "werden – ohne Neukauf."
@@ -2042,9 +2881,11 @@ msgstr ""
 "Start small and expand later, instead of being forced into a rigid system – "
 "no need to buy new."
 
+#: web/templates/v2/seo_erp_kmu.html:36 web/templates/v2/seo_handwerk.html:51
 msgid "Ohne eigene IT-Abteilung"
 msgstr "No IT department needed"
 
+#: web/templates/v2/seo_erp_kmu.html:37
 msgid ""
 "Eingeführt, geschult und betreut von einer Person, die erreichbar bleibt – "
 "kein Projekt, das Sie allein stemmen müssen."
@@ -2052,9 +2893,11 @@ msgstr ""
 "Implemented, trained and supported by one person who stays reachable – not a "
 "project you have to carry alone."
 
+#: web/templates/v2/seo_erp_kmu.html:41
 msgid "Saubere Daten"
 msgstr "Clean data"
 
+#: web/templates/v2/seo_erp_kmu.html:42
 msgid ""
 "Ihre bestehenden Daten ziehen sauber ins neue System – Kunden, Artikel, "
 "offene Posten, Historie. Nichts geht verloren."
@@ -2062,9 +2905,11 @@ msgstr ""
 "Your existing data moves cleanly into the new system – customers, products, "
 "open items, history. Nothing is lost."
 
+#: web/templates/v2/seo_erp_kmu.html:46
 msgid "Bezahlbar, mit Festpreis"
 msgstr "Affordable, at a fixed price"
 
+#: web/templates/v2/seo_erp_kmu.html:47
 msgid ""
 "Vor jedem Projekt eine Festpreisofferte – kein Konzern-ERP mit Funktionen "
 "und Kosten, die ein Kleinbetrieb nie braucht."
@@ -2072,9 +2917,11 @@ msgstr ""
 "A fixed-price quote before every project – not a corporate ERP with features "
 "and costs a small company never needs."
 
+#: web/templates/v2/seo_erp_kmu.html:51
 msgid "Zahlen auf einen Blick"
 msgstr "Your numbers at a glance"
 
+#: web/templates/v2/seo_erp_kmu.html:52
 msgid ""
 "Umsatz, offene Posten und Auslastung jederzeit sichtbar – statt Excel-"
 "Bastelei am Wochenende."
@@ -2082,9 +2929,11 @@ msgstr ""
 "Revenue, open items and workload visible at any time – instead of fiddling "
 "with Excel on the weekend."
 
+#: web/templates/v2/seo_erp_kmu.html:61
 msgid "Meine Lösung: Odoo"
 msgstr "My solution: Odoo"
 
+#: web/templates/v2/seo_erp_kmu.html:63
 msgid ""
 "Als Geschäftssoftware setze ich auf Odoo – ein etablierter Standard, mit dem "
 "weltweit Millionen von Betrieben arbeiten, richtig dimensioniert für einen "
@@ -2099,6 +2948,7 @@ msgstr ""
 "modular and without dependence on a single product. I handle the "
 "implementation personally – from data migration to training."
 
+#: web/templates/v2/seo_erp_kmu.html:74
 msgid ""
 "Welche Geschäftssoftware zu Ihrem Betrieb passt, finden wir im kostenlosen "
 "Erstgespräch heraus – mit Festpreisofferte, bevor Sie sich entscheiden."
@@ -2106,11 +2956,13 @@ msgstr ""
 "Which business software fits your company is something we work out in a free "
 "first call – with a fixed-price quote before you decide."
 
+#: web/templates/v2/seo_handwerk.html:5
 msgid ""
 "Odoo für Handwerk & Gewerbe – Software für Handwerksbetriebe | Datalization"
 msgstr ""
 "Odoo for trades & crafts – software for trade businesses | Datalization"
 
+#: web/templates/v2/seo_handwerk.html:6
 msgid ""
 "Software für Handwerk & Gewerbe: Offerten, Rapporte, Material und Rechnungen "
 "in einem System – vom Smartphone auf der Baustelle bis zur Buchhaltung. "
@@ -2120,15 +2972,19 @@ msgstr ""
 "in one system – from the smartphone on the job site to the accounting. Odoo, "
 "implemented personally for small companies in the Zofingen region."
 
+#: web/templates/v2/seo_handwerk.html:7
 msgid "Software für Handwerk & Gewerbe – vom Rapport bis zur Rechnung"
 msgstr "Software for trades & crafts – from work report to invoice"
 
+#: web/templates/v2/seo_handwerk.html:13
 msgid "Handwerk & Gewerbe"
 msgstr "Trades & crafts"
 
+#: web/templates/v2/seo_handwerk.html:14
 msgid "Software für Handwerk & Gewerbe – vom Rapport bis zur Rechnung."
 msgstr "Software for trades & crafts – from work report to invoice."
 
+#: web/templates/v2/seo_handwerk.html:15
 msgid ""
 "Im Handwerk passiert die Arbeit nicht am Schreibtisch, sondern auf der "
 "Baustelle und im Kundenkontakt. Die Software muss da mithalten: Offerte "
@@ -2142,12 +2998,15 @@ msgstr ""
 "connects everything from quote to accounting, you lose less time in the "
 "office – and no work goes unbilled anymore."
 
+#: web/templates/v2/seo_handwerk.html:22
 msgid "Was ein Handwerksbetrieb von seiner Software braucht"
 msgstr "What a trade business needs from its software"
 
+#: web/templates/v2/seo_handwerk.html:26
 msgid "Offerten & Aufträge"
 msgstr "Quotes & orders"
 
+#: web/templates/v2/seo_handwerk.html:27
 msgid ""
 "Offerten schnell erstellen, in Aufträge umwandeln und den Überblick "
 "behalten, was angenommen, offen oder in Arbeit ist."
@@ -2155,9 +3014,11 @@ msgstr ""
 "Create quotes quickly, turn them into orders and keep track of what's "
 "accepted, open or in progress."
 
+#: web/templates/v2/seo_handwerk.html:31
 msgid "Rapporte & Stunden mobil"
 msgstr "Work reports & hours on mobile"
 
+#: web/templates/v2/seo_handwerk.html:32
 msgid ""
 "Arbeitsrapporte und Stunden direkt vom Smartphone auf der Baustelle erfassen "
 "– nichts geht auf dem Weg ins Büro verloren."
@@ -2165,9 +3026,11 @@ msgstr ""
 "Capture work reports and hours straight from the smartphone on the job site "
 "– nothing gets lost on the way back to the office."
 
+#: web/templates/v2/seo_handwerk.html:36
 msgid "Material & Lager"
 msgstr "Materials & inventory"
 
+#: web/templates/v2/seo_handwerk.html:37
 msgid ""
 "Verbrauchtes Material dem Auftrag zuordnen und Bestände im Blick behalten – "
 "damit nichts fehlt und nichts vergessen wird zu verrechnen."
@@ -2175,9 +3038,11 @@ msgstr ""
 "Assign used materials to the order and keep stock in view – so nothing is "
 "missing and nothing is forgotten when billing."
 
+#: web/templates/v2/seo_handwerk.html:41
 msgid "Rechnung direkt aus dem Auftrag"
 msgstr "Invoice straight from the order"
 
+#: web/templates/v2/seo_handwerk.html:42
 msgid ""
 "Aus erfassten Stunden und Material wird mit einem Klick die Rechnung – "
 "inklusive QR-Rechnung, ohne alles noch einmal abzutippen."
@@ -2185,9 +3050,11 @@ msgstr ""
 "Captured hours and materials become the invoice with one click – including "
 "the QR invoice, without typing everything again."
 
+#: web/templates/v2/seo_handwerk.html:46
 msgid "Planung & Termine"
 msgstr "Scheduling & appointments"
 
+#: web/templates/v2/seo_handwerk.html:47
 msgid ""
 "Aufträge und Mitarbeiter einplanen und sehen, wer wann wo im Einsatz ist – "
 "statt Termine auf Zetteln und im Kopf."
@@ -2195,6 +3062,7 @@ msgstr ""
 "Schedule jobs and staff and see who is where and when – instead of "
 "appointments on scraps of paper and in your head."
 
+#: web/templates/v2/seo_handwerk.html:52
 msgid ""
 "Eingeführt, geschult und betreut von einer Person, die Ihren Betrieb kennt "
 "und erreichbar bleibt – nicht von einer anonymen Hotline."
@@ -2202,9 +3070,11 @@ msgstr ""
 "Implemented, trained and supported by one person who knows your business and "
 "stays reachable – not by an anonymous hotline."
 
+#: web/templates/v2/seo_handwerk.html:61
 msgid "Ein System statt Zettel, Excel und drei Programme"
 msgstr "One system instead of notes, Excel and three programs"
 
+#: web/templates/v2/seo_handwerk.html:63
 msgid ""
 "Als Software setze ich auf Odoo – richtig dimensioniert für einen Handwerks- "
 "oder Gewerbebetrieb. Offerte, Auftrag, Rapport, Material, Rechnung und "
@@ -2219,9 +3089,11 @@ msgstr ""
 "you really need and can expand later. I implement it personally, migrate "
 "your existing data and train your team – at a fixed price."
 
+#: web/templates/v2/seo_handwerk.html:66 web/templates/v2/seo_olten.html:51
 msgid "So läuft eine Einführung ab"
 msgstr "How an implementation works"
 
+#: web/templates/v2/seo_handwerk.html:74
 msgid ""
 "Im kostenlosen Erstgespräch schauen wir, wo in Ihrem Betrieb am meisten Zeit "
 "zwischen Baustelle und Büro verloren geht – und womit wir anfangen."
@@ -2229,11 +3101,13 @@ msgstr ""
 "In a free first call we look at where your business loses the most time "
 "between the job site and the office – and where we start."
 
+#: web/templates/v2/seo_olten.html:5
 msgid ""
 "Odoo Partner Olten – Geschäftssoftware für Betriebe in Olten | Datalization"
 msgstr ""
 "Odoo Partner Olten – business software for companies in Olten | Datalization"
 
+#: web/templates/v2/seo_olten.html:6
 msgid ""
 "Ihr Odoo-Partner in Olten: ERP-Einführung, Datenübernahme und Betreuung für "
 "kleine Betriebe in Olten und Umgebung. Persönlich, vor Ort, mit "
@@ -2243,12 +3117,15 @@ msgstr ""
 "for small companies in Olten and the surrounding area. Personal, on site, "
 "with a fixed-price quote."
 
+#: web/templates/v2/seo_olten.html:7
 msgid "Ihr Odoo-Partner in Olten"
 msgstr "Your Odoo partner in Olten"
 
+#: web/templates/v2/seo_olten.html:14
 msgid "Ihr Odoo-Partner in Olten."
 msgstr "Your Odoo partner in Olten."
 
+#: web/templates/v2/seo_olten.html:15
 msgid ""
 "Olten liegt mitten im Mittelland – und genau hier begleite ich kleine "
 "Betriebe bei der Einführung von Odoo. Statt anonymem Support aus der Ferne "
@@ -2260,12 +3137,15 @@ msgstr ""
 "support from afar, I work with you on site: I see how your business really "
 "runs and build the solution that fits."
 
+#: web/templates/v2/seo_olten.html:22
 msgid "Warum ein Partner aus der Nähe"
 msgstr "Why a partner from nearby"
 
+#: web/templates/v2/seo_olten.html:26
 msgid "Vor Ort statt nur Videocall"
 msgstr "On site, not just a video call"
 
+#: web/templates/v2/seo_olten.html:27
 msgid ""
 "Erstgespräch und Prozessaufnahme bei Ihnen im Betrieb in Olten – ich sehe "
 "Ihre Abläufe mit eigenen Augen."
@@ -2273,9 +3153,11 @@ msgstr ""
 "First call and process review at your company in Olten – I see your "
 "workflows with my own eyes."
 
+#: web/templates/v2/seo_olten.html:31
 msgid "Kurze Wege im Mittelland"
 msgstr "Short distances in the Mittelland"
 
+#: web/templates/v2/seo_olten.html:32
 msgid ""
 "Olten, Aarburg, Trimbach, Hägendorf und das ganze Niederamt sind schnell "
 "erreichbar – auch per Zug."
@@ -2283,9 +3165,11 @@ msgstr ""
 "Olten, Aarburg, Trimbach, Hägendorf and the whole Niederamt are quick to "
 "reach – by train too."
 
+#: web/templates/v2/seo_olten.html:36
 msgid "Dieselbe Ansprechperson"
 msgstr "The same contact person"
 
+#: web/templates/v2/seo_olten.html:37
 msgid ""
 "Sie sprechen immer mit der Person, die Odoo bei Ihnen einführt – erreichbar, "
 "auch nach dem Go-Live."
@@ -2293,9 +3177,11 @@ msgstr ""
 "You always talk to the person who implements Odoo for you – reachable, even "
 "after go-live."
 
+#: web/templates/v2/seo_olten.html:46
 msgid "Was ich für Betriebe in Olten tue"
 msgstr "What I do for companies in Olten"
 
+#: web/templates/v2/seo_olten.html:48
 msgid ""
 "Odoo-Einführung mit Datenübernahme und Schulung, Automatisierung Ihrer "
 "Abläufe, individuelle Erweiterungen und laufende Betreuung – alles mit "
@@ -2307,9 +3193,11 @@ msgstr ""
 "quote before the project starts. Quotes, invoices, inventory and accounting "
 "land in one system, tailored to your company in Olten."
 
+#: web/templates/v2/seo_olten.html:52
 msgid "Region Zofingen & Aargau"
 msgstr "Zofingen region & Aargau"
 
+#: web/templates/v2/seo_olten.html:59
 msgid ""
 "Treffen wir uns in Olten: Im kostenlosen Erstgespräch schauen wir, ob und "
 "wie sich Odoo für Ihren Betrieb lohnt."
@@ -2317,10 +3205,12 @@ msgstr ""
 "Let's meet in Olten: in a free first call we look at whether and how Odoo "
 "pays off for your business."
 
+#: web/templates/v2/seo_treuhand.html:5
 msgid "Software für Treuhänder & Treuhandbüros | Odoo & Monekey – Datalization"
 msgstr ""
 "Software for fiduciaries & accounting firms | Odoo & Monekey – Datalization"
 
+#: web/templates/v2/seo_treuhand.html:6
 msgid ""
 "Digitale Lösungen für Treuhandbüros: Mandanten, Belege und Abläufe im Griff. "
 "Odoo-Einführung und das Dokumentenportal Monekey – persönlich, mit "
@@ -2330,12 +3220,15 @@ msgstr ""
 "workflows under control. Odoo implementation and the Monekey document portal "
 "– personal, with a fixed-price quote, in the Zofingen region."
 
+#: web/templates/v2/seo_treuhand.html:7
 msgid "Software für Treuhänder, die den Alltag erleichtert"
 msgstr "Software for fiduciaries that makes daily work easier"
 
+#: web/templates/v2/seo_treuhand.html:14
 msgid "Software für Treuhänder, die den Alltag wirklich erleichtert."
 msgstr "Software for fiduciaries that genuinely makes daily work easier."
 
+#: web/templates/v2/seo_treuhand.html:15
 msgid ""
 "Mandate betreuen heisst: Belege einsammeln, Unterlagen austauschen, Fristen "
 "im Blick behalten – oft über unzählige E-Mail-Anhänge. Mit den richtigen "
@@ -2347,12 +3240,15 @@ msgstr ""
 "the right tools it runs more smoothly: a secure portal for your clients and "
 "business software that takes over the recurring work."
 
+#: web/templates/v2/seo_treuhand.html:22
 msgid "Was ein Treuhandbüro digital braucht"
 msgstr "What a fiduciary firm needs digitally"
 
+#: web/templates/v2/seo_treuhand.html:26
 msgid "Mandanten & Belege im Griff"
 msgstr "Clients & receipts under control"
 
+#: web/templates/v2/seo_treuhand.html:27
 msgid ""
 "Steuerunterlagen, Buchhaltung und Belege je Mandant sauber abgelegt – statt "
 "in zehn Mail-Verläufen zu suchen."
@@ -2360,9 +3256,11 @@ msgstr ""
 "Tax documents, accounting and receipts filed cleanly per client – instead of "
 "searching through ten email threads."
 
+#: web/templates/v2/seo_treuhand.html:31
 msgid "Dokumente sicher teilen"
 msgstr "Share documents securely"
 
+#: web/templates/v2/seo_treuhand.html:32
 msgid ""
 "Ein geschütztes Portal, in dem Mandanten ihre Unterlagen selbst hochladen "
 "und abrufen – verschlüsselt und nachvollziehbar."
@@ -2370,9 +3268,11 @@ msgstr ""
 "A protected portal where clients upload and retrieve their own documents – "
 "encrypted and traceable."
 
+#: web/templates/v2/seo_treuhand.html:36
 msgid "Wiederkehrendes automatisieren"
 msgstr "Automate the recurring work"
 
+#: web/templates/v2/seo_treuhand.html:37
 msgid ""
 "Rechnungen, Mahnungen und Berichte laufen automatisch – weniger Handarbeit "
 "in der Routine."
@@ -2380,9 +3280,11 @@ msgstr ""
 "Invoices, reminders and reports run automatically – less manual work in the "
 "routine."
 
+#: web/templates/v2/seo_treuhand.html:41
 msgid "Zahlen jederzeit sichtbar"
 msgstr "Numbers visible at any time"
 
+#: web/templates/v2/seo_treuhand.html:42
 msgid ""
 "Offene Posten, Fristen und Auslastung auf einen Blick – statt am Monatsende "
 "mühsam zusammengesucht."
@@ -2390,9 +3292,11 @@ msgstr ""
 "Open items, deadlines and workload at a glance – instead of being pieced "
 "together at month-end."
 
+#: web/templates/v2/seo_treuhand.html:51
 msgid "Monekey: das Portal für Ihre Mandanten"
 msgstr "Monekey: the portal for your clients"
 
+#: web/templates/v2/seo_treuhand.html:53
 msgid ""
 "Monekey ist das Dokumentenportal von Datalization – gebaut für Treuhänder, "
 "Immobilienverwaltungen und Broker. Ihre Mandanten melden sich an und finden "
@@ -2405,9 +3309,11 @@ msgstr ""
 "date, complete, in the right place. With roles and permissions down to "
 "individual documents, and an access log showing who accessed what and when."
 
+#: web/templates/v2/seo_treuhand.html:65
 msgid "Odoo: Abläufe automatisieren"
 msgstr "Odoo: automate your workflows"
 
+#: web/templates/v2/seo_treuhand.html:67
 msgid ""
 "Dazu kommt bei Bedarf Odoo als Geschäftssoftware: Rechnungen, Buchhaltung "
 "und wiederkehrende Abläufe an einem Ort, modular auf Ihr Büro zugeschnitten. "
@@ -2419,6 +3325,7 @@ msgstr ""
 "implement it personally, migrate your existing data cleanly and train your "
 "team – at a fixed price."
 
+#: web/templates/v2/seo_treuhand.html:82
 msgid ""
 "Im kostenlosen Erstgespräch schauen wir, wo Ihr Treuhandbüro am meisten Zeit "
 "verliert – und womit wir anfangen."
@@ -2426,9 +3333,11 @@ msgstr ""
 "In a free first call we look at where your fiduciary firm loses the most "
 "time – and where we start."
 
+#: web/templates/v2/softwareentwicklung.html:5
 msgid "Individuelle Softwareentwicklung für KMU | Datalization Zofingen"
 msgstr "Individual software development for SMEs | Datalization Zofingen"
 
+#: web/templates/v2/softwareentwicklung.html:6
 msgid ""
 "Aus Ihrer Idee wird eine einfache Lösung: massgeschneiderte Software von A "
 "bis Z – Webanwendungen, Schnittstellen, Odoo-Erweiterungen und "
@@ -2438,9 +3347,12 @@ msgstr ""
 "applications, interfaces, Odoo extensions and automation. For small "
 "businesses, at a fixed price."
 
+#: web/templates/v2/softwareentwicklung.html:7
+#: web/templates/v2/softwareentwicklung.html:14
 msgid "Aus Ihrer Idee wird eine einfache Lösung."
 msgstr "Your idea becomes a simple solution."
 
+#: web/templates/v2/softwareentwicklung.html:15
 msgid ""
 "Sie haben eine Idee und wollen daraus eine einfache Lösung machen – genau da "
 "komme ich ins Spiel. Ich setze sie von A bis Z um: massgeschneidert auf Ihre "
@@ -2452,12 +3364,15 @@ msgstr ""
 "with Datalization's expertise. Not off-the-shelf software, but the tool that "
 "fits your workflow exactly."
 
+#: web/templates/v2/softwareentwicklung.html:25
 msgid "Was ich für Sie entwickle"
 msgstr "What I develop for you"
 
+#: web/templates/v2/softwareentwicklung.html:31
 msgid "Webanwendungen & interne Tools"
 msgstr "Web applications & internal tools"
 
+#: web/templates/v2/softwareentwicklung.html:32
 msgid ""
 "Vom Kundenportal bis zum internen Werkzeug: Anwendungen, die genau den "
 "Ablauf abbilden, für den es keine passende Standardsoftware gibt."
@@ -2465,9 +3380,11 @@ msgstr ""
 "From a customer portal to an internal tool: applications that map exactly "
 "the workflow for which no suitable standard software exists."
 
+#: web/templates/v2/softwareentwicklung.html:36
 msgid "Schnittstellen & Odoo-Erweiterungen"
 msgstr "Interfaces & Odoo extensions"
 
+#: web/templates/v2/softwareentwicklung.html:37
 msgid ""
 "Ich verbinde Ihre Systeme über Schnittstellen und baue Odoo-Erweiterungen "
 "genau dort, wo die Standardfunktionen aufhören."
@@ -2475,9 +3392,11 @@ msgstr ""
 "I connect your systems through interfaces and build Odoo extensions exactly "
 "where the standard features end."
 
+#: web/templates/v2/softwareentwicklung.html:41
 msgid "Automatisierung"
 msgstr "Automation"
 
+#: web/templates/v2/softwareentwicklung.html:42
 msgid ""
 "Wiederkehrende Aufgaben übernimmt der Computer: Daten übernehmen, Dokumente "
 "erzeugen, Abläufe im Hintergrund auslösen."
@@ -2485,12 +3404,15 @@ msgstr ""
 "The computer takes over recurring tasks: migrating data, generating "
 "documents, triggering processes in the background."
 
+#: web/templates/v2/softwareentwicklung.html:52
 msgid "So entsteht Ihre Lösung"
 msgstr "How your solution takes shape"
 
+#: web/templates/v2/softwareentwicklung.html:57
 msgid "Idee verstehen."
 msgstr "Understand the idea."
 
+#: web/templates/v2/softwareentwicklung.html:57
 msgid ""
 "Wir schauen uns Ihre Idee und Ihren Ablauf genau an – was soll am Ende "
 "einfacher sein?"
@@ -2498,9 +3420,11 @@ msgstr ""
 "We take a close look at your idea and your workflow – what should be simpler "
 "in the end?"
 
+#: web/templates/v2/softwareentwicklung.html:58
 msgid "Konzept & Festpreis."
 msgstr "Concept & fixed price."
 
+#: web/templates/v2/softwareentwicklung.html:58
 msgid ""
 "Sie erhalten einen konkreten Vorschlag mit klarem Umfang und "
 "Festpreisofferte. Erst dann entscheiden Sie."
@@ -2508,18 +3432,22 @@ msgstr ""
 "You receive a concrete proposal with a clear scope and a fixed-price quote. "
 "Only then do you decide."
 
+#: web/templates/v2/softwareentwicklung.html:59
 msgid "Entwicklung."
 msgstr "Development."
 
+#: web/templates/v2/softwareentwicklung.html:59
 msgid ""
 "Ich baue die Lösung massgeschneidert – in Etappen, die Sie sehen und "
 "mitsteuern können."
 msgstr ""
 "I build the solution to measure – in stages that you can see and help steer."
 
+#: web/templates/v2/softwareentwicklung.html:60
 msgid "Betrieb & Wartung."
 msgstr "Operation & maintenance."
 
+#: web/templates/v2/softwareentwicklung.html:60
 msgid ""
 "Die Lösung geht live und bleibt gepflegt. Ich bleibe erreichbar – Sie "
 "bleiben selbständig."
@@ -2527,24 +3455,31 @@ msgstr ""
 "The solution goes live and stays maintained. I remain reachable – you stay "
 "independent."
 
+#: web/templates/v2/softwareentwicklung.html:69
 msgid "Was Sie am Ende haben"
 msgstr "What you get in the end"
 
+#: web/templates/v2/softwareentwicklung.html:72
 msgid "Software, die genau zu Ihrem Ablauf passt – nicht umgekehrt."
 msgstr "Software that fits your workflow exactly – not the other way around."
 
+#: web/templates/v2/softwareentwicklung.html:73
 msgid "Eine einfache Lösung statt eines weiteren komplizierten Tools."
 msgstr "A simple solution instead of yet another complicated tool."
 
+#: web/templates/v2/softwareentwicklung.html:74
 msgid "Einen Ansprechpartner, der sie gebaut hat und weiter pflegt."
 msgstr "A single contact who built it and keeps maintaining it."
 
+#: web/templates/v2/softwareentwicklung.html:75
 msgid "Klare Kosten – Festpreis statt offener Rechnung."
 msgstr "Clear costs – a fixed price instead of an open invoice."
 
+#: web/templates/v2/ueber_datalization.html:5
 msgid "Über Datalization – Werte & Ansatz | Datalization"
 msgstr "About Datalization – values & approach | Datalization"
 
+#: web/templates/v2/ueber_datalization.html:6
 msgid ""
 "Datalization stellt kleine Betriebe digital so auf, dass der Alltag leichter "
 "wird: ein System, ein Ansprechpartner, Festpreis. Werte, Ansatz – und die "
@@ -2554,12 +3489,16 @@ msgstr ""
 "one system, one contact, a fixed price. Values, approach – and the person "
 "behind it, for the Zofingen region."
 
+#: web/templates/v2/ueber_datalization.html:7
+#: web/templates/v2/ueber_datalization.html:34
 msgid "Über Datalization"
 msgstr "About Datalization"
 
+#: web/templates/v2/ueber_datalization.html:16
 msgid "Digitalisierung, die kleinen Betrieben wirklich hilft."
 msgstr "Digitalization that genuinely helps small companies."
 
+#: web/templates/v2/ueber_datalization.html:17
 msgid ""
 "Datalization stellt kleine Betriebe digital so auf, dass der Alltag leichter "
 "wird – nicht komplizierter. Ein System statt fünf, ein Ansprechpartner, ein "
@@ -2571,9 +3510,15 @@ msgstr ""
 "clear price. Behind it stands a person who builds your solution and stays "
 "reachable afterwards."
 
+#: web/templates/v2/ueber_datalization.html:22
 msgid "Tihomir Danesic, Gründer von Datalization"
 msgstr "Tihomir Danesic, founder of Datalization"
 
+#: web/templates/v2/ueber_datalization.html:24
+msgid "Laptop und Kaffee auf einem Holztisch im warmen Licht"
+msgstr "A laptop and coffee on a wooden table in warm light"
+
+#: web/templates/v2/ueber_datalization.html:36
 msgid ""
 "Datalization wurde 2025 gegründet, mit einem klaren Fokus: kleine Betriebe "
 "digital so aufzustellen, dass der Alltag leichter wird. Weniger "
@@ -2585,6 +3530,7 @@ msgstr ""
 "clean data, one system instead of five programs – and technology that fits "
 "the business, not the other way around."
 
+#: web/templates/v2/ueber_datalization.html:37
 msgid ""
 "Dahinter steht Tihomir Danesic, Betriebsökonom (BSc FHNW) und Data Scientist "
 "(MSc HSLU). Er verbindet das Betriebswirtschaftliche – Abläufe, Zahlen, "
@@ -2598,12 +3544,23 @@ msgstr ""
 "result isn't theory slides but a solution that runs – and a contact who is "
 "still reachable next year."
 
+#: web/templates/v2/ueber_datalization.html:46
+msgid "Wenn im Betrieb etwas mühsam ist –"
+msgstr "When something in your business feels tedious –"
+
+#: web/templates/v2/ueber_datalization.html:47
+msgid "mit Datalization."
+msgstr "with Datalization."
+
+#: web/templates/v2/ueber_datalization.html:58
 msgid "Loyal leben"
 msgstr "Living loyalty"
 
+#: web/templates/v2/ueber_datalization.html:59
 msgid "„Ich bin da, auch nächstes Jahr.“"
 msgstr "\"I'm here, next year too.\""
 
+#: web/templates/v2/ueber_datalization.html:60
 msgid ""
 "Datalization baut keine Lösung, um danach zu verschwinden. Wer mit "
 "Datalization arbeitet, hat auch in einem Jahr noch dieselbe Ansprechperson – "
@@ -2615,12 +3572,15 @@ msgstr ""
 "who knows the system because they built it. A long-term partnership over a "
 "quick deal."
 
+#: web/templates/v2/ueber_datalization.html:64
 msgid "Eigenständig lernen"
 msgstr "Learning independently"
 
+#: web/templates/v2/ueber_datalization.html:65
 msgid "„Neugier statt Besserwisserei.“"
 msgstr "\"Curiosity over know-it-all.\""
 
+#: web/templates/v2/ueber_datalization.html:66
 msgid ""
 "Bei Datalization kommt zuerst die Frage, nicht die fertige Meinung. Zuerst "
 "verstehen, wie Sie wirklich arbeiten – dann bauen. Und Ihr Team wird so "
@@ -2630,9 +3590,11 @@ msgstr ""
 "understand how you really work – then build. And your team is trained so "
 "that you end up independent, not dependent."
 
+#: web/templates/v2/ueber_datalization.html:71
 msgid "„Ruhe nach dem Chaos.“"
 msgstr "\"Calm after the chaos.\""
 
+#: web/templates/v2/ueber_datalization.html:72
 msgid ""
 "Gute Digitalisierung macht den Alltag leichter, nicht komplizierter. "
 "Datalization reduziert, statt Funktionen anzuhäufen: klare Abläufe, saubere "
@@ -2642,63 +3604,128 @@ msgstr ""
 "Datalization reduces instead of piling up features: clear processes, clean "
 "data, one system instead of five. The goal is calm – not one more tool."
 
-msgid "Wenn im Betrieb etwas mühsam ist –"
-msgstr "When something in your business feels tedious –"
-
-msgid "mit Datalization."
-msgstr "with Datalization."
-
-msgid "Laptop und Kaffee auf einem Holztisch im warmen Licht"
-msgstr "A laptop and coffee on a wooden table in warm light"
-
-msgid ""
-"Aufgeräumter Arbeitsplatz mit Laptop, Notizbuch und Kaffee im Morgenlicht"
-msgstr "A tidy workspace with laptop, notebook and coffee in morning light"
-
+#: web/templates/v2/ueber_datalization.html:82
 msgid "Lernen wir uns kennen."
 msgstr "Let's get to know each other."
 
+#: web/templates/v2/ueber_datalization.html:83
 msgid ""
 "30 Minuten, kostenlos, unverbindlich – danach wissen Sie, ob wir zueinander "
 "passen."
-msgstr "30 minutes, free, non-binding – afterwards you'll know whether we're a good fit."
+msgstr ""
+"30 minutes, free, non-binding – afterwards you'll know whether we're a good "
+"fit."
 
+#: web/templates/v2/ueber_datalization.html:84
 msgid "Erstgespräch buchen"
 msgstr "Book a call"
 
+#: web/templates/v3/odoo.html:19
+msgid ""
+"Viele KMU arbeiten mit einem Programm für Offerten, einem für die "
+"Buchhaltung, Excel fürs Lager und dem Mail-Postfach als Gedächtnis. Jede "
+"Information wird mehrfach erfasst, nichts stimmt ganz überein, und der "
+"Überblick entsteht am Sonntagabend von Hand."
+msgstr "Many SMEs use one program for quotes, another for accounting, Excel for inventory and the inbox as their memory. Every piece of information is entered several times, nothing quite matches, and the overview gets pieced together by hand on a Sunday evening."
+
+#: web/templates/v3/odoo.html:26
+msgid "6 Werkzeuge für 6 Aufgaben"
+msgstr "6 tools for 6 jobs"
+
+#: web/templates/v3/odoo.html:29
+#, python-brace-format
+msgid "Noch {n}"
+msgstr "{n} to go"
+
+#: web/templates/v3/odoo.html:29
+msgid "Ein Werkzeug für alles."
+msgstr "One tool for everything."
+
+#: web/templates/v3/odoo.html:77
+msgid "Erzählen Sie uns, wie Ihr Betrieb heute arbeitet"
+msgstr "Tell us how your business works today"
+
+#: web/templates/v3/odoo.html:78
+msgid ""
+"Im kostenlosen Erstgespräch hören wir zuerst zu. Vor jedem Projekt erhalten "
+"Sie eine Festpreisofferte, damit Sie wissen, woran Sie sind."
+msgstr "In the free initial call, we listen first. Before every project you receive a fixed-price quote, so you know where you stand."
+
+#: web/templates/v3/odoo.html:84
+msgid "Kaffee oder Cappuccino? Beides steht bereit."
+msgstr "Coffee or cappuccino? Both are ready."
+
+#: web/templates/v3/partials/cup.html:4
+msgid "Eine Tasse Kaffee von oben"
+msgstr "A cup of coffee seen from above"
+
+#: web/templates/v3/partials/cup.html:5
+msgid "Ein Cappuccino von oben"
+msgstr "A cappuccino seen from above"
+
+#: web/templates/v3/partials/cup.html:6
+msgid "Ein Teller mit Guetzli und Schokolade"
+msgstr "A plate with biscuits and chocolate"
+
+#: web/views.py:210
 msgid "Danke! Wir melden uns in Kürze."
 msgstr ""
 
+#: web/views.py:213
 msgid "Bitte prüfe deine Eingaben."
 msgstr ""
 
+#: web/views.py:254
 msgid "Erfolgreich angemeldet."
 msgstr ""
 
-msgid "Falsches Passwort."
-msgstr ""
-
+#: web/views.py:269
 #, python-format
 msgid "Status geändert für %(title)s"
 msgstr ""
 
+#: web/views.py:275
 msgid "Kontakt markiert als erledigt."
 msgstr ""
 
+#: web/views.py:281
 msgid "Start-Anfrage markiert als erledigt."
 msgstr ""
 
+#: web/views.py:410
 msgid "Spam detection triggered."
 msgstr ""
 
+#: web/views.py:415
 msgid "Bitte senden Sie das Formular erneut ab."
 msgstr ""
 
+#: web/views.py:424
 msgid "Bitte bestätigen Sie, dass Sie ein Mensch sind."
 msgstr ""
 
+#: web/views.py:512
 msgid "Ihre Nachricht wurde erfolgreich gesendet."
 msgstr ""
+
+#, fuzzy
+#~| msgid "Verkauf & CRM"
+#~ msgid "Verkauf &amp; CRM"
+#~ msgstr "Sales & CRM"
+
+#, fuzzy
+#~| msgid "Rechnungen & Buchhaltung"
+#~ msgid "Rechnungen &amp; Buchhaltung"
+#~ msgstr "Invoicing & accounting"
+
+#, fuzzy
+#~| msgid "Website & Shop"
+#~ msgid "Website &amp; Shop"
+#~ msgstr "Website & shop"
+
+#~ msgid ""
+#~ "Aufgeräumter Arbeitsplatz mit Laptop, Notizbuch und Kaffee im Morgenlicht"
+#~ msgstr "A tidy workspace with laptop, notebook and coffee in morning light"
 
 #~ msgid ""
 #~ "Wo Standardsoftware aufhört, entwickle ich das fehlende Stück: "

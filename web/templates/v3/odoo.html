@@ -1,0 +1,88 @@
+{% extends "v3/base.html" %}
+{% load i18n static v3_extras %}
+{% get_current_language as LANGUAGE_CODE %}
+
+{% block title %}{% trans "Odoo für Kleinbetriebe – Geschäftssoftware aus einer Hand | Datalization" %}{% endblock %}
+{% block meta_description %}{% trans "Offerten, Rechnungen, Lager und Buchhaltung in einem System. Odoo-Einführung für kleine Betriebe – mit Datenübernahme, Schulung und Festpreisofferte." %}{% endblock %}
+{% block og_title %}{% trans "Offerten, Rechnungen, Lager und Buchhaltung – endlich an einem Ort." %}{% endblock %}
+{% block page %}odoo{% endblock %}
+{% block assets %}{% v3_assets "scene/knife.webp scene/t1.webp scene/t2.webp scene/t3.webp scene/t4.webp scene/t5.webp scene/t6.webp" %}{% endblock %}
+
+{% block content %}
+{# Szene: sechs Werkzeuge werden ein Sackmesser. Die Szene ist aria-hidden, der Text steht normal im Dokument. #}
+<section class="sp-hero od-hero">
+  <div class="sp-stage">
+    <div class="sp-text">
+      <p class="crumb"><a href="{% url 'v2:home' %}">{% trans "Startseite" %}</a> / Odoo</p>
+      <h1 class="h1">{% trans "Offerten, Rechnungen, Lager und Buchhaltung – endlich an einem Ort." %}</h1>
+      <div class="sp-more">
+        <p class="lead">{% blocktrans trimmed %}Viele KMU arbeiten mit einem Programm für Offerten, einem für die Buchhaltung, Excel fürs Lager und dem Mail-Postfach als Gedächtnis. Jede Information wird mehrfach erfasst, nichts stimmt ganz überein, und der Überblick entsteht am Sonntagabend von Hand.{% endblocktrans %}</p>
+        <div class="sp-row">
+          <a class="btn" href="{% url 'v2:booking' %}">{% trans "Kostenloses Erstgespräch" %}</a>
+          <a class="link" href="https://www.odoo.com/r/aff-datalization" target="_blank" rel="sponsored noopener">{% trans "Odoo testen" %}</a>
+        </div>
+        <p class="badge"><i></i>{% if LANGUAGE_CODE == 'de' %}Odoo Learning-Partner{% else %}Odoo Learning Partner{% endif %}</p>
+      </div>
+      {% trans "6 Werkzeuge für 6 Aufgaben" as t_full %}
+      <p class="tally" aria-hidden="true"><i></i><span>{{ t_full }}</span></p>
+    </div>
+    {% trans "Noch {n}" as t_left %}{% trans "Ein Werkzeug für alles." as t_done %}
+    {% trans "Verkauf" as g1 %}{% trans "Einkauf" as g2 %}{% trans "Lager" as g3 %}{% trans "Projekte" as g4 %}{% trans "Rechnungen" as g5 %}{% trans "Buchhaltung" as g6 %}
+    <div class="sp-vis od-vis" aria-hidden="true"
+         data-tally-full="{{ t_full }}" data-tally-left="{{ t_left }}" data-tally-done="{{ t_done }}"
+         data-tags="{{ g1 }}|{{ g2 }}|{{ g3 }}|{{ g4 }}|{{ g5 }}|{{ g6 }}">
+      <img class="deco" src="{% static 'v3/scene/plant.webp' %}" alt="" width="608" height="578" style="right:-9%;top:-9%;transform:rotate(18deg);width:clamp(150px,36cqmin,260px)">
+      <p class="od-cap">{% trans "einmal erfassen, überall verfügbar" %}</p>
+    </div>
+  </div>
+</section>
+<div class="sp-intro"></div>
+
+<section class="sp-sec">
+  <div class="sp-head">
+    <h2 class="h2">{% trans "Eine App für alle Anforderungen" %}</h2>
+    <p class="lead">{% blocktrans trimmed %}Mit Odoo arbeiten weltweit Millionen von Betrieben – vom Zweipersonen-Atelier bis zum Produktionsbetrieb. Verkauf, Einkauf, Lager, Buchhaltung und vieles mehr greifen in einem System ineinander. Sie schalten nur frei, was Sie heute brauchen, und erweitern später.{% endblocktrans %}</p>
+  </div>
+  <ul class="chips">
+    <li>CRM</li><li>{% trans "Verkauf" %}</li><li>{% trans "Buchhaltung" %}</li><li>{% trans "Lager" %}</li><li>{% trans "Einkauf" %}</li><li>{% trans "Kassensystem" %}</li><li>{% trans "Projekte" %}</li><li>{% trans "Zeiterfassung" %}</li><li>{% trans "Fertigung" %}</li><li>{% trans "Personal" %}</li><li>{% trans "Spesen" %}</li><li>{% trans "Website" %}</li><li>{% trans "Webshop" %}</li><li>{% trans "E-Mail-Marketing" %}</li><li>Discuss</li><li>{% trans "Kalender" %}</li><li>{% trans "Veranstaltungen" %}</li><li>{% trans "Wartung" %}</li><li>{% trans "Reparatur" %}</li><li>{% trans "Fuhrpark" %}</li>
+  </ul>
+  <p class="after">{% trans "… und viele weitere. Welche Apps Sie wirklich brauchen, finden wir gemeinsam heraus." %}</p>
+</section>
+
+<section class="sp-sec paper">
+  <div class="sp-head"><h2 class="h2">{% trans "Was Sie in Odoo abbilden" %}</h2></div>
+  <div class="rows">
+    <article><h3>{% trans "Verkauf & CRM" %}</h3><p>{% trans "Leads, Offerten und Aufträge – vom Erstkontakt bis zum Abschluss." %}</p></article>
+    <article><h3>{% trans "Einkauf" %}</h3><p>{% trans "Bestellungen, Lieferanten und Nachbestellung an einem Ort." %}</p></article>
+    <article><h3>{% trans "Lager" %}</h3><p>{% trans "Bestände sowie Ein- und Ausgänge – immer aktuell." %}</p></article>
+    <article><h3>{% trans "Projekte" %}</h3><p>{% trans "Aufgaben, Zeiterfassung und Fortschritt im Blick." %}</p></article>
+    <article><h3>{% trans "Rechnungen & Buchhaltung" %}</h3><p>{% trans "Rechnungen stellen, Zahlungen verfolgen – bis zur MwSt-Abrechnung." %}</p></article>
+    <article><h3>{% trans "Website & Shop" %}</h3><p>{% trans "Onlineauftritt und Verkauf – direkt mit Lager und Buchhaltung verbunden." %}</p></article>
+  </div>
+  <p class="after">{% trans "… und viele weitere Module. Sie schalten nur frei, was Sie heute brauchen – und ergänzen später, was dazukommt." %}</p>
+</section>
+
+<section class="sp-sec">
+  <div class="sp-head"><h2 class="h2">{% trans "Mehr zu Odoo" %}</h2></div>
+  <div class="rows">
+    <article><h3>{% trans "Wieso Odoo?" %}</h3><p>{% trans "Warum Odoo die richtige Basis für Ihren Betrieb ist – und was es von Insellösungen und Excel unterscheidet." %}</p><a class="link" href="{% url 'v2:odoo_wieso' %}">{% trans "Wieso Odoo?" %}</a></article>
+    <article><h3>{% trans "Odoo einführen" %}</h3><p>{% trans "Vom Digitalisierungs-Check bis zum Go-Live: wie eine Einführung bei Ihnen abläuft – und was Sie bekommen." %}</p><a class="link" href="{% url 'v2:odoo_einfuehrung' %}">{% trans "So läuft es ab" %}</a></article>
+    <article><h3>{% trans "Odoo im Vergleich" %}</h3><p>{% trans "Odoo neben Excel-Insellösungen, grossen Standard-ERPs und Eigenentwicklung – wo der Mittelweg liegt." %}</p><a class="link" href="{% url 'v2:odoo_vergleich' %}">{% trans "Zum Vergleich" %}</a></article>
+  </div>
+</section>
+
+<section class="end slim">
+  <div class="cta">
+    <div class="cta-text">
+      <h2 class="h2">{% trans "Erzählen Sie uns, wie Ihr Betrieb heute arbeitet" %}<span class="dot" aria-hidden="true"></span><span class="sr">.</span></h2>
+      <p class="lead">{% blocktrans trimmed %}Im kostenlosen Erstgespräch hören wir zuerst zu. Vor jedem Projekt erhalten Sie eine Festpreisofferte, damit Sie wissen, woran Sie sind.{% endblocktrans %}</p>
+      <div class="cta-row">
+        <a class="btn" href="{% url 'v2:booking' %}">{% trans "Kostenloses Erstgespräch" %}</a>
+        <a class="btn btn-ghost" href="https://www.odoo.com/r/aff-datalization" target="_blank" rel="sponsored noopener">{% trans "Odoo testen" %}</a>
+      </div>
+    </div>
+    {% trans "Kaffee oder Cappuccino? Beides steht bereit." as cup_caption %}
+    {% include "v3/partials/cup.html" with caption=cup_caption %}
+  </div>
+</section>
+{% endblock %}

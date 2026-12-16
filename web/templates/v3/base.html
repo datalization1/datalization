@@ -1,0 +1,101 @@
+{% load static i18n v2_extras v3_extras %}
+{% get_current_language as LANGUAGE_CODE %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  {# --- Pro Seite individuell (Child-Templates setzen title + meta_description) --- #}
+  <title>{% block title %}Datalization{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{% endblock %}">
+
+  {# Vorschau Scroll-Relaunch: nicht indexieren. Beim Befördern entfernen (UEBERGABE.md, Schritt 12). #}
+  <meta name="robots" content="noindex, nofollow">
+
+  {# --- Canonical --- #}
+  {% if request %}<link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">{% endif %}
+
+  {# --- hreflang DE / EN / x-default --- #}
+  {% if request %}
+    <link rel="alternate" hreflang="de" href="{{ request.scheme }}://{{ request.get_host }}{% alt_url 'de' %}">
+    <link rel="alternate" hreflang="en" href="{{ request.scheme }}://{{ request.get_host }}{% alt_url 'en' %}">
+    <link rel="alternate" hreflang="x-default" href="{{ request.scheme }}://{{ request.get_host }}{% alt_url 'de' %}">
+  {% endif %}
+
+  {# --- Open Graph (dezent) --- #}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Datalization">
+  <meta property="og:title" content="{% block og_title %}Datalization{% endblock %}">
+  <meta property="og:url" content="{{ request.build_absolute_uri|default:'' }}">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'v2/brand/icon-512.png' %}">
+
+  {# LocalBusiness / ProfessionalService JSON-LD #}
+  {# PLATZHALTER: Adresse und Telefon unten direkt eintragen (streetAddress, postalCode, telephone). #}
+  {% with company_name="Datalization" street="Bärengasse 3" postal="4800" city="Zofingen" region="Aargau" country="CH" vat_id="CHE-169.329.947" email="info@datalization.ch" %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "{{ company_name }}",
+    "description": "{% if LANGUAGE_CODE == 'de' %}Geschäftssoftware (Odoo), Digitalisierung, Datenübernahme und Automatisierung für kleine Betriebe in der Region Zofingen und im Aargau.{% else %}Business software (Odoo), digitalization, data migration and automation for small businesses in the Zofingen region and across Aargau.{% endif %}",
+    "url": "{{ request.scheme }}://{{ request.get_host }}/{{ LANGUAGE_CODE }}/",
+    "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'v2/brand/icon-512.png' %}",
+    "logo": "{{ request.scheme }}://{{ request.get_host }}{% static 'v2/brand/icon-512.png' %}",
+    "email": "{{ email }}",
+    "vatID": "{{ vat_id }}",
+    "founder": { "@type": "Person", "name": "Tihomir Danesic" },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{{ street }}",
+      "postalCode": "{{ postal }}",
+      "addressLocality": "{{ city }}",
+      "addressRegion": "{{ region }}",
+      "addressCountry": "{{ country }}"
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Zofingen" },
+      { "@type": "City", "name": "Olten" },
+      { "@type": "AdministrativeArea", "name": "Wiggertal" },
+      { "@type": "AdministrativeArea", "name": "Aargau" }
+    ],
+    "knowsAbout": ["Odoo", "ERP", "CRM", "Datenmigration", "Automatisierung", "Dokumentenportal"],
+    "sameAs": ["https://www.linkedin.com/company/datalization1/"]
+  }
+  </script>
+  {% endwith %}
+
+  {# --- Favicons (neues Logo-Set v2) --- #}
+  <link rel="icon" type="image/svg+xml" href="{% static 'v2/brand/icon.svg' %}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'v2/brand/icon-32.png' %}">
+  <link rel="shortcut icon" href="{% static 'v2/brand/favicon.ico' %}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'v2/brand/apple-touch-icon.png' %}">
+  <meta name="theme-color" content="#0A0A0A">
+
+  {# --- Schrift: Inter lokal (kein CDN); Variable-woff2 vorladen --- #}
+  <link rel="preload" as="font" type="font/woff2" href="{% static 'v2/fonts/inter-latin.woff2' %}" crossorigin>
+
+  {# --- v3: eigenes Stylesheet (Scroll-Relaunch) --- #}
+  <link rel="stylesheet" href="{% static 'v3/css/v3.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+
+<body data-page="{% block page %}{% endblock %}">
+  <a class="skip-link" href="#content">{% trans "Zum Inhalt springen" %}</a>
+  {# Sonnenlicht: fest stehende Ebene über der Seite (mix-blend-mode: multiply) #}
+  <div class="sun" aria-hidden="true"></div>
+
+  {% include 'v3/partials/nav.html' %}
+
+  <main id="content">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include 'v3/partials/footer.html' %}
+
+  {# Adressen der Szenen-Dateien (mit Hash nach collectstatic) für v3.js #}
+  {% block assets %}{% v3_assets "" %}{% endblock %}
+  <script src="{% static 'v3/js/v3.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
