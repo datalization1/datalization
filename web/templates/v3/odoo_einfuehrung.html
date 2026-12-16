@@ -16,7 +16,7 @@
     <div>
       <div class="crumb"><span class="dot" aria-hidden="true"></span><a href="{% url 'v2:home' %}">{% trans "Startseite" %}</a><span aria-hidden="true">/</span><a href="{% url 'v2:odoo' %}">Odoo</a><span aria-hidden="true">/</span><span>{% trans "Odoo einführen" %}</span></div>
       <h1>{% trans "Eine Einführung ohne Überraschungen." %}</h1>
-      <p>{% blocktrans trimmed %}Am Anfang steht der Digitalisierungs-Check: Ich schaue mir Ihre heutigen Abläufe an und zeige Ihnen, wo sich Odoo lohnt – und wo nicht. Sie erhalten einen konkreten Vorschlag mit Festpreisofferte. Erst dann entscheiden Sie.{% endblocktrans %}</p>
+      <p>{% blocktrans trimmed %}Am Anfang steht der Digitalisierungs-Check: Wir schauen uns Ihre heutigen Abläufe an und zeigen Ihnen, wo sich Odoo lohnt – und wo nicht. Sie erhalten einen konkreten Vorschlag mit Festpreisofferte. Erst dann entscheiden Sie.{% endblocktrans %}</p>
       {% include 'v2/partials/odoo_subnav.html' %}
     </div>
   </div>
@@ -29,7 +29,7 @@
       <article class="card reveal">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg></div>
         <h3>{% trans "Abläufe aufnehmen" %}</h3>
-        <p>{% blocktrans trimmed %}Ich schaue mir an, wie Sie heute wirklich arbeiten – vom Angebot bis zur Rechnung.{% endblocktrans %}</p>
+        <p>{% blocktrans trimmed %}Wir schauen uns an, wie Sie heute wirklich arbeiten – vom Angebot bis zur Rechnung.{% endblocktrans %}</p>
       </article>
       <article class="card reveal">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"></rect><path d="M14 17h6M17 14v6"></path></svg></div>
@@ -78,7 +78,7 @@
             </summary>
             <div class="jdetail">
               <div class="jd-row"><span class="jd-label">{% trans "Was passiert" %}</span><p>{% blocktrans trimmed %}Wir richten genau die Module ein, die Sie brauchen, und passen Odoo an Ihre Abläufe an.{% endblocktrans %}</p></div>
-              <div class="jd-row"><span class="jd-label">{% trans "Ihr Part" %}</span><p>{% blocktrans trimmed %}Einmal zeigen, wie Sie heute arbeiten – den Rest übernehme ich.{% endblocktrans %}</p></div>
+              <div class="jd-row"><span class="jd-label">{% trans "Ihr Part" %}</span><p>{% blocktrans trimmed %}Einmal zeigen, wie Sie heute arbeiten – den Rest übernehmen wir.{% endblocktrans %}</p></div>
               <div class="jd-row"><span class="jd-label">{% trans "Ergebnis" %}</span><p>{% blocktrans trimmed %}Ein System, das sich anfühlt wie für Ihren Betrieb gemacht.{% endblocktrans %}</p></div>
             </div>
           </details>
@@ -89,12 +89,12 @@
             <summary>
               <div>
                 <h3>{% trans "Ihre Daten ziehen mit." %}</h3>
-                <p>{% blocktrans trimmed %}Kunden, Artikel, offene Posten, Historie: Ich übernehme Ihre bestehenden Daten sauber ins neue System. Nichts geht verloren.{% endblocktrans %}</p>
+                <p>{% blocktrans trimmed %}Kunden, Artikel, offene Posten, Historie: Wir übernehmen Ihre bestehenden Daten sauber ins neue System. Nichts geht verloren.{% endblocktrans %}</p>
               </div>
               <span class="jtoggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></span>
             </summary>
             <div class="jdetail">
-              <div class="jd-row"><span class="jd-label">{% trans "Was passiert" %}</span><p>{% blocktrans trimmed %}Ich hole Ihre Daten aus dem Altsystem, bereinige sie und bringe sie strukturiert ins neue.{% endblocktrans %}</p></div>
+              <div class="jd-row"><span class="jd-label">{% trans "Was passiert" %}</span><p>{% blocktrans trimmed %}Wir holen Ihre Daten aus dem Altsystem, bereinigen sie und bringen sie strukturiert ins neue.{% endblocktrans %}</p></div>
               <div class="jd-row"><span class="jd-label">{% trans "Ihr Part" %}</span><p>{% blocktrans trimmed %}Zugang zu Ihren bestehenden Daten – als Export oder Systemzugriff.{% endblocktrans %}</p></div>
               <div class="jd-row"><span class="jd-label">{% trans "Ergebnis" %}</span><p>{% blocktrans trimmed %}Alle Daten im neuen System – nachvollziehbar und geprüft.{% endblocktrans %}</p></div>
             </div>
@@ -111,8 +111,8 @@
               <span class="jtoggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></span>
             </summary>
             <div class="jdetail">
-              <div class="jd-row"><span class="jd-label">{% trans "Was passiert" %}</span><p>{% blocktrans trimmed %}Ich richte in Odoo ein, was sich bei Ihnen wiederholt: Rechnungsläufe, Mahnungen, Berichte, Dateiablage.{% endblocktrans %}</p></div>
-              <div class="jd-row"><span class="jd-label">{% trans "Ihr Part" %}</span><p>{% blocktrans trimmed %}Mir zeigen, welche Routine-Aufgaben am meisten Zeit fressen.{% endblocktrans %}</p></div>
+              <div class="jd-row"><span class="jd-label">{% trans "Was passiert" %}</span><p>{% blocktrans trimmed %}Wir richten in Odoo ein, was sich bei Ihnen wiederholt: Rechnungsläufe, Mahnungen, Berichte, Dateiablage.{% endblocktrans %}</p></div>
+              <div class="jd-row"><span class="jd-label">{% trans "Ihr Part" %}</span><p>{% blocktrans trimmed %}Uns zeigen, welche Routine-Aufgaben am meisten Zeit fressen.{% endblocktrans %}</p></div>
               <div class="jd-row"><span class="jd-label">{% trans "Ergebnis" %}</span><p>{% blocktrans trimmed %}Weniger Handarbeit, weniger Fehler – mehr Zeit fürs Wesentliche.{% endblocktrans %}</p></div>
             </div>
           </details>
@@ -123,12 +123,12 @@
             <summary>
               <div>
                 <h3>{% trans "Testen &amp; Feinschliff." %}</h3>
-                <p>{% blocktrans trimmed %}Sie prüfen das System an echten Fällen, ich passe an, bis es sitzt.{% endblocktrans %}</p>
+                <p>{% blocktrans trimmed %}Sie prüfen das System an echten Fällen, wir passen an, bis es sitzt.{% endblocktrans %}</p>
               </div>
               <span class="jtoggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></span>
             </summary>
             <div class="jdetail">
-              <div class="jd-row"><span class="jd-label">{% trans "Was passiert" %}</span><p>{% blocktrans trimmed %}Wir gehen Ihre echten Abläufe durch; was hakt, justiere ich nach.{% endblocktrans %}</p></div>
+              <div class="jd-row"><span class="jd-label">{% trans "Was passiert" %}</span><p>{% blocktrans trimmed %}Wir gehen Ihre echten Abläufe durch; was hakt, justieren wir nach.{% endblocktrans %}</p></div>
               <div class="jd-row"><span class="jd-label">{% trans "Ihr Part" %}</span><p>{% blocktrans trimmed %}Das System an Ihren eigenen Fällen ausprobieren und Rückmeldung geben.{% endblocktrans %}</p></div>
               <div class="jd-row"><span class="jd-label">{% trans "Ergebnis" %}</span><p>{% blocktrans trimmed %}Ein System, das im Alltag wirklich funktioniert – ohne böse Überraschungen beim Start.{% endblocktrans %}</p></div>
             </div>
@@ -145,7 +145,7 @@
               <span class="jtoggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></span>
             </summary>
             <div class="jdetail">
-              <div class="jd-row"><span class="jd-label">{% trans "Was passiert" %}</span><p>{% blocktrans trimmed %}Ich zeige Ihrem Team die tägliche Arbeit – an Ihren echten Daten, nicht an Demo-Beispielen.{% endblocktrans %}</p></div>
+              <div class="jd-row"><span class="jd-label">{% trans "Was passiert" %}</span><p>{% blocktrans trimmed %}Wir zeigen Ihrem Team die tägliche Arbeit – an Ihren echten Daten, nicht an Demo-Beispielen.{% endblocktrans %}</p></div>
               <div class="jd-row"><span class="jd-label">{% trans "Ihr Part" %}</span><p>{% blocktrans trimmed %}Ein paar Stunden Zeit Ihres Teams.{% endblocktrans %}</p></div>
               <div class="jd-row"><span class="jd-label">{% trans "Ergebnis" %}</span><p>{% blocktrans trimmed %}Ihr Team arbeitet selbständig – ohne Abhängigkeit vom Dienstleister.{% endblocktrans %}</p></div>
             </div>
@@ -157,12 +157,12 @@
             <summary>
               <div>
                 <h3>{% trans "Go-Live." %}</h3>
-                <p>{% blocktrans trimmed %}Der kontrollierte Umstieg auf den produktiven Betrieb – ich bin dabei.{% endblocktrans %}</p>
+                <p>{% blocktrans trimmed %}Der kontrollierte Umstieg auf den produktiven Betrieb – wir sind dabei.{% endblocktrans %}</p>
               </div>
               <span class="jtoggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></span>
             </summary>
             <div class="jdetail">
-              <div class="jd-row"><span class="jd-label">{% trans "Was passiert" %}</span><p>{% blocktrans trimmed %}Wir schalten geplant auf Odoo um; am Go-Live-Tag bin ich für Sie erreichbar.{% endblocktrans %}</p></div>
+              <div class="jd-row"><span class="jd-label">{% trans "Was passiert" %}</span><p>{% blocktrans trimmed %}Wir schalten geplant auf Odoo um; am Go-Live-Tag sind wir für Sie erreichbar.{% endblocktrans %}</p></div>
               <div class="jd-row"><span class="jd-label">{% trans "Ihr Part" %}</span><p>{% blocktrans trimmed %}Den vereinbarten Umstiegstermin im Team freihalten.{% endblocktrans %}</p></div>
               <div class="jd-row"><span class="jd-label">{% trans "Ergebnis" %}</span><p>{% blocktrans trimmed %}Sie arbeiten produktiv mit Odoo – begleitet, nicht allein gelassen.{% endblocktrans %}</p></div>
             </div>
@@ -197,7 +197,7 @@
   <div class="wrap">
     <div class="split reveal">
       <h2>{% trans "Lieber selber machen – mit Begleitung?" %}</h2>
-      <p>{% blocktrans trimmed %}Für sehr kleine Budgets gibt es den begleiteten Weg: Sie richten Odoo selbst ein, ich coache Sie stundenweise durch die Entscheidungen und Stolpersteine. Sie lernen Ihr System von Grund auf kennen – und zahlen nur die Begleitung.{% endblocktrans %}</p>
+      <p>{% blocktrans trimmed %}Für sehr kleine Budgets gibt es den begleiteten Weg: Sie richten Odoo selbst ein, wir coachen Sie stundenweise durch die Entscheidungen und Stolpersteine. Sie lernen Ihr System von Grund auf kennen – und zahlen nur die Begleitung.{% endblocktrans %}</p>
     </div>
     <div class="box reveal">
       <div class="box-text">

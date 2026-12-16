@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 16:32+0100\n"
+"POT-Creation-Date: 2026-12-16 17:32+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1932,7 +1932,6 @@ msgid "Eine Einführung ohne Überraschungen."
 msgstr "An implementation without surprises."
 
 #: web/templates/v2/odoo_einfuehrung.html:15
-#: web/templates/v3/odoo_einfuehrung.html:19
 msgid ""
 "Am Anfang steht der Digitalisierungs-Check: Ich schaue mir Ihre heutigen "
 "Abläufe an und zeige Ihnen, wo sich Odoo lohnt – und wo nicht. Sie erhalten "
@@ -1953,7 +1952,6 @@ msgid "Abläufe aufnehmen"
 msgstr "Mapping your processes"
 
 #: web/templates/v2/odoo_einfuehrung.html:28
-#: web/templates/v3/odoo_einfuehrung.html:32
 msgid ""
 "Ich schaue mir an, wie Sie heute wirklich arbeiten – vom Angebot bis zur "
 "Rechnung."
@@ -2074,7 +2072,6 @@ msgid "Ihr Part"
 msgstr "Your part"
 
 #: web/templates/v2/odoo_einfuehrung.html:77
-#: web/templates/v3/odoo_einfuehrung.html:81
 msgid "Einmal zeigen, wie Sie heute arbeiten – den Rest übernehme ich."
 msgstr "Show me once how you work today – I take care of the rest."
 
@@ -2106,7 +2103,6 @@ msgid "Ihre Daten ziehen mit."
 msgstr "Your data comes along."
 
 #: web/templates/v2/odoo_einfuehrung.html:88
-#: web/templates/v3/odoo_einfuehrung.html:92
 msgid ""
 "Kunden, Artikel, offene Posten, Historie: Ich übernehme Ihre bestehenden "
 "Daten sauber ins neue System. Nichts geht verloren."
@@ -2115,7 +2111,6 @@ msgstr ""
 "cleanly into the new system. Nothing gets lost."
 
 #: web/templates/v2/odoo_einfuehrung.html:93
-#: web/templates/v3/odoo_einfuehrung.html:97
 msgid ""
 "Ich hole Ihre Daten aus dem Altsystem, bereinige sie und bringe sie "
 "strukturiert ins neue."
@@ -2145,7 +2140,6 @@ msgstr ""
 "The system takes over the recurring work – invoices, reminders, reports."
 
 #: web/templates/v2/odoo_einfuehrung.html:110
-#: web/templates/v3/odoo_einfuehrung.html:114
 msgid ""
 "Ich richte in Odoo ein, was sich bei Ihnen wiederholt: Rechnungsläufe, "
 "Mahnungen, Berichte, Dateiablage."
@@ -2154,7 +2148,6 @@ msgstr ""
 "file storage."
 
 #: web/templates/v2/odoo_einfuehrung.html:111
-#: web/templates/v3/odoo_einfuehrung.html:115
 msgid "Mir zeigen, welche Routine-Aufgaben am meisten Zeit fressen."
 msgstr "Show me which routine tasks eat up the most time."
 
@@ -2169,12 +2162,10 @@ msgid "Testen &amp; Feinschliff."
 msgstr "Testing &amp; fine-tuning."
 
 #: web/templates/v2/odoo_einfuehrung.html:122
-#: web/templates/v3/odoo_einfuehrung.html:126
 msgid "Sie prüfen das System an echten Fällen, ich passe an, bis es sitzt."
 msgstr "You test the system on real cases, I adjust until it fits."
 
 #: web/templates/v2/odoo_einfuehrung.html:127
-#: web/templates/v3/odoo_einfuehrung.html:131
 msgid "Wir gehen Ihre echten Abläufe durch; was hakt, justiere ich nach."
 msgstr "We go through your real processes; whatever snags, I fine-tune."
 
@@ -2206,7 +2197,6 @@ msgstr ""
 "provider."
 
 #: web/templates/v2/odoo_einfuehrung.html:144
-#: web/templates/v3/odoo_einfuehrung.html:148
 msgid ""
 "Ich zeige Ihrem Team die tägliche Arbeit – an Ihren echten Daten, nicht an "
 "Demo-Beispielen."
@@ -2230,12 +2220,10 @@ msgid "Go-Live."
 msgstr "Go-live."
 
 #: web/templates/v2/odoo_einfuehrung.html:156
-#: web/templates/v3/odoo_einfuehrung.html:160
 msgid "Der kontrollierte Umstieg auf den produktiven Betrieb – ich bin dabei."
 msgstr "The controlled switch to live operation – I'm there with you."
 
 #: web/templates/v2/odoo_einfuehrung.html:161
-#: web/templates/v3/odoo_einfuehrung.html:165
 msgid ""
 "Wir schalten geplant auf Odoo um; am Go-Live-Tag bin ich für Sie erreichbar."
 msgstr ""
@@ -2289,7 +2277,6 @@ msgid "Lieber selber machen – mit Begleitung?"
 msgstr "Prefer to do it yourself – with guidance?"
 
 #: web/templates/v2/odoo_einfuehrung.html:196
-#: web/templates/v3/odoo_einfuehrung.html:200
 msgid ""
 "Für sehr kleine Budgets gibt es den begleiteten Weg: Sie richten Odoo selbst "
 "ein, ich coache Sie stundenweise durch die Entscheidungen und Stolpersteine. "
@@ -2339,7 +2326,6 @@ msgid "Warum ein regionaler Partner?"
 msgstr "Why a regional partner?"
 
 #: web/templates/v2/odoo_partner_zofingen.html:32
-#: web/templates/v3/odoo_partner_zofingen.html:36
 msgid ""
 "Erstgespräch und Prozessaufnahme bei Ihnen im Betrieb – ich sehe, wie Sie "
 "wirklich arbeiten"
@@ -2358,7 +2344,6 @@ msgid "Kurze Wege, wenn es klemmt"
 msgstr "Short distances when something snags"
 
 #: web/templates/v2/odoo_partner_zofingen.html:50
-#: web/templates/v3/odoo_partner_zofingen.html:54
 msgid "Was ich anbiete"
 msgstr "What I offer"
 
@@ -2798,7 +2783,7 @@ msgstr ""
 msgid "Was passiert mit meinen bestehenden Daten?"
 msgstr "What happens to my existing data?"
 
-#: web/templates/v2/odoo_wieso.html:165 web/templates/v3/odoo_wieso.html:169
+#: web/templates/v2/odoo_wieso.html:165
 msgid ""
 "Ich übernehme Kunden, Artikel, offene Posten und Historie sauber ins neue "
 "System. Nichts geht verloren – nachvollziehbar und geprüft."
@@ -2988,7 +2973,6 @@ msgid "Buchhaltung als Teil Ihrer Geschäftssoftware"
 msgstr "Accounting as part of your business software"
 
 #: web/templates/v2/seo_buchhaltung.html:63
-#: web/templates/v3/seo_buchhaltung.html:67
 msgid ""
 "Ich setze auf Odoo – dort ist die Buchhaltung kein Insel-Programm, sondern "
 "hängt direkt an Offerten, Aufträgen, Lager und Einkauf. Eine Rechnung "
@@ -3138,11 +3122,11 @@ msgstr ""
 "Revenue, open items and workload visible at any time – instead of fiddling "
 "with Excel on the weekend."
 
-#: web/templates/v2/seo_erp_kmu.html:61 web/templates/v3/seo_erp_kmu.html:65
+#: web/templates/v2/seo_erp_kmu.html:61
 msgid "Meine Lösung: Odoo"
 msgstr "My solution: Odoo"
 
-#: web/templates/v2/seo_erp_kmu.html:63 web/templates/v3/seo_erp_kmu.html:67
+#: web/templates/v2/seo_erp_kmu.html:63
 msgid ""
 "Als Geschäftssoftware setze ich auf Odoo – ein etablierter Standard, mit dem "
 "weltweit Millionen von Betrieben arbeiten, richtig dimensioniert für einen "
@@ -3283,7 +3267,7 @@ msgstr ""
 msgid "Ein System statt Zettel, Excel und drei Programme"
 msgstr "One system instead of notes, Excel and three programs"
 
-#: web/templates/v2/seo_handwerk.html:63 web/templates/v3/seo_handwerk.html:67
+#: web/templates/v2/seo_handwerk.html:63
 msgid ""
 "Als Software setze ich auf Odoo – richtig dimensioniert für einen Handwerks- "
 "oder Gewerbebetrieb. Offerte, Auftrag, Rapport, Material, Rechnung und "
@@ -3335,7 +3319,7 @@ msgstr "Your Odoo partner in Olten"
 msgid "Ihr Odoo-Partner in Olten."
 msgstr "Your Odoo partner in Olten."
 
-#: web/templates/v2/seo_olten.html:15 web/templates/v3/seo_olten.html:19
+#: web/templates/v2/seo_olten.html:15
 msgid ""
 "Olten liegt mitten im Mittelland – und genau hier begleite ich kleine "
 "Betriebe bei der Einführung von Odoo. Statt anonymem Support aus der Ferne "
@@ -3355,7 +3339,7 @@ msgstr "Why a partner from nearby"
 msgid "Vor Ort statt nur Videocall"
 msgstr "On site, not just a video call"
 
-#: web/templates/v2/seo_olten.html:27 web/templates/v3/seo_olten.html:31
+#: web/templates/v2/seo_olten.html:27
 msgid ""
 "Erstgespräch und Prozessaufnahme bei Ihnen im Betrieb in Olten – ich sehe "
 "Ihre Abläufe mit eigenen Augen."
@@ -3387,7 +3371,7 @@ msgstr ""
 "You always talk to the person who implements Odoo for you – reachable, even "
 "after go-live."
 
-#: web/templates/v2/seo_olten.html:46 web/templates/v3/seo_olten.html:50
+#: web/templates/v2/seo_olten.html:46
 msgid "Was ich für Betriebe in Olten tue"
 msgstr "What I do for companies in Olten"
 
@@ -3523,7 +3507,7 @@ msgstr ""
 msgid "Odoo: Abläufe automatisieren"
 msgstr "Odoo: automate your workflows"
 
-#: web/templates/v2/seo_treuhand.html:67 web/templates/v3/seo_treuhand.html:71
+#: web/templates/v2/seo_treuhand.html:67
 msgid ""
 "Dazu kommt bei Bedarf Odoo als Geschäftssoftware: Rechnungen, Buchhaltung "
 "und wiederkehrende Abläufe an einem Ort, modular auf Ihr Büro zugeschnitten. "
@@ -3729,7 +3713,6 @@ msgid "Digitalisierung, die kleinen Betrieben wirklich hilft."
 msgstr "Digitalization that genuinely helps small companies."
 
 #: web/templates/v2/ueber_datalization.html:17
-#: web/templates/v3/ueber_datalization.html:19
 msgid ""
 "Datalization stellt kleine Betriebe digital so auf, dass der Alltag leichter "
 "wird – nicht komplizierter. Ein System statt fünf, ein Ansprechpartner, ein "
@@ -3763,7 +3746,6 @@ msgstr ""
 "the business, not the other way around."
 
 #: web/templates/v2/ueber_datalization.html:37
-#: web/templates/v3/ueber_datalization.html:52
 msgid ""
 "Dahinter steht Tihomir Danesic, Betriebsökonom (BSc FHNW) und Data Scientist "
 "(MSc HSLU). Er verbindet das Betriebswirtschaftliche – Abläufe, Zahlen, "
@@ -5217,6 +5199,152 @@ msgstr "One tool for everything."
 msgid "Erzählen Sie uns, wie Ihr Betrieb heute arbeitet"
 msgstr "Tell us how your business works today"
 
+#: web/templates/v3/odoo_einfuehrung.html:19
+msgid ""
+"Am Anfang steht der Digitalisierungs-Check: Wir schauen uns Ihre heutigen "
+"Abläufe an und zeigen Ihnen, wo sich Odoo lohnt – und wo nicht. Sie erhalten "
+"einen konkreten Vorschlag mit Festpreisofferte. Erst dann entscheiden Sie."
+msgstr "It starts with the digitalization check: we look at your current processes and show you where Odoo pays off – and where it doesn't. You get a concrete proposal with a fixed-price quote. Only then do you decide."
+
+#: web/templates/v3/odoo_einfuehrung.html:32
+msgid ""
+"Wir schauen uns an, wie Sie heute wirklich arbeiten – vom Angebot bis zur "
+"Rechnung."
+msgstr "We look at how you really work today – from quote to invoice."
+
+#: web/templates/v3/odoo_einfuehrung.html:81
+msgid "Einmal zeigen, wie Sie heute arbeiten – den Rest übernehmen wir."
+msgstr "Show us once how you work today – we take care of the rest."
+
+#: web/templates/v3/odoo_einfuehrung.html:92
+msgid ""
+"Kunden, Artikel, offene Posten, Historie: Wir übernehmen Ihre bestehenden "
+"Daten sauber ins neue System. Nichts geht verloren."
+msgstr "Customers, products, open items, history: we migrate your existing data cleanly into the new system. Nothing gets lost."
+
+#: web/templates/v3/odoo_einfuehrung.html:97
+msgid ""
+"Wir holen Ihre Daten aus dem Altsystem, bereinigen sie und bringen sie "
+"strukturiert ins neue."
+msgstr "We pull your data from the old system, clean it up and bring it into the new one in a structured way."
+
+#: web/templates/v3/odoo_einfuehrung.html:114
+msgid ""
+"Wir richten in Odoo ein, was sich bei Ihnen wiederholt: Rechnungsläufe, "
+"Mahnungen, Berichte, Dateiablage."
+msgstr "In Odoo we set up whatever repeats for you: invoice runs, reminders, reports, file storage."
+
+#: web/templates/v3/odoo_einfuehrung.html:115
+msgid "Uns zeigen, welche Routine-Aufgaben am meisten Zeit fressen."
+msgstr "Show us which routine tasks eat up the most time."
+
+#: web/templates/v3/odoo_einfuehrung.html:126
+msgid "Sie prüfen das System an echten Fällen, wir passen an, bis es sitzt."
+msgstr "You test the system on real cases, we adjust until it fits."
+
+#: web/templates/v3/odoo_einfuehrung.html:131
+msgid "Wir gehen Ihre echten Abläufe durch; was hakt, justieren wir nach."
+msgstr "We go through your real processes; whatever snags, we fine-tune."
+
+#: web/templates/v3/odoo_einfuehrung.html:148
+msgid ""
+"Wir zeigen Ihrem Team die tägliche Arbeit – an Ihren echten Daten, nicht an "
+"Demo-Beispielen."
+msgstr "We show your team the daily work – on your real data, not on demo examples."
+
+#: web/templates/v3/odoo_einfuehrung.html:160
+msgid "Der kontrollierte Umstieg auf den produktiven Betrieb – wir sind dabei."
+msgstr "The controlled switch to live operation – we are there with you."
+
+#: web/templates/v3/odoo_einfuehrung.html:165
+msgid ""
+"Wir schalten geplant auf Odoo um; am Go-Live-Tag sind wir für Sie erreichbar."
+msgstr "We switch to Odoo on a planned date; on go-live day we are reachable for you."
+
+#: web/templates/v3/odoo_einfuehrung.html:200
+msgid ""
+"Für sehr kleine Budgets gibt es den begleiteten Weg: Sie richten Odoo selbst "
+"ein, wir coachen Sie stundenweise durch die Entscheidungen und "
+"Stolpersteine. Sie lernen Ihr System von Grund auf kennen – und zahlen nur "
+"die Begleitung."
+msgstr "For very small budgets there's the guided route: you set up Odoo yourself and we coach you by the hour through the decisions and pitfalls. You get to know your system inside out – and only pay for the guidance."
+
+#: web/templates/v3/odoo_partner_zofingen.html:36
+msgid ""
+"Erstgespräch und Prozessaufnahme bei Ihnen im Betrieb – wir sehen, wie Sie "
+"wirklich arbeiten"
+msgstr "First call and process mapping right at your business – we see how you really work"
+
+#: web/templates/v3/odoo_partner_zofingen.html:54
+msgid "Was wir anbieten"
+msgstr "What we offer"
+
+#: web/templates/v3/odoo_wieso.html:169
+msgid ""
+"Wir übernehmen Kunden, Artikel, offene Posten und Historie sauber ins neue "
+"System. Nichts geht verloren – nachvollziehbar und geprüft."
+msgstr "We migrate customers, products, open items and history cleanly into the new system. Nothing gets lost – traceable and verified."
+
+#: web/templates/v3/seo_buchhaltung.html:67
+msgid ""
+"Wir setzen auf Odoo – dort ist die Buchhaltung kein Insel-Programm, sondern "
+"hängt direkt an Offerten, Aufträgen, Lager und Einkauf. Eine Rechnung "
+"entsteht aus dem Auftrag, die Buchung aus der Rechnung, der Zahlungseingang "
+"gleicht sich selbst ab. Weniger doppelt erfassen, weniger Fehler – und am "
+"Monatsende keine Excel-Bastelei. Die Einführung begleiten wir persönlich, "
+"inklusive sauberer Übernahme Ihrer bestehenden Buchhaltungsdaten."
+msgstr "We rely on Odoo – there, accounting is not an island program but hangs directly off quotes, orders, inventory and purchasing. An invoice grows out of the order, the entry out of the invoice, the incoming payment reconciles itself. Less double entry, fewer errors – and no Excel fiddling at month-end. We handle the implementation personally, including a clean migration of your existing accounting data."
+
+#: web/templates/v3/seo_erp_kmu.html:65
+msgid "Unsere Lösung: Odoo"
+msgstr "Our solution: Odoo"
+
+#: web/templates/v3/seo_erp_kmu.html:67
+msgid ""
+"Als Geschäftssoftware setzen wir auf Odoo – ein etablierter Standard, mit "
+"dem weltweit Millionen von Betrieben arbeiten, richtig dimensioniert für "
+"einen Kleinbetrieb. Verkauf, Einkauf, Lager, Projekte, Rechnungen und "
+"Buchhaltung in einem System, modular erweiterbar und ohne Abhängigkeit von "
+"einem einzelnen Produkt. Die Einführung begleiten wir persönlich – von der "
+"Datenübernahme bis zur Schulung."
+msgstr "As business software we rely on Odoo – an established standard used by millions of companies worldwide, sized right for a small business. Sales, purchasing, inventory, projects, invoices and accounting in one system, modular and without dependence on a single product. We handle the implementation personally – from data migration to training."
+
+#: web/templates/v3/seo_handwerk.html:67
+msgid ""
+"Als Software setzen wir auf Odoo – richtig dimensioniert für einen "
+"Handwerks- oder Gewerbebetrieb. Offerte, Auftrag, Rapport, Material, "
+"Rechnung und Buchhaltung hängen zusammen: einmal erfasst, überall verfügbar. "
+"Modular aufgebaut, sodass Sie nur das nutzen, was Sie wirklich brauchen, und "
+"später erweitern können. Wir führen es persönlich ein, übernehmen Ihre "
+"bestehenden Daten und schulen Ihr Team – zum Festpreis."
+msgstr "As software we rely on Odoo – sized right for a trade or craft business. Quote, order, work report, materials, invoice and accounting all connect: entered once, available everywhere. Built modularly, so you only use what you really need and can expand later. We implement it personally, migrate your existing data and train your team – at a fixed price."
+
+#: web/templates/v3/seo_olten.html:19
+msgid ""
+"Olten liegt mitten im Mittelland – und genau hier begleiten wir kleine "
+"Betriebe bei der Einführung von Odoo. Statt anonymem Support aus der Ferne "
+"arbeiten wir vor Ort mit Ihnen: Wir sehen, wie Ihr Betrieb wirklich läuft, "
+"und bauen die Lösung, die dazu passt."
+msgstr "Olten sits right in the heart of the Swiss Mittelland – and this is exactly where we support small companies in rolling out Odoo. Instead of anonymous support from afar, we work with you on site: we see how your business really runs and build the solution that fits."
+
+#: web/templates/v3/seo_olten.html:31
+msgid ""
+"Erstgespräch und Prozessaufnahme bei Ihnen im Betrieb in Olten – wir sehen "
+"Ihre Abläufe mit eigenen Augen."
+msgstr "First call and process review at your company in Olten – we see your workflows with our own eyes."
+
+#: web/templates/v3/seo_olten.html:50
+msgid "Was wir für Betriebe in Olten tun"
+msgstr "What we do for companies in Olten"
+
+#: web/templates/v3/seo_treuhand.html:71
+msgid ""
+"Dazu kommt bei Bedarf Odoo als Geschäftssoftware: Rechnungen, Buchhaltung "
+"und wiederkehrende Abläufe an einem Ort, modular auf Ihr Büro zugeschnitten. "
+"Wir führen es persönlich ein, übernehmen Ihre bestehenden Daten sauber und "
+"schulen Ihr Team – zum Festpreis."
+msgstr "If needed, Odoo comes on top as your business software: invoices, accounting and recurring workflows in one place, modular and tailored to your office. We implement it personally, migrate your existing data cleanly and train your team – at a fixed price."
+
 #: web/templates/v3/softwareentwicklung.html:18
 #, python-format
 msgid ""
@@ -5377,6 +5505,14 @@ msgstr ""
 "Tell us about it in the free first call. Before every project you receive a "
 "fixed-price quote, so you know where you stand."
 
+#: web/templates/v3/ueber_datalization.html:19
+msgid ""
+"Datalization stellt kleine Betriebe digital so auf, dass der Alltag leichter "
+"wird – nicht komplizierter. Ein System statt fünf, ein Ansprechpartner, ein "
+"klarer Preis. Dahinter steht eine Person, die Ihre Lösung selbst baut und "
+"weiss, wie sie funktioniert."
+msgstr "Datalization sets up small companies digitally so that daily work gets easier – not more complicated. One system instead of five, one contact, one clear price. Behind it stands a person who builds your solution personally and knows how it works."
+
 #: web/templates/v3/ueber_datalization.html:22
 #: web/templates/v3/ueber_datalization.html:33
 msgid "Januar: Erstgespräch"
@@ -5458,6 +5594,15 @@ msgstr "Still on course."
 #: web/templates/v3/ueber_datalization.html:39
 msgid "Beispielablauf"
 msgstr "Example timeline"
+
+#: web/templates/v3/ueber_datalization.html:52
+msgid ""
+"Dahinter steht Tihomir Danesic, Betriebsökonom (BSc FHNW) und Data Scientist "
+"(MSc HSLU). Er verbindet das Betriebswirtschaftliche – Abläufe, Zahlen, "
+"Kosten-Nutzen – mit dem Technischen: Software, Daten, Schnittstellen. So "
+"entstehen keine Theoriefolien, sondern eine Lösung, die läuft – und eine "
+"Ansprechperson, die Ihr System kennt, weil sie es gebaut hat."
+msgstr "Behind it stands Tihomir Danesic, business economist (BSc FHNW) and data scientist (MSc HSLU). He combines the business side – processes, numbers, cost-benefit – with the technical side: software, data, interfaces. The result isn't theory slides but a solution that runs – and a contact who knows your system because they built it."
 
 #: web/templates/v3/ueber_datalization.html:55
 msgid "BSc FHNW"

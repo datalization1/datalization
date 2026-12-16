@@ -16,7 +16,7 @@
     <div>
       <div class="crumb"><span class="dot" aria-hidden="true"></span><a href="{% url 'v2:home' %}">{% trans "Startseite" %}</a><span aria-hidden="true">/</span><span>{% if LANGUAGE_CODE == 'de' %}Erstgespräch{% else %}First call{% endif %}</span></div>
       <h1>{% if LANGUAGE_CODE == 'de' %}Erstgespräch anfragen{% else %}Request a call{% endif %}</h1>
-      <p>{% if LANGUAGE_CODE == 'de' %}Kostenlos, 30 Minuten, unverbindlich. Sagen Sie kurz, worum es geht – ich melde mich persönlich und wir vereinbaren einen Termin, der Ihnen passt.{% else %}Free, 30 minutes, non-binding. Tell me briefly what it’s about – I’ll get back to you personally and we’ll arrange a time that suits you.{% endif %}</p>
+      <p>{% if LANGUAGE_CODE == 'de' %}Kostenlos, 30 Minuten, unverbindlich. Sagen Sie kurz, worum es geht – wir melden uns persönlich und vereinbaren einen Termin, der Ihnen passt.{% else %}Free, 30 minutes, non-binding. Tell us briefly what it’s about – we’ll get back to you personally and arrange a time that suits you.{% endif %}</p>
     </div>
   </div>
 </section>
@@ -48,7 +48,7 @@
           <h3>{% if LANGUAGE_CODE == 'de' %}So funktioniert's{% else %}How it works{% endif %}</h3>
           <ul class="booking-steps">
             <li><span class="n">1</span><div><div class="step-title">{% if LANGUAGE_CODE == 'de' %}Kurz anfragen{% else %}Send a short request{% endif %}</div><div class="step-text">{% if LANGUAGE_CODE == 'de' %}Sagen Sie uns, worum es geht und wann Sie ungefähr Zeit hätten.{% else %}Tell us what it’s about and roughly when you’re available.{% endif %}</div></div></li>
-            <li><span class="n">2</span><div><div class="step-title">{% if LANGUAGE_CODE == 'de' %}Persönliche Rückmeldung{% else %}Personal reply{% endif %}</div><div class="step-text">{% if LANGUAGE_CODE == 'de' %}Ich melde mich innerhalb von 24 h persönlich oder telefonisch und wir vereinbaren einen Termin.{% else %}I get back to you within 24h, in person or by phone, and we arrange a time.{% endif %}</div></div></li>
+            <li><span class="n">2</span><div><div class="step-title">{% if LANGUAGE_CODE == 'de' %}Persönliche Rückmeldung{% else %}Personal reply{% endif %}</div><div class="step-text">{% if LANGUAGE_CODE == 'de' %}Wir melden uns innerhalb von 24 h persönlich oder telefonisch und vereinbaren einen Termin.{% else %}We get back to you within 24h, in person or by phone, and arrange a time.{% endif %}</div></div></li>
             <li><span class="n">3</span><div><div class="step-title">{% if LANGUAGE_CODE == 'de' %}30-Minuten-Gespräch{% else %}30-minute call{% endif %}</div><div class="step-text">{% if LANGUAGE_CODE == 'de' %}Gespräch per Telefon, Videocall oder vor Ort.{% else %}Call via phone, video, or onsite.{% endif %}</div></div></li>
             <li><span class="n">4</span><div><div class="step-title">{% if LANGUAGE_CODE == 'de' %}Nächste Schritte{% else %}Next steps{% endif %}</div><div class="step-text">{% if LANGUAGE_CODE == 'de' %}Sie erhalten konkrete Empfehlungen.{% else %}You receive concrete recommendations.{% endif %}</div></div></li>
           </ul>
@@ -57,7 +57,7 @@
 
       <div class="form-card">
         <h2>{% if LANGUAGE_CODE == 'de' %}Ihre Kontaktdaten{% else %}Your contact details{% endif %}</h2>
-        <p class="form-note">{% if LANGUAGE_CODE == 'de' %}Ich melde mich innerhalb von 24 Stunden persönlich bei Ihnen.{% else %}I’ll get back to you personally within 24 hours.{% endif %}</p>
+        <p class="form-note">{% if LANGUAGE_CODE == 'de' %}Wir melden uns innerhalb von 24 Stunden persönlich bei Ihnen.{% else %}We’ll get back to you personally within 24 hours.{% endif %}</p>
         <form method="post" action="{% url 'v2:booking_submit' %}" class="form">
           {% csrf_token %}
           <input type="hidden" name="language" value="{{ LANGUAGE_CODE }}">
