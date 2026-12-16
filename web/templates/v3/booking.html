@@ -1,0 +1,148 @@
+{% extends "v3/base.html" %}
+{% load i18n static %}
+{% get_current_language as LANGUAGE_CODE %}
+
+{% block title %}{% if LANGUAGE_CODE == 'de' %}Erstgespräch anfragen{% else %}Request a call{% endif %} – Datalization{% endblock %}
+{% block meta_description %}{% if LANGUAGE_CODE == 'de' %}Fragen Sie Ihr kostenloses Erstgespräch an – 30 Minuten, unverbindlich. Wir melden uns persönlich und vereinbaren mit Ihnen einen Termin.{% else %}Request your free first call – 30 minutes, non-binding. We get back to you personally to arrange a time.{% endif %}{% endblock %}
+{% block og_title %}{% if LANGUAGE_CODE == 'de' %}Erstgespräch anfragen{% else %}Request a call{% endif %} – Datalization{% endblock %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'v3/css/v2c.css' %}"><link rel="stylesheet" href="{% static 'v3/css/v2c-theme.css' %}">{% endblock %}
+{% block page %}v2c{% endblock %}
+
+{% block content %}
+<div class="dl v2c">
+<section class="hero hero--sub hero--text">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><span class="dot" aria-hidden="true"></span><a href="{% url 'v2:home' %}">{% trans "Startseite" %}</a><span aria-hidden="true">/</span><span>{% if LANGUAGE_CODE == 'de' %}Erstgespräch{% else %}First call{% endif %}</span></div>
+      <h1>{% if LANGUAGE_CODE == 'de' %}Erstgespräch anfragen{% else %}Request a call{% endif %}</h1>
+      <p>{% if LANGUAGE_CODE == 'de' %}Kostenlos, 30 Minuten, unverbindlich. Sagen Sie kurz, worum es geht – wir melden uns persönlich und vereinbaren einen Termin, der Ihnen passt.{% else %}Free, 30 minutes, non-binding. Tell us briefly what it’s about – we’ll get back to you personally and arrange a time that suits you.{% endif %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    {% if messages %}
+      <div class="form-messages" style="max-width:720px;margin:0 auto 32px">
+        {% for message in messages %}
+          <div class="form-message form-message-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="booking-grid">
+      <div>
+        <div class="panel">
+          <h3>{% if LANGUAGE_CODE == 'de' %}Was Sie erwartet{% else %}What to expect{% endif %}</h3>
+          <ul class="booking-list">
+            <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>{% if LANGUAGE_CODE == 'de' %}Kostenlos &amp; unverbindlich{% else %}Free &amp; non-binding{% endif %}</li>
+            <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>{% if LANGUAGE_CODE == 'de' %}30 Minuten persönliches Gespräch{% else %}30-minute personal call{% endif %}</li>
+            <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>{% if LANGUAGE_CODE == 'de' %}Konkrete Einschätzung Ihrer Situation{% else %}Concrete assessment of your situation{% endif %}</li>
+            <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>{% if LANGUAGE_CODE == 'de' %}Erste Lösungsansätze &amp; nächste Schritte{% else %}First solution ideas &amp; next steps{% endif %}</li>
+            <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>{% if LANGUAGE_CODE == 'de' %}Keine versteckten Kosten{% else %}No hidden costs{% endif %}</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3>{% if LANGUAGE_CODE == 'de' %}So funktioniert's{% else %}How it works{% endif %}</h3>
+          <ul class="booking-steps">
+            <li><span class="n">1</span><div><div class="step-title">{% if LANGUAGE_CODE == 'de' %}Kurz anfragen{% else %}Send a short request{% endif %}</div><div class="step-text">{% if LANGUAGE_CODE == 'de' %}Sagen Sie uns, worum es geht und wann Sie ungefähr Zeit hätten.{% else %}Tell us what it’s about and roughly when you’re available.{% endif %}</div></div></li>
+            <li><span class="n">2</span><div><div class="step-title">{% if LANGUAGE_CODE == 'de' %}Persönliche Rückmeldung{% else %}Personal reply{% endif %}</div><div class="step-text">{% if LANGUAGE_CODE == 'de' %}Wir melden uns innerhalb von 24 h persönlich oder telefonisch und vereinbaren einen Termin.{% else %}We get back to you within 24h, in person or by phone, and arrange a time.{% endif %}</div></div></li>
+            <li><span class="n">3</span><div><div class="step-title">{% if LANGUAGE_CODE == 'de' %}30-Minuten-Gespräch{% else %}30-minute call{% endif %}</div><div class="step-text">{% if LANGUAGE_CODE == 'de' %}Gespräch per Telefon, Videocall oder vor Ort.{% else %}Call via phone, video, or onsite.{% endif %}</div></div></li>
+            <li><span class="n">4</span><div><div class="step-title">{% if LANGUAGE_CODE == 'de' %}Nächste Schritte{% else %}Next steps{% endif %}</div><div class="step-text">{% if LANGUAGE_CODE == 'de' %}Sie erhalten konkrete Empfehlungen.{% else %}You receive concrete recommendations.{% endif %}</div></div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h2>{% if LANGUAGE_CODE == 'de' %}Ihre Kontaktdaten{% else %}Your contact details{% endif %}</h2>
+        <p class="form-note">{% if LANGUAGE_CODE == 'de' %}Wir melden uns innerhalb von 24 Stunden persönlich bei Ihnen.{% else %}We’ll get back to you personally within 24 hours.{% endif %}</p>
+        <form method="post" action="{% url 'v2:booking_submit' %}" class="form">
+          {% csrf_token %}
+          <input type="hidden" name="language" value="{{ LANGUAGE_CODE }}">
+          <div style="position:absolute;left:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
+            <label for="website">Website</label>
+            <input type="text" id="website" name="website" value="" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label" for="first_name">{% if LANGUAGE_CODE == 'de' %}Vorname{% else %}First name{% endif %} <span class="req">*</span></label>
+              <input type="text" id="first_name" name="first_name" class="form-input" required autocomplete="given-name">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="last_name">{% if LANGUAGE_CODE == 'de' %}Nachname{% else %}Last name{% endif %} <span class="req">*</span></label>
+              <input type="text" id="last_name" name="last_name" class="form-input" required autocomplete="family-name">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label" for="email">{% if LANGUAGE_CODE == 'de' %}E-Mail{% else %}Email{% endif %} <span class="req">*</span></label>
+              <input type="email" id="email" name="email" class="form-input" required autocomplete="email">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="phone">{% if LANGUAGE_CODE == 'de' %}Telefon (optional){% else %}Phone (optional){% endif %}</label>
+              <input type="tel" id="phone" name="phone" class="form-input" autocomplete="tel">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="company">{% if LANGUAGE_CODE == 'de' %}Firma (optional){% else %}Company (optional){% endif %}</label>
+            <input type="text" id="company" name="company" class="form-input" autocomplete="organization">
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="branches">{% if LANGUAGE_CODE == 'de' %}Worum geht es?{% else %}What is it about?{% endif %} <span class="req">*</span></label>
+            <select id="branches" name="branches" class="form-select" required>
+              <option value="general">{% if LANGUAGE_CODE == 'de' %}Allgemeine Beratung{% else %}General consulting{% endif %}</option>
+              <option value="odoo">Odoo</option>
+              <option value="digitalisierung">{% if LANGUAGE_CODE == 'de' %}Digitalisierung &amp; Entwicklung{% else %}Digitalization &amp; Development{% endif %}</option>
+              <option value="data-analytics">{% if LANGUAGE_CODE == 'de' %}Daten &amp; Analyse{% else %}Data &amp; Analytics{% endif %}</option>
+              <option value="monekey">Monekey</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="notes">{% if LANGUAGE_CODE == 'de' %}Ihre Situation (optional){% else %}Your situation (optional){% endif %}</label>
+            <textarea id="notes" name="notes" rows="4" class="form-textarea" placeholder="{% if LANGUAGE_CODE == 'de' %}Beschreiben Sie kurz Ihre aktuelle Herausforderung…{% else %}Describe your current challenge…{% endif %}"></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label" for="pains">{% if LANGUAGE_CODE == 'de' %}Ab wann hätten Sie Zeit? (optional){% else %}From when are you available? (optional){% endif %}</label>
+              <input type="date" id="pains" name="pains" class="form-input" min="{{ today }}">
+              <span class="form-hint">{% if LANGUAGE_CODE == 'de' %}Datum im Format Tag.Monat.Jahr – ab heute wählbar.{% else %}Date as day.month.year – selectable from today.{% endif %}</span>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="start_mode">{% if LANGUAGE_CODE == 'de' %}Bevorzugte Uhrzeit{% else %}Preferred time{% endif %}</label>
+              <select id="start_mode" name="start_mode" class="form-select">
+                <option value="morning">{% if LANGUAGE_CODE == 'de' %}Vormittags (9–12 Uhr){% else %}Morning (9–12){% endif %}</option>
+                <option value="afternoon">{% if LANGUAGE_CODE == 'de' %}Nachmittags (12–17 Uhr){% else %}Afternoon (12–17){% endif %}</option>
+                <option value="evening">{% if LANGUAGE_CODE == 'de' %}Abends (17–20 Uhr){% else %}Evening (17–20){% endif %}</option>
+              </select>
+            </div>
+          </div>
+
+          {% if turnstile_enabled %}
+            <div class="form-field">
+              <label class="form-label">{% if LANGUAGE_CODE == 'de' %}Bestätigung{% else %}Verification{% endif %}</label>
+              <div id="turnstile-widget" class="cf-turnstile" data-sitekey="{{ turnstile_site_key }}" data-theme="light" data-size="flexible" data-action="booking"></div>
+            </div>
+          {% endif %}
+
+          <button type="submit" class="btn btn--full">{% if LANGUAGE_CODE == 'de' %}Erstgespräch anfragen{% else %}Request a call{% endif %} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+          <p class="form-agree">{% if LANGUAGE_CODE == 'de' %}Mit dem Absenden stimmen Sie der Verarbeitung Ihrer Daten gemäss unserer Datenschutzerklärung zu.{% else %}By submitting you agree to the processing of your data as described in our privacy policy.{% endif %}</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+  {% if turnstile_enabled %}
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,244 @@
+{% extends "v3/base.html" %}
+{% load i18n static %}
+{% get_current_language as LANGUAGE_CODE %}
+
+{% block title %}{% trans "Wieso Odoo? ERP-Vorteile für Kleinbetriebe | Datalization" %}{% endblock %}
+{% block meta_description %}{% trans "Warum Odoo die richtige Geschäftssoftware für kleine Betriebe ist: ein System statt fünf, modular erweiterbar, weltweit bewährt – und persönlich betreut aus der Region." %}{% endblock %}
+{% block og_title %}{% trans "Wieso Odoo?" %}{% endblock %}
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'v3/css/v2c.css' %}"><link rel="stylesheet" href="{% static 'v3/css/v2c-theme.css' %}">{% endblock %}
+{% block page %}v2c{% endblock %}
+
+{% block content %}
+<div class="dl v2c">
+<section class="hero hero--sub hero--text">
+  <div class="wrap">
+    <div>
+      <div class="crumb"><span class="dot" aria-hidden="true"></span><a href="{% url 'v2:home' %}">{% trans "Startseite" %}</a><span aria-hidden="true">/</span><a href="{% url 'v2:odoo' %}">Odoo</a><span aria-hidden="true">/</span><span>{% trans "Wieso Odoo?" %}</span></div>
+      <h1>{% trans "Wieso Odoo?" %}</h1>
+      <p>{% blocktrans trimmed %}Odoo ist eine Geschäftssoftware, die alles verbindet, was ein Betrieb täglich braucht – von der Offerte bis zur Buchhaltung. Statt fünf Programme nebeneinander führen Sie Ihren Betrieb in einem System.{% endblocktrans %}</p>
+      {% include 'v2/partials/odoo_subnav.html' %}
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap split reveal">
+    <h2>{% trans "Ein System statt fünf" %}</h2>
+    <p>{% blocktrans trimmed %}Viele Kleinbetriebe tippen dieselbe Information mehrfach: einmal in die Offerten-Software, einmal in die Buchhaltung, einmal in eine Excel-Liste. Jede Doppelerfassung kostet Zeit und erzeugt Fehler. In Odoo hängt alles zusammen – was Sie einmal erfassen, ist überall verfügbar.{% endblocktrans %}</p>
+  </div>
+</section>
+
+<section class="sec sec-alt">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>{% trans "Was für Odoo spricht" %}</h2></div>
+    <div class="showcase reveal">
+      <div class="sc-tabs" role="tablist" aria-label="{% trans 'Was für Odoo spricht' %}">
+        <button class="sc-tab is-active" role="tab" id="sc-tab-1" aria-controls="sc-panel-1" aria-selected="true" type="button">
+          <span class="sc-tab-title">{% trans "Ein System für alles" %}</span>
+          <span class="sc-tab-sub">{% trans "Verkauf bis Buchhaltung" %}</span>
+        </button>
+        <button class="sc-tab" role="tab" id="sc-tab-2" aria-controls="sc-panel-2" aria-selected="false" tabindex="-1" type="button">
+          <span class="sc-tab-title">{% trans "Wächst mit Ihnen" %}</span>
+          <span class="sc-tab-sub">{% trans "Modular, Schritt für Schritt" %}</span>
+        </button>
+        <button class="sc-tab" role="tab" id="sc-tab-3" aria-controls="sc-panel-3" aria-selected="false" tabindex="-1" type="button">
+          <span class="sc-tab-title">{% trans "Weltweit bewährt" %}</span>
+          <span class="sc-tab-sub">{% trans "Etablierter Standard" %}</span>
+        </button>
+        <button class="sc-tab" role="tab" id="sc-tab-4" aria-controls="sc-panel-4" aria-selected="false" tabindex="-1" type="button">
+          <span class="sc-tab-title">{% trans "Aus der Region" %}</span>
+          <span class="sc-tab-sub">{% trans "Persönlich betreut" %}</span>
+        </button>
+      </div>
+
+      <div class="sc-panels">
+        <div class="sc-panel is-active" role="tabpanel" id="sc-panel-1" aria-labelledby="sc-tab-1" tabindex="0">
+          <div class="sc-card">
+            <div class="sc-viz">
+              <svg viewBox="0 0 320 180" fill="none" aria-hidden="true">
+                <path d="M104 40 C 172 40 182 92 226 92" stroke="#F48B2D" stroke-width="2"></path>
+                <path d="M104 90 L 226 92" stroke="#F48B2D" stroke-width="2"></path>
+                <path d="M104 140 C 172 140 182 92 226 92" stroke="#F48B2D" stroke-width="2"></path>
+                <rect x="8" y="24" width="96" height="32" rx="9" fill="#F5F5F2" stroke="#E4E4E0"></rect>
+                <text x="21" y="44" font-size="12" fill="#6B6B6B" font-family="Inter, system-ui, sans-serif">Verkauf</text>
+                <rect x="8" y="74" width="96" height="32" rx="9" fill="#F5F5F2" stroke="#E4E4E0"></rect>
+                <text x="21" y="94" font-size="12" fill="#6B6B6B" font-family="Inter, system-ui, sans-serif">Lager</text>
+                <rect x="8" y="124" width="96" height="32" rx="9" fill="#F5F5F2" stroke="#E4E4E0"></rect>
+                <text x="21" y="144" font-size="12" fill="#6B6B6B" font-family="Inter, system-ui, sans-serif">Rechnungen</text>
+                <rect x="226" y="64" width="56" height="56" rx="14" fill="#0A0A0A"></rect>
+                <rect x="238" y="77" width="13" height="13" rx="3.5" fill="#FFFFFF"></rect>
+                <rect x="257" y="77" width="13" height="13" rx="3.5" fill="#FFFFFF"></rect>
+                <rect x="238" y="96" width="13" height="13" rx="3.5" fill="#FFFFFF"></rect>
+                <rect x="257" y="96" width="13" height="13" rx="3.5" fill="#FFFFFF"></rect>
+                <circle cx="279" cy="67" r="6" fill="#F48B2D"></circle>
+              </svg>
+            </div>
+            <div class="sc-text">
+              <h3>{% trans "Ein System für alles" %}</h3>
+              <p>{% blocktrans trimmed %}Verkauf, Einkauf, Lager, Projekte, Rechnungen und Buchhaltung greifen ineinander. Ein Datenstand, auf den sich alle verlassen können.{% endblocktrans %}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc-panel" role="tabpanel" id="sc-panel-2" aria-labelledby="sc-tab-2" tabindex="0" hidden>
+          <div class="sc-card">
+            <div class="sc-viz">
+              <svg viewBox="0 0 320 180" fill="none" aria-hidden="true">
+                <rect x="44" y="40" width="72" height="48" rx="11" fill="#0A0A0A"></rect><circle cx="109" cy="47" r="5" fill="#F48B2D"></circle>
+                <rect x="124" y="40" width="72" height="48" rx="11" fill="#0A0A0A"></rect><circle cx="189" cy="47" r="5" fill="#F48B2D"></circle>
+                <rect x="44" y="96" width="72" height="48" rx="11" fill="#0A0A0A"></rect><circle cx="109" cy="103" r="5" fill="#F48B2D"></circle>
+                <g stroke="#C9C9C4" stroke-width="1.6" fill="none" stroke-dasharray="5 5">
+                  <rect x="204" y="40" width="72" height="48" rx="11"></rect>
+                  <rect x="124" y="96" width="72" height="48" rx="11"></rect>
+                  <rect x="204" y="96" width="72" height="48" rx="11"></rect>
+                </g>
+                <g stroke="#F48B2D" stroke-width="2" stroke-linecap="round">
+                  <path d="M240 56v16M232 64h16"></path>
+                  <path d="M160 112v16M152 120h16"></path>
+                  <path d="M240 112v16M232 120h16"></path>
+                </g>
+              </svg>
+            </div>
+            <div class="sc-text">
+              <h3>{% trans "Wächst mit Ihnen" %}</h3>
+              <p>{% blocktrans trimmed %}Sie starten mit den Modulen, die Sie heute brauchen, und schalten später dazu, was dazukommt. Kein Neukauf, kein Systemwechsel.{% endblocktrans %}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc-panel" role="tabpanel" id="sc-panel-3" aria-labelledby="sc-tab-3" tabindex="0" hidden>
+          <div class="sc-card">
+            <div class="sc-viz">
+              <svg viewBox="0 0 320 180" fill="none" aria-hidden="true">
+                <g stroke="#0A0A0A" stroke-width="1.5" fill="none">
+                  <circle cx="160" cy="90" r="56"></circle>
+                  <ellipse cx="160" cy="90" rx="24" ry="56"></ellipse>
+                  <line x1="104" y1="90" x2="216" y2="90"></line>
+                  <path d="M116 58 H204 M116 122 H204"></path>
+                </g>
+                <g fill="#C9C9C4">
+                  <circle cx="58" cy="40" r="3"></circle><circle cx="268" cy="54" r="3"></circle>
+                  <circle cx="44" cy="124" r="3"></circle><circle cx="282" cy="132" r="3"></circle>
+                  <circle cx="150" cy="28" r="3"></circle>
+                </g>
+                <circle cx="200" cy="62" r="6" fill="#F48B2D"></circle>
+              </svg>
+            </div>
+            <div class="sc-text">
+              <h3>{% trans "Weltweit bewährt, keine Sackgasse" %}</h3>
+              <p>{% blocktrans trimmed %}Millionen von Betrieben arbeiten mit Odoo. Sie setzen auf einen etablierten Standard – nicht auf ein Nischenprodukt, das morgen verschwindet.{% endblocktrans %}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc-panel" role="tabpanel" id="sc-panel-4" aria-labelledby="sc-tab-4" tabindex="0" hidden>
+          <div class="sc-card">
+            <div class="sc-viz">
+              <svg viewBox="0 0 320 180" fill="none" aria-hidden="true">
+                <g stroke="#E4E4E0" stroke-width="1.5" fill="none" stroke-dasharray="4 5">
+                  <circle cx="160" cy="106" r="30"></circle>
+                  <circle cx="160" cy="106" r="56"></circle>
+                  <circle cx="160" cy="106" r="82"></circle>
+                </g>
+                <g fill="#C9C9C4">
+                  <circle cx="96" cy="70" r="3"></circle><circle cx="232" cy="80" r="3"></circle><circle cx="214" cy="150" r="3"></circle>
+                </g>
+                <path d="M160 58c-13 0-23 10-23 23 0 15 23 37 23 37s23-22 23-37c0-13-10-23-23-23z" fill="#F48B2D"></path>
+                <circle cx="160" cy="81" r="8" fill="#0A0A0A"></circle>
+              </svg>
+            </div>
+            <div class="sc-text">
+              <h3>{% trans "Betreut aus der Region" %}</h3>
+              <p>{% blocktrans trimmed %}Sie sprechen mit der Person, die Odoo bei Ihnen einführt – erreichbar, in der Nähe, auch nach dem Go-Live.{% endblocktrans %}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>{% trans "Häufige Fragen" %}</h2></div>
+    <div class="faq reveal">
+      <details class="faq-item"><summary>{% trans "Muss ich alle Odoo-Module auf einmal einführen?" %}<span class="fq-plus" aria-hidden="true"></span></summary><p class="fq-a">{% blocktrans trimmed %}Nein. Wir starten mit den Modulen, die Sie heute brauchen, und schalten später dazu, was dazukommt – ohne Systemwechsel.{% endblocktrans %}</p></details>
+      <details class="faq-item"><summary>{% trans "Bin ich danach von Ihnen abhängig?" %}<span class="fq-plus" aria-hidden="true"></span></summary><p class="fq-a">{% blocktrans trimmed %}Nein. Das Ziel ist, dass Ihr Team selbständig arbeitet. Und weil Odoo ein verbreiteter Standard ist, sind Sie nicht an eine einzelne Person gebunden.{% endblocktrans %}</p></details>
+      <details class="faq-item"><summary>{% trans "Läuft Odoo in der Cloud oder bei mir im Haus?" %}<span class="fq-plus" aria-hidden="true"></span></summary><p class="fq-a">{% blocktrans trimmed %}Beides ist möglich. Wir wählen gemeinsam, was zu Ihrem Betrieb und Ihren Datenschutz-Anforderungen passt.{% endblocktrans %}</p></details>
+      <details class="faq-item"><summary>{% trans "Was passiert mit meinen bestehenden Daten?" %}<span class="fq-plus" aria-hidden="true"></span></summary><p class="fq-a">{% blocktrans trimmed %}Wir übernehmen Kunden, Artikel, offene Posten und Historie sauber ins neue System. Nichts geht verloren – nachvollziehbar und geprüft.{% endblocktrans %}</p></details>
+      <details class="faq-item"><summary>{% trans "Was kostet Odoo?" %}<span class="fq-plus" aria-hidden="true"></span></summary><p class="fq-a">{% blocktrans trimmed %}Die Lizenz richtet sich nach den genutzten Modulen und Nutzern, die Einführung erhalten Sie als Festpreisofferte. Konkrete Zahlen besprechen wir im kostenlosen Erstgespräch.{% endblocktrans %}</p></details>
+      <details class="faq-item"><summary>{% trans "Ist Odoo auch für kleine Betriebe sinnvoll?" %}<span class="fq-plus" aria-hidden="true"></span></summary><p class="fq-a">{% blocktrans trimmed %}Gerade dann. Sie zahlen nicht für ein Konzern-System, sondern für genau die Module, die Sie nutzen – und wachsen Schritt für Schritt.{% endblocktrans %}</p></details>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Muss ich alle Odoo-Module auf einmal einführen?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Wir starten mit den Modulen, die Sie heute brauchen, und schalten später dazu, was dazukommt – ohne Systemwechsel."}},
+    {"@type": "Question", "name": "Bin ich danach von Ihnen abhängig?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Das Ziel ist, dass Ihr Team selbständig arbeitet. Und weil Odoo ein verbreiteter Standard ist, sind Sie nicht an eine einzelne Person gebunden."}},
+    {"@type": "Question", "name": "Läuft Odoo in der Cloud oder bei mir im Haus?", "acceptedAnswer": {"@type": "Answer", "text": "Beides ist möglich. Wir wählen gemeinsam, was zu Ihrem Betrieb und Ihren Datenschutz-Anforderungen passt."}},
+    {"@type": "Question", "name": "Was passiert mit meinen bestehenden Daten?", "acceptedAnswer": {"@type": "Answer", "text": "Wir übernehmen Kunden, Artikel, offene Posten und Historie sauber ins neue System. Nichts geht verloren – nachvollziehbar und geprüft."}},
+    {"@type": "Question", "name": "Was kostet Odoo?", "acceptedAnswer": {"@type": "Answer", "text": "Die Lizenz richtet sich nach den genutzten Modulen und Nutzern, die Einführung erhalten Sie als Festpreisofferte. Konkrete Zahlen besprechen wir im kostenlosen Erstgespräch."}},
+    {"@type": "Question", "name": "Ist Odoo auch für kleine Betriebe sinnvoll?", "acceptedAnswer": {"@type": "Answer", "text": "Gerade dann. Sie zahlen nicht für ein Konzern-System, sondern für genau die Module, die Sie nutzen – und wachsen Schritt für Schritt."}}
+  ]
+}
+</script>
+
+<section class="sec sec-alt">
+  <div class="wrap">
+    <div class="box reveal">
+      <div class="box-text">
+        <span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+        <span>{% blocktrans trimmed %}Ob Odoo zu Ihrem Betrieb passt, finden wir im kostenlosen Erstgespräch heraus – ehrlich und unverbindlich.{% endblocktrans %}</span>
+      </div>
+      <div class="box-actions">
+        <a class="btn" href="{% url 'v2:booking' %}" data-loader>{% trans "Kostenloses Erstgespräch" %} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        <a class="btn btn-ghost" href="https://www.odoo.com/r/aff-datalization" target="_blank" rel="sponsored noopener">{% trans "Odoo testen" %} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"></path><path d="M10 14 21 3"></path><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"></path></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  (function () {
+    var sc = document.querySelector('.showcase');
+    if (!sc) return;
+    var tabs = [].slice.call(sc.querySelectorAll('[role="tab"]'));
+    var panels = [].slice.call(sc.querySelectorAll('[role="tabpanel"]'));
+    function activate(i, focus) {
+      tabs.forEach(function (t, idx) {
+        var on = idx === i;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        if (on && focus) t.focus();
+      });
+      panels.forEach(function (p, idx) {
+        var on = idx === i;
+        p.classList.toggle('is-active', on);
+        if (on) { p.removeAttribute('hidden'); } else { p.setAttribute('hidden', ''); }
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { activate(i, false); });
+      t.addEventListener('keydown', function (e) {
+        var n;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') n = 0;
+        else if (e.key === 'End') n = tabs.length - 1;
+        else return;
+        e.preventDefault();
+        activate(n, true);
+      });
+    });
+  })();
+</script>
+{% endblock %}

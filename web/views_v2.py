@@ -14,7 +14,10 @@ from datetime import timedelta
 from django.conf import settings
 from django.contrib import messages
 from django.core.mail import EmailMessage, EmailMultiAlternatives
+from django.http import HttpResponse
 from django.shortcuts import redirect, render
+from django.template.loader import select_template
+from django.urls import reverse
 from django.template.loader import render_to_string
 from django.utils import timezone
 from django.views.decorators.csrf import ensure_csrf_cookie
@@ -23,6 +26,28 @@ from django.views.decorators.http import require_http_methods
 from . import views as web_views
 from .forms import ContactForm, StartForm
 from .models import ContactMessage
+
+# ---------------------------------------------------------------------------
+# Vorschau Scroll-Relaunch (v3): dieselben Views laufen unter /<lang>/v3/ mit dem
+# Instanz-Namespace "v3". Dort wird v3/<template> genommen, falls vorhanden,
+# sonst das v2-Template (Seiten ohne Entwurf). v2 selbst bleibt unverändert.
+# ---------------------------------------------------------------------------
+def _ns(request):
+    match = getattr(request, "resolver_match", None)
+    return match.namespace if match and match.namespace == "v3" else "v2"
+
+
+def _render(request, name, context=None):
+    if _ns(request) == "v3":
+        template = select_template([f"v3/{name}", f"v2/{name}"])
+        return HttpResponse(template.render(context or {}, request))
+    return render(request, f"v2/{name}", context)
+
+
+def _redirect(request, url_name):
+    ns = _ns(request)
+    return redirect(reverse(f"v2:{url_name}", current_app=ns))
+
 
 # Booking-Formular: die <select>-Werte sind Maschinen-Codes. Fürs Mail lesbar
 # machen (DE, EN). Reihenfolge/Werte identisch zu booking.html.
@@ -77,13 +102,17 @@ def _home_projects(request, limit=4):
             "category": c.category,
             "client": c.client_brief,
             "problem": (c.problem_brief_en if en and c.problem_brief_en else c.problem_brief),
-            "points": points[:3],
+            "points": points[:3],        # v2-Startseite: drei Resultate (unverändert)
+            # v3-Startseite (Register mit Blatt, Design/Scroll-Relaunch/PROJEKTE.md):
+            "solution": (c.summary_en if en and c.summary_en else c.summary),
+            "points_all": points[:5],
+            "tech": [t.strip() for t in (c.tech_stack or "").split(",") if t.strip()],
         })
     return out
 
 
 def v2_home(request):
-    return render(request, "v2/home.html", {
+    return _render(request, "home.html", {
         "projects": _home_projects(request),
         # Platzhalter (Foto, Odoo-Badge, Referenz) – Standard aus, siehe HANDOFF.md.
         "show_foto": _flag(request, "foto"),
@@ -93,23 +122,23 @@ def v2_home(request):
 
 
 def v2_odoo(request):
-    return render(request, "v2/odoo.html", {"active": "odoo", "odoo_sub": "overview"})
+    return _render(request, "odoo.html", {"active": "odoo", "odoo_sub": "overview"})
 
 
 def v2_odoo_wieso(request):
-    return render(request, "v2/odoo_wieso.html", {"active": "odoo", "odoo_sub": "wieso"})
+    return _render(request, "odoo_wieso.html", {"active": "odoo", "odoo_sub": "wieso"})
 
 
 def v2_odoo_einfuehrung(request):
-    return render(request, "v2/odoo_einfuehrung.html", {"active": "odoo", "odoo_sub": "einfuehrung"})
+    return _render(request, "odoo_einfuehrung.html", {"active": "odoo", "odoo_sub": "einfuehrung"})
 
 
 def v2_odoo_vergleich(request):
-    return render(request, "v2/odoo_vergleich.html", {"active": "odoo", "odoo_sub": "vergleich"})
+    return _render(request, "odoo_vergleich.html", {"active": "odoo", "odoo_sub": "vergleich"})
 
 
 def v2_data_analytics(request):
-    return render(request, "v2/data_analytics.html", {"active": "data_analytics"})
+    return _render(request, "data_analytics.html", {"active": "data_analytics"})
 
 
 # ---------------------------------------------------------------------------
@@ -117,65 +146,65 @@ def v2_data_analytics(request):
 # und kontextuell verlinkt. Vorerst noindex wie der Rest von v2.
 # ---------------------------------------------------------------------------
 def v2_seo_erp_kmu(request):
-    return render(request, "v2/seo_erp_kmu.html")
+    return _render(request, "seo_erp_kmu.html")
 
 
 def v2_seo_buchhaltung(request):
-    return render(request, "v2/seo_buchhaltung.html")
+    return _render(request, "seo_buchhaltung.html")
 
 
 def v2_seo_treuhand(request):
-    return render(request, "v2/seo_treuhand.html")
+    return _render(request, "seo_treuhand.html")
 
 
 def v2_seo_handwerk(request):
-    return render(request, "v2/seo_handwerk.html")
+    return _render(request, "seo_handwerk.html")
 
 
 def v2_seo_olten(request):
-    return render(request, "v2/seo_olten.html")
+    return _render(request, "seo_olten.html")
 
 
 def v2_digitalisierung(request):
-    return render(request, "v2/digitalisierung.html", {"active": "digitalisierung"})
+    return _render(request, "digitalisierung.html", {"active": "digitalisierung"})
 
 
 def v2_softwareentwicklung(request):
-    return render(request, "v2/softwareentwicklung.html", {"active": "softwareentwicklung"})
+    return _render(request, "softwareentwicklung.html", {"active": "softwareentwicklung"})
 
 
 def v2_it_fuer_kmu(request):
-    return render(request, "v2/it_fuer_kmu.html", {"active": "it_fuer_kmu"})
+    return _render(request, "it_fuer_kmu.html", {"active": "it_fuer_kmu"})
 
 
 def v2_it_projektleitung(request):
-    return render(request, "v2/it_projektleitung.html", {"active": "it_projektleitung"})
+    return _render(request, "it_projektleitung.html", {"active": "it_projektleitung"})
 
 
 def v2_it_support(request):
-    return render(request, "v2/it_support_m365.html", {"active": "it_support"})
+    return _render(request, "it_support_m365.html", {"active": "it_support"})
 
 
 def v2_monekey(request):
-    return render(request, "v2/monekey.html", {"active": "monekey"})
+    return _render(request, "monekey.html", {"active": "monekey"})
 
 
 def v2_odoo_partner(request):
-    return render(request, "v2/odoo_partner_zofingen.html", {"active": "odoo_partner"})
+    return _render(request, "odoo_partner_zofingen.html", {"active": "odoo_partner"})
 
 
 def v2_ueber_datalization(request):
-    return render(request, "v2/ueber_datalization.html", {
+    return _render(request, "ueber_datalization.html", {
         "show_foto": _flag(request, "foto"),
     })
 
 
 def v2_impressum(request):
-    return render(request, "v2/impressum.html")
+    return _render(request, "impressum.html")
 
 
 def v2_datenschutz(request):
-    return render(request, "v2/datenschutz.html")
+    return _render(request, "datenschutz.html")
 
 
 # ---------------------------------------------------------------------------
@@ -185,7 +214,7 @@ def v2_datenschutz(request):
 @ensure_csrf_cookie
 def v2_kontakt(request):
     if request.method != "POST":
-        return render(request, "v2/kontakt.html", web_views._contact_context(request, ContactForm()))
+        return _render(request, "kontakt.html", web_views._contact_context(request, ContactForm()))
 
     form = ContactForm(request.POST)
     form_is_valid = form.is_valid()
@@ -247,11 +276,11 @@ def v2_kontakt(request):
 
         messages.success(request, "Ihre Nachricht wurde erfolgreich gesendet." if request.LANGUAGE_CODE == "de"
                          else "Your message was sent successfully.")
-        return redirect("v2:kontakt")
+        return _redirect(request, "kontakt")
 
     messages.error(request, "Bitte prüfen Sie Ihre Eingaben." if request.LANGUAGE_CODE == "de"
                    else "Please check your input.")
-    return render(request, "v2/kontakt.html", web_views._contact_context(request, form))
+    return _render(request, "kontakt.html", web_views._contact_context(request, form))
 
 
 # ---------------------------------------------------------------------------
@@ -267,7 +296,7 @@ def _booking_context(request, form=None):
 
 
 def v2_booking(request):
-    return render(request, "v2/booking.html", _booking_context(request))
+    return _render(request, "booking.html", _booking_context(request))
 
 
 @require_http_methods(["POST"])
@@ -314,14 +343,14 @@ def v2_booking_submit(request):
             pass
 
         # Eigene Danke-Seite (eigene URL) – für Google-Ads-Conversion-Tracking.
-        return redirect("v2:booking_thanks")
+        return _redirect(request, "booking_thanks")
 
     messages.error(request, "Bitte prüfen Sie Ihre Eingaben." if request.LANGUAGE_CODE == "de"
                    else "Please check your input.")
-    return render(request, "v2/booking.html", _booking_context(request, form))
+    return _render(request, "booking.html", _booking_context(request, form))
 
 
 def v2_booking_thanks(request):
     """Bestätigungs-/Danke-Seite nach erfolgreicher Buchung (eigene URL für die
     Google-Ads-Conversion). Erreichbar unter /de/termin/danke/ bzw. /en/…."""
-    return render(request, "v2/booking_thanks.html", {"active": "booking"})
+    return _render(request, "booking_thanks.html", {"active": "booking"})

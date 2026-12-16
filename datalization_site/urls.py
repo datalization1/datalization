@@ -42,6 +42,9 @@ def robots_txt(request):
         # Interne v1-Admin-Oberfläche nicht indexieren lassen.
         "Disallow: /custom-admin/\n"
         "Disallow: /*/custom-admin/\n"
+        # Vorschau des Scroll-Relaunchs (v3) nicht crawlen.
+        "Disallow: /de/v3/\n"
+        "Disallow: /en/v3/\n"
         f"Sitemap: {sitemap_url}\n",
         content_type="text/plain",
     )
@@ -136,6 +139,12 @@ urlpatterns = [
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 urlpatterns += i18n_patterns(
+    # Vorschau Scroll-Relaunch (v3): dieselben URL-Namen ein zweites Mal unter /v3/.
+    # App-Name bleibt "v2", Instanz-Namespace ist "v3" → {% url 'v2:…' %} löst innerhalb
+    # der Vorschau von selbst auf /…/v3/… auf. Views wählen v3/-Templates (Fallback v2/).
+    # noindex + robots.txt-Sperre. Siehe Design/Scroll-Relaunch/UEBERGABE.md.
+    path("v3/", include(("web.urls_v2", "v2"), namespace="v3")),
+
     # Website v2.0 ist seit dem Go-live die produktive Seite am Root.
     path("", include(("web.urls_v2", "v2"), namespace="v2")),
 

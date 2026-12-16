@@ -1,0 +1,75 @@
+{% extends "v3/base.html" %}
+{% load i18n static %}
+{% get_current_language as LANGUAGE_CODE %}
+
+{% block title %}{% trans "Dashboards & Reporting für KMU – Zahlen auf einen Blick | Datalization" %}{% endblock %}
+{% block meta_description %}{% trans "Auswertungen und Dashboards für kleine Betriebe: Ihre wichtigsten Kennzahlen auf einen Blick, automatisch statt von Hand. Auf moderner Microsoft-Technologie (Power BI, Microsoft Fabric)." %}{% endblock %}
+{% block og_title %}{% trans "Ihre Zahlen auf einen Blick." %}{% endblock %}
+{% block page %}daten{% endblock %}
+
+{% block content %}
+{% url 'v2:booking' as u_booking %}
+{% url 'v2:home' as u_home %}
+<section class="sp-hero da-hero">
+  <div class="sp-stage">
+    <div class="sp-text">
+      <p class="crumb">{% blocktrans trimmed %}<a href="{{ u_home }}">Startseite</a> / Daten &amp; Analyse{% endblocktrans %}</p>
+      <h1 class="h1">{% blocktrans trimmed %}Ihre Zahlen auf einen Blick.{% endblocktrans %}</h1>
+      <div class="sp-more">
+        <p class="lead">{% blocktrans trimmed %}Die wichtigsten Kennzahlen Ihres Betriebs sind da – nur verteilt über Odoo, Excel und ein paar Vorsysteme. Wir bringen sie zusammen und machen sichtbar, wie Ihr Betrieb wirklich läuft. Ohne Excel-Bastelei am Wochenende.{% endblocktrans %}</p>
+        <div class="sp-row">{% blocktrans trimmed %}<a class="btn" href="{{ u_booking }}">Kostenloses Erstgespräch</a>{% endblocktrans %}</div>
+      </div>
+      {% trans "Zeile 1 von 150" as t_full %}{% trans "Zeile {n} von {t}" as t_line %}{% trans "Zeile 150 von 150. Und jetzt?" as t_end %}{% trans "Ein Blick." as t_done %}
+      <p class="tally" aria-hidden="true" data-full="{{ t_full }}" data-line="{{ t_line }}" data-end="{{ t_end }}" data-done="{{ t_done }}"><i></i><span>{{ t_full }}</span></p>
+    </div>
+    <div class="sp-vis da-vis" aria-hidden="true">
+      <img class="deco" src="{% static 'v3/scene/succ.webp' %}" alt="" width="354" height="355" style="left:3%;bottom:calc(2% + var(--slack));transform:rotate(14deg);width:clamp(96px,21cqmin,150px)">
+      <div class="tape-clip">{% trans "Offerte" as l0 %}{% trans "Rechnung" as l1 %}{% trans "Material" as l2 %}{% trans "Spesen" as l3 %}{% trans "Miete" as l4 %}{% trans "Gutschrift" as l5 %}{% trans "Lohn" as l6 %}{% trans "Mahnung" as l7 %}{% trans "Lieferant" as l8 %}{% trans "Storno" as l9 %}{% trans "Anzahlung" as l10 %}{% trans "Skonto" as l11 %}{% trans "Total" as l_total %}<div class="tape" data-labels="{{ l0 }}|{{ l1 }}|{{ l2 }}|{{ l3 }}|{{ l4 }}|{{ l5 }}|{{ l6 }}|{{ l7 }}|{{ l8 }}|{{ l9 }}|{{ l10 }}|{{ l11 }}" data-total="{{ l_total }}"></div></div>
+      <div class="dash">
+        <p class="dash-top">{% blocktrans trimmed %}<b>Ihr Betrieb heute</b><span>Stand 07:30</span>{% endblocktrans %}</p>
+        <div class="kpis">
+          <div class="kpi"><span>{% blocktrans trimmed %}Umsatz im Monat{% endblocktrans %}</span><b data-n="48200" data-pre="CHF ">{% blocktrans trimmed %}CHF 0{% endblocktrans %}</b><div class="bars"><i style="--h:44"></i><i style="--h:58"></i><i style="--h:50"></i><i style="--h:72"></i><i style="--h:66"></i><i style="--h:100"></i></div></div>
+          <div class="kpi">{% blocktrans trimmed %}<span>Offene Posten</span><b data-n="7">0</b><em>davon 2 überfällig</em>{% endblocktrans %}</div>
+          <div class="kpi"><span>{% blocktrans trimmed %}Auslastung{% endblocktrans %}</span><b data-n="82" data-suf=" %">0 %</b><svg class="ring" viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="18" pathLength="100"></circle><circle class="fg" cx="22" cy="22" r="18" pathLength="100"></circle></svg></div>
+        </div>
+        <p class="fine">{% blocktrans trimmed %}Beispielansicht mit erfundenen Zahlen{% endblocktrans %}</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="sp-intro"></div>
+<section class="sp-sec">
+  <div class="sp-head"><h2 class="h2">{% blocktrans trimmed %}Was wir für Sie tun{% endblocktrans %}</h2></div>
+  <div class="da-do">
+    <div class="da-pic" aria-hidden="true"></div>
+    <div class="rows">
+      <article><h3>{% blocktrans trimmed %}Saubere Datengrundlage{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Wir holen Ihre Zahlen aus Odoo, Excel und Vorsystemen zusammen, bereinigen sie und bringen sie an einen Ort, dem Sie vertrauen können.{% endblocktrans %}</p></article>
+      <article><h3>{% blocktrans trimmed %}Dashboards, die Sie verstehen{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Umsatz, offene Posten, Auslastung: die Kennzahlen, die für Sie zählen – aktuell, verständlich und ohne Fachchinesisch.{% endblocktrans %}</p></article>
+      <article><h3>{% blocktrans trimmed %}Schluss mit Excel-Bastelei{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Ihre Auswertungen aktualisieren sich automatisch, statt dass Sie sie am Sonntagabend von Hand zusammenklicken.{% endblocktrans %}</p></article>
+      <article><h3>{% blocktrans trimmed %}Wächst mit Ihrem Betrieb{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Vom einfachen Report bis zur Datenplattform – wenn Ihr Betrieb mehr braucht, skaliert die Lösung mit, ohne neu anzufangen.{% endblocktrans %}</p></article>
+    </div>
+  </div>
+</section>
+<section class="sp-sec paper">
+  <div class="sp-head">
+    <h2 class="h2">{% blocktrans trimmed %}Auf solider Technik gebaut{% endblocktrans %}</h2>
+    <p class="lead">{% blocktrans trimmed %}Wir arbeiten mit Werkzeugen, die auch grosse Unternehmen einsetzen – richtig dimensioniert für ein KMU. So bekommen Sie professionelle Auswertungen, ohne ein eigenes Daten-Team zu brauchen.{% endblocktrans %}</p>
+    <ul class="techs"><li>{% blocktrans trimmed %}Microsoft Fabric{% endblocktrans %}</li><li>{% blocktrans trimmed %}Power BI{% endblocktrans %}</li><li>{% blocktrans trimmed %}Odoo{% endblocktrans %}</li></ul>
+  </div>
+</section>
+<section class="end slim">
+  <div class="cta">
+    <div class="cta-text">
+      <h2 class="h2">{% blocktrans trimmed %}Welche Zahlen fehlen Ihnen heute?{% endblocktrans %}</h2>
+      <p class="lead">{% blocktrans trimmed %}Im kostenlosen Erstgespräch schauen wir, welche Zahlen Ihnen heute fehlen – und wie wir sie sichtbar machen.{% endblocktrans %}</p>
+      <div class="cta-row">{% blocktrans trimmed %}<a class="btn" href="{{ u_booking }}">Kostenloses Erstgespräch</a>{% endblocktrans %}</div>
+    </div>
+    <figure class="cup">
+      <img class="c1" src="{% static 'v3/scene/7a.webp' %}" alt="{% trans "Eine Tasse Kaffee von oben" %}" width="809" height="907" loading="lazy">
+      <img class="c2" src="{% static 'v3/scene/capp.webp' %}" alt="{% trans "Ein Cappuccino von oben" %}" width="505" height="550" loading="lazy">
+      <img class="c3" src="{% static 'v3/scene/plate.webp' %}" alt="{% trans "Ein Teller mit Guetzli und Schokolade" %}" width="517" height="518" loading="lazy">
+      <figcaption class="hand">{% blocktrans trimmed %}Kaffee oder Cappuccino? Beides steht bereit.{% endblocktrans %}</figcaption>
+    </figure>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% load i18n static %}
+{# Kaffee, Cappuccino, Guetzli im Kontakt-Block. Die Tassen drehen sich beim Scrollen leicht (v3.js, cupsUpdate). #}
+<figure class="cup">
+  <img class="c1" src="{% static 'v3/scene/7a.webp' %}" alt="{% trans 'Eine Tasse Kaffee von oben' %}" width="809" height="907" loading="lazy" decoding="async">
+  <img class="c2" src="{% static 'v3/scene/capp.webp' %}" alt="{% trans 'Ein Cappuccino von oben' %}" width="505" height="550" loading="lazy" decoding="async">
+  <img class="c3" src="{% static 'v3/scene/plate.webp' %}" alt="{% trans 'Ein Teller mit Guetzli und Schokolade' %}" width="517" height="518" loading="lazy" decoding="async">
+  <figcaption class="hand">{{ caption }}</figcaption>
+</figure>

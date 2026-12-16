@@ -1,0 +1,86 @@
+{% extends "v3/base.html" %}
+{% load i18n static %}
+{% get_current_language as LANGUAGE_CODE %}
+
+{% block title %}{% if LANGUAGE_CODE == 'de' %}IT-Projektleitung für KMU – von der Idee bis zum Go-live | Datalization Zofingen{% else %}IT project management for SMEs – from idea to go-live | Datalization Zofingen{% endif %}{% endblock %}
+{% block meta_description %}{% if LANGUAGE_CODE == 'de' %}Ihr IT-Projekt sauber geführt: Anforderungen klären, Anbieter wählen, koordinieren bis zum Go-live – auch wenn ich es nicht selbst baue. Ein Ansprechpartner, in der Region Zofingen.{% else %}Your IT project run properly: clarify requirements, select vendors, coordinate through go-live – even when I don't build it myself. One point of contact, in the Zofingen region.{% endif %}{% endblock %}
+{% block og_title %}{% if LANGUAGE_CODE == 'de' %}IT-Projektleitung – Ihr Projekt bis zum Ziel geführt{% else %}IT project management – your project led to the finish{% endif %}{% endblock %}
+{% block page %}pl{% endblock %}
+
+{% block content %}
+{% url 'v2:booking' as u_booking %}
+{% url 'v2:digitalisierung' as u_digitalisierung %}
+{% url 'v2:home' as u_home %}
+{% url 'v2:it_fuer_kmu' as u_it_fuer_kmu %}
+{% url 'v2:it_support' as u_it_support %}
+<section class="sp-hero">
+  <div class="sp-stage">
+    <div class="sp-text">
+      <p class="crumb">{% blocktrans trimmed %}<a href="{{ u_home }}">Startseite</a> / <a href="{{ u_it_fuer_kmu }}">IT für KMU</a> / IT-Projektleitung{% endblocktrans %}</p>
+      <h1 class="h1">{% blocktrans trimmed %}Ihr IT-Projekt&nbsp;– sauber geführt bis zum Ziel.{% endblocktrans %}</h1>
+      <div class="sp-more">
+        <p class="lead">{% blocktrans trimmed %}Ein IT-Projekt scheitert selten an der Technik, sondern an der Koordination: unklare Anforderungen, zu viele Beteiligte, niemand, der den Überblick behält. Genau diese Rolle übernehmen wir – von den Anforderungen über die Anbieterwahl bis zum Go-live. Das gilt auch dann, wenn die Umsetzung jemand anderes macht.{% endblocktrans %}</p>
+        <div class="sp-row">{% blocktrans trimmed %}<a class="btn" href="{{ u_booking }}">Kostenloses Erstgespräch buchen</a>{% endblocktrans %}</div>
+      </div>
+      {% trans "6 Aufgaben, kein Plan" as t_full %}{% trans "Noch {n} loses Ende" as t_left1 %}{% trans "Noch {n} lose Enden" as t_left %}{% trans "Ein Plan bis zum Go-live." as t_done %}
+      <p class="tally" aria-hidden="true" data-full="{{ t_full }}" data-left1="{{ t_left1 }}" data-left="{{ t_left }}" data-done="{{ t_done }}"><i></i><span>{{ t_full }}</span></p>
+    </div>
+    <div class="sp-vis pl-vis" aria-hidden="true">
+      <div class="plan">
+        <p class="plan-top">{% blocktrans trimmed %}<b>Projektplan</b><span>Start → Go-live</span>{% endblocktrans %}</p>
+        <div class="plan-grid"></div>
+        <span class="bar" style="--x:6;--y:6;--r:-14;--s:0;--w:24;--i:0">{% blocktrans trimmed %}Anforderungen{% endblocktrans %}</span>
+        <span class="bar" style="--x:52;--y:20;--r:9;--s:14;--w:24;--i:1">{% blocktrans trimmed %}Offerten einholen{% endblocktrans %}</span>
+        <span class="bar" style="--x:20;--y:42;--r:17;--s:32;--w:18;--i:2">{% blocktrans trimmed %}Anbieterwahl{% endblocktrans %}</span>
+        <span class="bar" style="--x:48;--y:58;--r:-8;--s:44;--w:30;--i:3">{% blocktrans trimmed %}Umsetzung{% endblocktrans %}</span>
+        <span class="bar" style="--x:8;--y:74;--r:6;--s:66;--w:16;--i:4">{% blocktrans trimmed %}Schulung{% endblocktrans %}</span>
+        <span class="bar go" style="--x:56;--y:86;--r:-19;--s:80;--w:16;--i:5">{% blocktrans trimmed %}Go-live{% endblocktrans %}</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="sp-intro"></div>
+<section class="sp-sec">
+  <div class="sp-head"><h2 class="h2">{% blocktrans trimmed %}Was die Projektleitung umfasst{% endblocktrans %}</h2></div>
+  <div class="da-do">
+    <div class="da-pic" data-g="5" aria-hidden="true"></div>
+    <div class="rows">
+      <article><h3>{% blocktrans trimmed %}Anforderungen &amp; Ziele{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Was soll das Projekt am Ende können? Wir übersetzen Ihre Bedürfnisse in klare, umsetzbare Anforderungen – bevor Geld ausgegeben wird.{% endblocktrans %}</p></article>
+      <article><h3>{% blocktrans trimmed %}Anbieter &amp; Lösung wählen{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Offerten einholen, vergleichen und den passenden Partner oder die passende Software auswählen – neutral und in Ihrem Interesse.{% endblocktrans %}</p></article>
+      <article><h3>{% blocktrans trimmed %}Koordination &amp; Steuerung{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Termine, Schnittstellen und alle Beteiligten an einem Strang: Wir halten das Projekt zusammen und Sie auf dem Laufenden.{% endblocktrans %}</p></article>
+      <article><h3>{% blocktrans trimmed %}Qualität &amp; Go-live{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Tests, Abnahme und ein sauberer Produktivstart – inklusive Übergabe in den Betrieb und Dokumentation.{% endblocktrans %}</p></article>
+    </div>
+  </div>
+</section>
+<section class="sp-sec paper">
+  <div class="sp-head"><h2 class="h2">{% blocktrans trimmed %}So läuft es ab{% endblocktrans %}</h2></div>
+  <div class="rows four">
+    <article><span class="n">01</span><h3>{% blocktrans trimmed %}Erstgespräch{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Wo steht das Projekt, wo hakt es?{% endblocktrans %}</p></article>
+    <article><span class="n">02</span><h3>{% blocktrans trimmed %}Auftrag klären{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Rolle, Umfang und Aufwand schriftlich festhalten.{% endblocktrans %}</p></article>
+    <article><span class="n">03</span><h3>{% blocktrans trimmed %}Führen{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Planung, Koordination, regelmässiger Statusbericht an Sie.{% endblocktrans %}</p></article>
+    <article><span class="n">04</span><h3>{% blocktrans trimmed %}Abschluss{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Abnahme, Übergabe in den Betrieb, Dokumentation.{% endblocktrans %}</p></article>
+  </div>
+</section>
+<section class="sp-sec">
+  <div class="sp-head" style="margin-bottom:0">
+    <h2 class="h2">{% blocktrans trimmed %}Ein Ansprechpartner, viele Fachleute{% endblocktrans %}</h2>
+    <p class="lead wide">{% blocktrans trimmed %}Wir bauen nicht alles selbst. Wo es Spezialisten braucht – Hardware, Netzwerk, bestimmte Fachsoftware –, holen wir sie aus unserem Netzwerk und koordinieren sie. Für Sie bleibt es einfach: Sie haben eine Ansprechperson, die den Überblick behält und geradesteht.{% endblocktrans %}</p>
+  </div>
+  <p class="more">{% blocktrans trimmed %}<a class="link" href="{{ u_digitalisierung }}">Digitalisierung</a><a class="link" href="{{ u_it_support }}">IT-Support &amp; Microsoft 365</a>{% endblocktrans %}</p>
+</section>
+<section class="end slim">
+  <div class="cta">
+    <div class="cta-text">
+      <h2 class="h2">{% blocktrans trimmed %}Wo steht Ihr Projekt, wo hakt es?{% endblocktrans %}</h2>
+      <p class="lead">{% blocktrans trimmed %}Rolle, Umfang und Aufwand halten wir vorab schriftlich fest – Sie wissen jederzeit, woran Sie sind.{% endblocktrans %}</p>
+      <div class="cta-row">{% blocktrans trimmed %}<a class="btn" href="{{ u_booking }}">Kostenloses Erstgespräch buchen</a>{% endblocktrans %}</div>
+    </div>
+    <figure class="cup">
+      <img class="c1" src="{% static 'v3/scene/7a.webp' %}" alt="{% trans "Eine Tasse Kaffee von oben" %}" width="809" height="907" loading="lazy">
+      <img class="c2" src="{% static 'v3/scene/capp.webp' %}" alt="{% trans "Ein Cappuccino von oben" %}" width="505" height="550" loading="lazy">
+      <img class="c3" src="{% static 'v3/scene/plate.webp' %}" alt="{% trans "Ein Teller mit Guetzli und Schokolade" %}" width="517" height="518" loading="lazy">
+      <figcaption class="hand">{% blocktrans trimmed %}Kaffee oder Cappuccino? Beides steht bereit.{% endblocktrans %}</figcaption>
+    </figure>
+  </div>
+</section>
+{% endblock %}
