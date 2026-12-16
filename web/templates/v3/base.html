@@ -78,6 +78,7 @@
   {# --- v3: eigenes Stylesheet (Scroll-Relaunch) --- #}
   <link rel="stylesheet" href="{% static 'v3/css/v3.css' %}">
   {% block extra_css %}{% endblock %}
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 
 <body data-page="{% block page %}{% endblock %}">

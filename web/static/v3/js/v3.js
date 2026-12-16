@@ -550,6 +550,19 @@
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
 
+  /* ---------- Scroll-Reveal der v2-Bausteine (Seiten ohne eigenen Entwurf): einmal pro Element ---------- */
+  var reveals = $a('.reveal');
+  if (reveals.length) {
+    if (!reduce && 'IntersectionObserver' in window) {
+      var rio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+      reveals.forEach(function (el) { rio.observe(el); });
+    } else {
+      reveals.forEach(function (el) { el.classList.add('in'); });
+    }
+  }
+
   /* ---------- Start ---------- */
   var page = document.body.getAttribute('data-page');
   if (page && PAGES[page]) {
