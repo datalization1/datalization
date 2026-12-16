@@ -181,22 +181,51 @@
     pointer = { tx: 0, ty: 0, cx: 0, cy: 0, el: hero };
     var pt = pointer;
     /* Was am Schluss bleibt: [Bild, Breite, Höhe, Grösse, Desktop [x%, y%, Drehung], Mobile]. Liegt von Anfang an unter dem Stapel. */
-    var STAY = [['plate', 517, 518, .1, [72, 14, 8], [40, 81, 6]], ['plant', 608, 578, .165, [100, 43, -12], [108, 3, -12]]];
+    /* Pflanze ganz im Bild (Prototyp: Desktop x 100 % = halb abgeschnitten, Mobile x 108 %/y 3 % = fast unsichtbar; Rückmeldung 16.12.) */
+    var STAY = [['plate', 517, 518, .1, [72, 14, 8], [40, 81, 6]], ['plant', 608, 578, .165, [89, 47, -12], [80, 64, -12]]];
     var stays = STAY.map(function (t, i) { var el = sImg(t[0], t[1], t[2]); el.style.zIndex = 4 + i; clutter.appendChild(el); return { el: el, t: t }; });
     function heroLayout() {
       var W = hStage.clientWidth, H = hStage.clientHeight;
       var K = mobile ? 2.3 : 1.22, ref = mobile ? Math.min(W, H * .62) : Math.min(W, H * 1.8);
-      stays.forEach(function (o) { var t = o.t, c = mobile ? t[5] : t[4], iw = t[3] * K * ref * t[1] / (t[1] - 128), ih = iw * t[2] / t[1]; o.el.style.width = iw + 'px'; o.el.style.height = ih + 'px'; o.x = c[0] / 100 * W - iw / 2; o.y = c[1] / 100 * H - ih / 2; o.rot = c[2]; });
+      stays.forEach(function (o) { var t = o.t, c = mobile ? t[5] : t[4], iw = t[3] * K * ref * t[1] / (t[1] - 128), ih = iw * t[2] / t[1]; o.el.style.width = iw + 'px'; o.el.style.height = ih + 'px'; o.w = iw; o.h = ih; o.x = c[0] / 100 * W - iw / 2; o.y = c[1] / 100 * H - ih / 2; o.rot = c[2]; });
       objs.forEach(function (o) {
         var p = PARTS[o.name], c = mobile ? o.m : o.d;
         var ow = p[4] / 100 * K * ref, iw = ow * (p[2] + 2 * P) / p[2], ih = iw * (p[3] + 2 * P) / (p[2] + 2 * P);
-        o.el.style.width = iw + 'px'; o.el.style.height = ih + 'px';
+        o.el.style.width = iw + 'px'; o.el.style.height = ih + 'px'; o.h = ih;
         o.x = c[0] / 100 * W - iw / 2; o.y = c[1] / 100 * H - ih / 2; o.rot = c[2];
         var ux = c[0] - 50, uy = (c[1] - 50) * (mobile ? .55 : 1.1);
         if (Math.abs(ux) < 7 && Math.abs(uy) < 7) { ux = (o.i % 2 ? 1 : -1) * 10; uy = -3; }
         var mx = Math.max(Math.abs(ux), Math.abs(uy)); ux /= mx; uy /= mx;
         o.ex = ux * (W * .62 + iw); o.ey = uy * (H * .62 + ih); o.rex = (ux >= 0 ? 1 : -1) * (12 + (o.i * 7) % 15);
       });
+      placePlant(W, H);
+    }
+    /* Pflanze ganz im Bild und ohne Überlappung (Rückmeldung 16.12.): rechts in die freie Lücke –
+       Desktop zwischen Kaffeetasse und Einleitungstext, Handy zwischen Button und Kaffee/Guetzli.
+       Die Grösse passt sich der Lücke an. */
+    function placePlant(W, H) {
+      var pl = stays[1], t = pl.t, plate = stays[0], cof = objs.filter(function (o) { return o.name === '7a'; })[0];
+      var side = $q('.hero-side', hero); if (!side || !cof) return;
+      var hr = hStage.getBoundingClientRect(), sr = side.getBoundingClientRect();
+      var vis = (t[1] - 128) / t[1];               /* sichtbarer Anteil des Bildes (Rest ist transparenter Rand) */
+      var top, bottom;
+      if (!mobile) { top = cof.y + cof.h * .9; bottom = sr.top - hr.top - 16; }
+      else { top = sr.bottom - hr.top + 4; bottom = Math.min(plate.y + plate.h * .14, cof.y + cof.h * .1); }
+      var visH = pl.h * vis, k = clamp((bottom - top) * .96 / visH, .45, 1);
+      var iw, ih;
+      if (mobile && (bottom - top) < visH * .55) {
+        /* sehr kleine Handys: keine Lücke über Kaffee/Guetzli → links neben die Guetzli */
+        var plateLeft = plate.x + plate.w * .1, availW = plateLeft - W * .03;
+        k = clamp(availW * .96 / (pl.w * vis), .3, 1);
+        iw = pl.w * k; ih = pl.h * k;
+        pl.x = W * .03 + availW / 2 - iw / 2;
+        pl.y = plate.y + plate.h / 2 - ih / 2;
+      } else {
+        iw = pl.w * k; ih = pl.h * k;
+        pl.x = W - iw * (1 + vis) / 2 - W * (mobile ? .05 : .035);
+        pl.y = (top + bottom) / 2 - ih / 2;
+      }
+      pl.el.style.width = iw + 'px'; pl.el.style.height = ih + 'px';
     }
     function heroDraw(p) {
       var left = 1;

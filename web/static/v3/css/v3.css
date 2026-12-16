@@ -77,6 +77,10 @@ section[id] { scroll-margin-top: var(--nav); }
 .sub { display: none; position: absolute; left: -18px; top: 100%; flex-direction: column; min-width: 260px; padding: 20px 18px 12px; background: var(--ink); border-radius: 0 0 14px 14px; }
 .has-sub:hover .sub, .has-sub:focus-within .sub { display: flex; }
 .nav nav .sub a { padding: 9px 0; border-bottom: 0; }
+/* Pfeil nach unten: zeigt, dass es Unterseiten gibt (wie v2) */
+.has-sub > a { display: inline-flex; align-items: center; gap: 5px; }
+.caret { flex: none; opacity: .65; transition: transform .18s ease, opacity .18s ease; }
+.has-sub:hover > a .caret, .has-sub:focus-within > a .caret { transform: rotate(180deg); opacity: 1; }
 .nav nav .sub a[aria-current="page"] { color: var(--dot); }
 .lang { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; letter-spacing: .04em; color: #6F6F6F; }
 .lang a { text-decoration: none; color: #8F8F8F; padding: 6px 2px; }
@@ -95,6 +99,7 @@ section[id] { scroll-margin-top: var(--nav); }
   .nav nav a { padding: 15px 0; border-bottom: 1px solid var(--night-rule); color: var(--white); }
   .nav nav a[aria-current="page"] { border-bottom-color: var(--night-rule); color: var(--dot); }
   .has-sub { flex-direction: column; }
+  .has-sub > a .caret { display: none; }
   .sub { display: flex; position: static; min-width: 0; padding: 0 0 4px 18px; background: none; }
   .nav nav .sub a { font-size: 17px; font-weight: 400; padding: 11px 0; border-bottom: 1px solid var(--night-rule); color: #D6D6D6; }
   .word { font-size: 19px; } .mark { width: 32px; height: 32px; }
