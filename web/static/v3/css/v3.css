@@ -277,6 +277,8 @@ section[id] { scroll-margin-top: var(--nav); }
 .values article{display:grid;gap:10px;align-content:start;border-top:2px solid var(--ink);padding:18px 0 28px}
 .values h3{font-size:15px;font-weight:400;color:var(--mute)}
 .values q{display:block;font-size:clamp(31px,3vw,44px);line-height:1;quotes:"«" "»"}
+.values q.long{font-size:clamp(24px,2.1vw,31px);line-height:1.05}
+.values .q-by{display:block;margin-top:-4px;font-size:clamp(19px,1.5vw,23px);line-height:1;color:var(--mute)}
 .values p{font-size:17px;max-width:30em}
 .cta{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:4vw;align-items:center;background:var(--paper);border-radius:clamp(20px,2.4vw,32px);padding:clamp(28px,5vw,76px)}
 .cta-text{display:grid;gap:24px;justify-items:start}

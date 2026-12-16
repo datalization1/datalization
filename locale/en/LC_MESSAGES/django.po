@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 13:14+0100\n"
+"POT-Creation-Date: 2026-12-16 15:57+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -907,7 +907,10 @@ msgid ""
 "Daten sauber aus Altsystemen übernehmen, Abläufe automatisieren, fehlende "
 "Software bauen. Digitalisierung für kleine Betriebe – ohne Datenverlust, mit "
 "Festpreis."
-msgstr "Cleanly migrate data from legacy systems, automate processes, build the missing software. Digitalization for small businesses – without data loss, at a fixed price."
+msgstr ""
+"Cleanly migrate data from legacy systems, automate processes, build the "
+"missing software. Digitalization for small businesses – without data loss, "
+"at a fixed price."
 
 #: web/templates/v2/digitalisierung.html:7
 #: web/templates/v2/digitalisierung.html:14
@@ -1166,7 +1169,9 @@ msgstr "More on business software"
 msgid ""
 "Einführung, Einrichtung und Schulung – Offerten, Rechnungen, Lager, Projekte "
 "und Buchhaltung in einem System."
-msgstr "Implementation, setup and training – quotes, invoices, inventory, projects and accounting in one system."
+msgstr ""
+"Implementation, setup and training – quotes, invoices, inventory, projects "
+"and accounting in one system."
 
 #: web/templates/v2/home.html:105
 #, fuzzy
@@ -1178,7 +1183,8 @@ msgstr "Digitalize without data loss"
 msgid ""
 "Abläufe aufnehmen, Papier ablösen, Daten verlustfrei aus alten Systemen "
 "übernehmen."
-msgstr "Map processes, replace paper, migrate data from old systems without loss."
+msgstr ""
+"Map processes, replace paper, migrate data from old systems without loss."
 
 #: web/templates/v2/home.html:110 web/templates/v3/home.html:98
 #: web/templates/v3/it_fuer_kmu.html:52
@@ -1188,7 +1194,8 @@ msgstr "Software development"
 #: web/templates/v2/home.html:111 web/templates/v3/home.html:99
 msgid ""
 "Apps, Kundenportale und Schnittstellen, wenn Standardsoftware nicht reicht."
-msgstr "Apps, customer portals and interfaces when standard software is not enough."
+msgstr ""
+"Apps, customer portals and interfaces when standard software is not enough."
 
 #: web/templates/v2/home.html:115
 msgid "Daten & Analyse"
@@ -1198,7 +1205,8 @@ msgstr ""
 msgid ""
 "Saubere Daten, automatische Auswertungen und Dashboards – Ihre Zahlen auf "
 "einen Blick."
-msgstr "Clean data, automatic reports and dashboards – your figures at a glance."
+msgstr ""
+"Clean data, automatic reports and dashboards – your figures at a glance."
 
 #: web/templates/v2/home.html:120 web/templates/v3/home.html:110
 #: web/templates/v3/it_fuer_kmu.html:56
@@ -1209,7 +1217,9 @@ msgstr "IT project management"
 msgid ""
 "Planung, Anbieter-Koordination und Einführung – Ihr IT-Projekt sauber "
 "geführt bis zum Ziel."
-msgstr "Planning, vendor coordination and rollout – your IT project managed properly all the way to the finish."
+msgstr ""
+"Planning, vendor coordination and rollout – your IT project managed properly "
+"all the way to the finish."
 
 #: web/templates/v2/home.html:125
 msgid "IT-Support & Microsoft 365"
@@ -1219,7 +1229,9 @@ msgstr ""
 msgid ""
 "Lizenzen, Geräte, E-Mail und Sicherheit – damit Ihre IT läuft und Sie "
 "arbeiten können."
-msgstr "Licences, devices, email and security – so your IT runs and you can get on with your work."
+msgstr ""
+"Licences, devices, email and security – so your IT runs and you can get on "
+"with your work."
 
 #: web/templates/v2/home.html:129
 msgid "Werkzeuge"
@@ -3781,12 +3793,10 @@ msgid "Loyal leben"
 msgstr "Living loyalty"
 
 #: web/templates/v2/ueber_datalization.html:59
-#: web/templates/v3/ueber_datalization.html:63
 msgid "„Ich bin da, auch nächstes Jahr.“"
 msgstr "\"I'm here, next year too.\""
 
 #: web/templates/v2/ueber_datalization.html:60
-#: web/templates/v3/ueber_datalization.html:64
 msgid ""
 "Datalization baut keine Lösung, um danach zu verschwinden. Wer mit "
 "Datalization arbeitet, hat auch in einem Jahr noch dieselbe Ansprechperson – "
@@ -3804,7 +3814,6 @@ msgid "Eigenständig lernen"
 msgstr "Learning independently"
 
 #: web/templates/v2/ueber_datalization.html:65
-#: web/templates/v3/ueber_datalization.html:69
 msgid "„Neugier statt Besserwisserei.“"
 msgstr "\"Curiosity over know-it-all.\""
 
@@ -3820,7 +3829,6 @@ msgstr ""
 "that you end up independent, not dependent."
 
 #: web/templates/v2/ueber_datalization.html:71
-#: web/templates/v3/ueber_datalization.html:75
 msgid "„Ruhe nach dem Chaos.“"
 msgstr "\"Calm after the chaos.\""
 
@@ -3864,7 +3872,10 @@ msgid ""
 "Die wichtigsten Kennzahlen Ihres Betriebs sind da – nur verteilt über Odoo, "
 "Excel und ein paar Vorsysteme. Wir bringen sie zusammen und machen sichtbar, "
 "wie Ihr Betrieb wirklich läuft. Ohne Excel-Bastelei am Wochenende."
-msgstr "Your most important figures already exist – just scattered across Odoo, Excel and a few other systems. We bring them together and make it visible how your business is really doing. Without Excel tinkering at the weekend."
+msgstr ""
+"Your most important figures already exist – just scattered across Odoo, "
+"Excel and a few other systems. We bring them together and make it visible "
+"how your business is really doing. Without Excel tinkering at the weekend."
 
 #: web/templates/v3/data_analytics.html:20
 #: web/templates/v3/data_analytics.html:65
@@ -3975,14 +3986,18 @@ msgstr "What we do for you"
 msgid ""
 "Wir holen Ihre Zahlen aus Odoo, Excel und Vorsystemen zusammen, bereinigen "
 "sie und bringen sie an einen Ort, dem Sie vertrauen können."
-msgstr "We pull your figures together from Odoo, Excel and other systems, clean them up and bring them to one place you can trust."
+msgstr ""
+"We pull your figures together from Odoo, Excel and other systems, clean them "
+"up and bring them to one place you can trust."
 
 #: web/templates/v3/data_analytics.html:56
 msgid ""
 "Wir arbeiten mit Werkzeugen, die auch grosse Unternehmen einsetzen – richtig "
 "dimensioniert für ein KMU. So bekommen Sie professionelle Auswertungen, ohne "
 "ein eigenes Daten-Team zu brauchen."
-msgstr "We work with tools that large companies use too – sized right for an SME. So you get professional reporting without needing your own data team."
+msgstr ""
+"We work with tools that large companies use too – sized right for an SME. So "
+"you get professional reporting without needing your own data team."
 
 #: web/templates/v3/data_analytics.html:57
 msgid "Microsoft Fabric"
@@ -4044,7 +4059,9 @@ msgstr "Coffee or cappuccino? Both are ready."
 msgid ""
 "<a href=\"%(u_home)s\">Startseite</a> / <a href=\"%(u_it_fuer_kmu)s\">IT für "
 "KMU</a> / Digitalisierung"
-msgstr "<a href=\"%(u_home)s\">Home</a> / <a href=\"%(u_it_fuer_kmu)s\">IT for SMEs</a> / Digitalization"
+msgstr ""
+"<a href=\"%(u_home)s\">Home</a> / <a href=\"%(u_it_fuer_kmu)s\">IT for SMEs</"
+"a> / Digitalization"
 
 #: web/templates/v3/digitalisierung.html:22
 msgid ""
@@ -4052,7 +4069,10 @@ msgid ""
 "Artikel, Belege und Historie stecken im alten System – und sollen "
 "vollständig und korrekt im neuen ankommen. Genau das ist unsere "
 "Kernkompetenz."
-msgstr "The trickiest moment of any digitalization is the move: customer data, products, receipts and history sit in the old system – and need to arrive complete and correct in the new one. That is exactly our core expertise."
+msgstr ""
+"The trickiest moment of any digitalization is the move: customer data, "
+"products, receipts and history sit in the old system – and need to arrive "
+"complete and correct in the new one. That is exactly our core expertise."
 
 #: web/templates/v3/digitalisierung.html:25
 msgid "6 Stapel, ein Umzug"
@@ -4099,7 +4119,9 @@ msgstr "Data migration when switching systems"
 msgid ""
 "Wir holen Ihre Daten aus dem Altsystem, bereinigen sie und bringen sie "
 "strukturiert ins neue – nachvollziehbar und geprüft."
-msgstr "We pull your data from the old system, clean it up and bring it into the new one in a structured way – traceable and verified."
+msgstr ""
+"We pull your data from the old system, clean it up and bring it into the new "
+"one in a structured way – traceable and verified."
 
 #: web/templates/v3/digitalisierung.html:53
 msgid "Automatisierung wiederkehrender Abläufe"
@@ -4113,7 +4135,9 @@ msgstr "Custom software development"
 msgid ""
 "Wo Standardsoftware aufhört, bauen wir das fehlende Stück: massgeschneiderte "
 "Anwendungen, Schnittstellen und Erweiterungen."
-msgstr "Where standard software ends, we build the missing piece: tailor-made applications, interfaces and extensions."
+msgstr ""
+"Where standard software ends, we build the missing piece: tailor-made "
+"applications, interfaces and extensions."
 
 #: web/templates/v3/digitalisierung.html:55
 msgid "IT-Support und Betrieb"
@@ -4123,7 +4147,9 @@ msgstr "IT support and operations"
 msgid ""
 "Wir betreuen bestehende Anwendungen und halten sie am Laufen – zuverlässig "
 "und erreichbar."
-msgstr "We look after existing applications and keep them running – reliably and within reach."
+msgstr ""
+"We look after existing applications and keep them running – reliably and "
+"within reach."
 
 #: web/templates/v3/digitalisierung.html:62
 msgid ""
@@ -4131,7 +4157,11 @@ msgid ""
 "Abläufe an und zeigen Ihnen, wo Digitalisierung wirklich etwas bringt – und "
 "wo nicht. Sie erhalten einen konkreten Vorschlag mit Festpreisofferte. Erst "
 "dann entscheiden Sie."
-msgstr "It starts with the digitalization check: we look at your current processes and show you where digitalization really pays off – and where it does not. You receive a concrete proposal with a fixed-price quote. Only then do you decide."
+msgstr ""
+"It starts with the digitalization check: we look at your current processes "
+"and show you where digitalization really pays off – and where it does not. "
+"You receive a concrete proposal with a fixed-price quote. Only then do you "
+"decide."
 
 #: web/templates/v3/digitalisierung.html:64
 #, python-format
@@ -4140,7 +4170,10 @@ msgid ""
 "Softwareentwicklung</a><a class=\"link\" "
 "href=\"%(u_data_analytics)s\">Zahlen &amp; Auswertungen: Daten &amp; "
 "Analyse</a>"
-msgstr "<a class=\"link\" href=\"%(u_softwareentwicklung)s\">Build your own idea: software development</a><a class=\"link\" href=\"%(u_data_analytics)s\">Figures &amp; reports: data &amp; analytics</a>"
+msgstr ""
+"<a class=\"link\" href=\"%(u_softwareentwicklung)s\">Build your own idea: "
+"software development</a><a class=\"link\" "
+"href=\"%(u_data_analytics)s\">Figures &amp; reports: data &amp; analytics</a>"
 
 #: web/templates/v3/digitalisierung.html:69
 msgid "Welche Daten sollen mit umziehen?"
@@ -4163,14 +4196,19 @@ msgid ""
 "Datalization bringt Ruhe in die IT von KMU: Geschäftssoftware, "
 "Automatisierung und saubere Daten aus einer Hand. Für Betriebe ohne eigene "
 "IT-Abteilung, in der Region Zofingen und darüber hinaus."
-msgstr "Datalization brings calm to the IT of SMEs: business software, automation and clean data from a single source. For businesses without their own IT department, in the Zofingen region and beyond."
+msgstr ""
+"Datalization brings calm to the IT of SMEs: business software, automation "
+"and clean data from a single source. For businesses without their own IT "
+"department, in the Zofingen region and beyond."
 
 #: web/templates/v3/home.html:29
 #, python-format
 msgid ""
 "<a class=\"btn\" href=\"%(u_booking)s\">Kostenloses Erstgespräch</a> <span "
 "class=\"partner\">Odoo Learning-Partner</span>"
-msgstr "<a class=\"btn\" href=\"%(u_booking)s\">Book a free call</a> <span class=\"partner\">Odoo Learning Partner</span>"
+msgstr ""
+"<a class=\"btn\" href=\"%(u_booking)s\">Book a free call</a> <span "
+"class=\"partner\">Odoo Learning Partner</span>"
 
 #: web/templates/v3/home.html:35
 msgid "Scrollen Sie. Wir räumen auf."
@@ -4193,7 +4231,9 @@ msgstr "<span>Five remote controls.</span> <span>One would do.</span>"
 msgid ""
 "So sieht es in vielen Betrieben aus, nur mit Programmen statt "
 "Fernbedienungen. Einfach heisst für uns: weglassen, was niemand braucht."
-msgstr "That is how many businesses look – only with programs instead of remote controls. For us, simple means leaving out what nobody needs."
+msgstr ""
+"That is how many businesses look – only with programs instead of remote "
+"controls. For us, simple means leaving out what nobody needs."
 
 #: web/templates/v3/home.html:45
 msgid "5 Fernbedienungen, 1 Fernseher"
@@ -4227,37 +4267,49 @@ msgstr "One. With a single button."
 msgid ""
 "Kurzfilm: Fünf Fernbedienungen rutschen nacheinander vom Tisch. Übrig bleibt "
 "eine einzige mit einer Taste."
-msgstr "Short film: five remote controls slide off the table one by one. What remains is a single one with one button."
+msgstr ""
+"Short film: five remote controls slide off the table one by one. What "
+"remains is a single one with one button."
 
 #: web/templates/v3/home.html:65
 msgid ""
 "<span class=\"old\">Offerte_final_v3.xlsx</span><span "
 "class=\"new\">Offerten</span>"
-msgstr "<span class=\"old\">Quote_final_v3.xlsx</span><span class=\"new\">Quotes</span>"
+msgstr ""
+"<span class=\"old\">Quote_final_v3.xlsx</span><span class=\"new\">Quotes</"
+"span>"
 
 #: web/templates/v3/home.html:66
 msgid ""
 "<span class=\"old\">Rechnungen NEU (2).doc</span><span "
 "class=\"new\">Rechnungen</span>"
-msgstr "<span class=\"old\">Invoices NEW (2).doc</span><span class=\"new\">Invoices</span>"
+msgstr ""
+"<span class=\"old\">Invoices NEW (2).doc</span><span class=\"new\">Invoices</"
+"span>"
 
 #: web/templates/v3/home.html:67
 msgid ""
 "<span class=\"old\">Lagerliste_Kopie.xlsx</span><span class=\"new\">Lager</"
 "span>"
-msgstr "<span class=\"old\">Stocklist_copy.xlsx</span><span class=\"new\">Inventory</span>"
+msgstr ""
+"<span class=\"old\">Stocklist_copy.xlsx</span><span class=\"new\">Inventory</"
+"span>"
 
 #: web/templates/v3/home.html:68
 msgid ""
 "<span class=\"old\">Projekte_alt_2.mpp</span><span class=\"new\">Projekte</"
 "span>"
-msgstr "<span class=\"old\">Projects_old_2.mpp</span><span class=\"new\">Projects</span>"
+msgstr ""
+"<span class=\"old\">Projects_old_2.mpp</span><span class=\"new\">Projects</"
+"span>"
 
 #: web/templates/v3/home.html:69
 msgid ""
 "<span class=\"old\">Buha_2024_definitiv.xls</span><span "
 "class=\"new\">Buchhaltung</span>"
-msgstr "<span class=\"old\">Accounts_2024_FINAL.xls</span><span class=\"new\">Accounting</span>"
+msgstr ""
+"<span class=\"old\">Accounts_2024_FINAL.xls</span><span "
+"class=\"new\">Accounting</span>"
 
 #: web/templates/v3/home.html:70
 msgid "Ein System."
@@ -4268,7 +4320,10 @@ msgid ""
 "Von der Geschäftssoftware über eigene Anwendungen bis zum IT-Betrieb: "
 "Datalization deckt ab, was ein Betrieb für seine Digitalisierung braucht – "
 "und verbindet es zu einem Ganzen."
-msgstr "From business software and custom applications to IT operations: Datalization covers what a business needs for its digitalization – and ties it together into one whole."
+msgstr ""
+"From business software and custom applications to IT operations: "
+"Datalization covers what a business needs for its digitalization – and ties "
+"it together into one whole."
 
 #: web/templates/v3/home.html:86
 msgid "Odoo &amp; Geschäftssoftware"
@@ -4276,7 +4331,8 @@ msgstr "Odoo &amp; business software"
 
 #: web/templates/v3/home.html:88
 msgid "Räumt vom Tisch: Rechenstreifen, Belegstapel und Stempel."
-msgstr "Clears off the desk: adding-machine rolls, piles of receipts and stamps."
+msgstr ""
+"Clears off the desk: adding-machine rolls, piles of receipts and stamps."
 
 #: web/templates/v3/home.html:92
 msgid "Digitalisierung &amp; Datenübernahme"
@@ -4304,7 +4360,8 @@ msgstr "Data &amp; Analytics"
 
 #: web/templates/v3/home.html:106
 msgid "Räumt vom Tisch: ausgedruckte Tabellen, Leuchtstift und Lupe."
-msgstr "Clears off the desk: printed spreadsheets, highlighter and magnifying glass."
+msgstr ""
+"Clears off the desk: printed spreadsheets, highlighter and magnifying glass."
 
 #: web/templates/v3/home.html:107
 msgid "Mehr zu Daten &amp; Analyse"
@@ -4312,7 +4369,8 @@ msgstr "More on data &amp; analytics"
 
 #: web/templates/v3/home.html:112
 msgid "Räumt vom Tisch: vollgekritzelte Agenda und Visitenkarten-Sammlung."
-msgstr "Clears off the desk: a scribbled-over diary and a pile of business cards."
+msgstr ""
+"Clears off the desk: a scribbled-over diary and a pile of business cards."
 
 #: web/templates/v3/home.html:113 web/templates/v3/it_fuer_kmu.html:56
 msgid "Mehr zur IT-Projektleitung"
@@ -4341,7 +4399,8 @@ msgstr "Monekey, the document portal by Datalization"
 #: web/templates/v3/home.html:129
 msgid ""
 "Dokumente teilen, ohne <span style=\"white-space:nowrap\">E-Mail-Chaos</span>"
-msgstr "Share documents without <span style=\"white-space:nowrap\">email chaos</span>"
+msgstr ""
+"Share documents without <span style=\"white-space:nowrap\">email chaos</span>"
 
 #: web/templates/v3/home.html:135 web/templates/v3/monekey.html:74
 msgid "<b>Kundenportal</b><span>Muster AG</span>"
@@ -4421,7 +4480,9 @@ msgid ""
 "Sie wissen vorher, was es kostet. Jedes Projekt startet mit einer Pauschale "
 "und einem klar umrissenen Umfang. Mehraufwand gibt es nur, wenn Sie ihm "
 "vorher zustimmen."
-msgstr "You know the cost in advance. Every project starts with a fixed fee and a clearly defined scope. Extra work only happens if you agree to it beforehand."
+msgstr ""
+"You know the cost in advance. Every project starts with a fixed fee and a "
+"clearly defined scope. Extra work only happens if you agree to it beforehand."
 
 #: web/templates/v3/home.html:180
 msgid "Erstgespräch (kostenlos)"
@@ -4431,7 +4492,9 @@ msgstr "First call (free)"
 msgid ""
 "Wir hören zuerst zu: 30 Minuten, kostenlos und ohne Verkaufsgespräch. Danach "
 "wissen Sie, ob wir zueinander passen."
-msgstr "We listen first: 30 minutes, free and without a sales pitch. Afterwards you know whether we are a good fit."
+msgstr ""
+"We listen first: 30 minutes, free and without a sales pitch. Afterwards you "
+"know whether we are a good fit."
 
 #: web/templates/v3/home.html:181
 msgid "Digitalisierungs-Check"
@@ -4441,7 +4504,9 @@ msgstr "Digitalization check"
 msgid ""
 "Wir analysieren Ihre heutigen Abläufe und zeigen konkret, was sich lohnt – "
 "inklusive Festpreisofferte."
-msgstr "We analyse your current processes and show concretely what is worthwhile – including a fixed-price quote."
+msgstr ""
+"We analyse your current processes and show concretely what is worthwhile – "
+"including a fixed-price quote."
 
 #: web/templates/v3/home.html:182 web/templates/v3/it_projektleitung.html:35
 msgid "Umsetzung"
@@ -4455,37 +4520,56 @@ msgstr "Ongoing support"
 msgid ""
 "Nach dem Go-Live lassen wir Sie nicht allein: Support, Updates und "
 "Weiterentwicklung gehören dazu."
-msgstr "After go-live we do not leave you on your own: support, updates and further development are part of it."
+msgstr ""
+"After go-live we do not leave you on your own: support, updates and further "
+"development are part of it."
 
 #: web/templates/v3/home.html:193
-msgid "Ich bin da, auch nächstes Jahr."
-msgstr "I am here, next year too."
+msgid "Loyalität ist sehr teuer. Nicht jeder kann es sich leisten."
+msgstr "Loyalty is very expensive. Not everyone can afford it."
 
 #: web/templates/v3/home.html:193
 msgid ""
-"Wer mit Datalization arbeitet, hat auch in einem Jahr noch dieselbe "
-"Ansprechperson – die das System kennt, weil sie es gebaut hat."
-msgstr "Whoever works with Datalization still has the same contact person a year later – one who knows the system because they built it."
+"Wir verlieren unser Ziel nicht aus den Augen, auch wenn ein anderer Weg "
+"bequemer wäre. Zu unseren Entscheidungen stehen wir – und was wir zusagen, "
+"gilt."
+msgstr ""
+"We keep our goal in sight, even when another path would be more comfortable. "
+"We stand by our decisions – and what we promise holds."
 
 #: web/templates/v3/home.html:194
-msgid "Neugier statt Besserwisserei."
-msgstr "Curiosity over know-it-all."
+msgid "Lernen, ohne zu denken, ist eitel; denken, ohne zu lernen, gefährlich."
+msgstr ""
+"Learning without thought is labour lost; thought without learning is "
+"perilous."
+
+#: web/templates/v3/home.html:194 web/templates/v3/ueber_datalization.html:69
+msgid "Konfuzius"
+msgstr "Confucius"
 
 #: web/templates/v3/home.html:194
 msgid ""
 "Zuerst verstehen, wie Sie wirklich arbeiten – dann bauen. Ihr Team wird so "
 "eingearbeitet, dass Sie am Ende selbständig sind, nicht abhängig."
-msgstr "First understand how you really work – then build. Your team is trained so that you end up independent, not dependent."
+msgstr ""
+"First understand how you really work – then build. Your team is trained so "
+"that you end up independent, not dependent."
 
 #: web/templates/v3/home.html:195
-msgid "Ruhe nach dem Chaos."
-msgstr "Calm after the chaos."
+msgid "Wir können den Wind nicht ändern, aber die Segel anders setzen."
+msgstr "We cannot change the wind, but we can adjust the sails."
+
+#: web/templates/v3/home.html:195 web/templates/v3/ueber_datalization.html:75
+msgid "Aristoteles"
+msgstr "Aristotle"
 
 #: web/templates/v3/home.html:195
 msgid ""
 "Gute Digitalisierung macht den Alltag leichter, nicht komplizierter. Das "
 "Ziel ist Ruhe – nicht noch ein Tool mehr."
-msgstr "Good digitalization makes everyday work easier, not more complicated. The goal is calm – not yet another tool."
+msgstr ""
+"Good digitalization makes everyday work easier, not more complicated. The "
+"goal is calm – not yet another tool."
 
 #: web/templates/v3/home.html:201
 msgid "Lernen wir uns kennen"
@@ -4495,7 +4579,9 @@ msgstr "Let us get to know each other"
 msgid ""
 "30 Minuten, kostenlos, unverbindlich – danach wissen Sie, ob wir zueinander "
 "passen. Wir hören zuerst zu, ganz ohne Verkaufsgespräch."
-msgstr "30 minutes, free, no obligation – afterwards you know whether we are a good fit. We listen first, with no sales pitch at all."
+msgstr ""
+"30 minutes, free, no obligation – afterwards you know whether we are a good "
+"fit. We listen first, with no sales pitch at all."
 
 #: web/templates/v3/home.html:204
 #, python-format
@@ -4503,7 +4589,10 @@ msgid ""
 "<a class=\"btn\" href=\"%(u_booking)s\">Termin wählen</a> <a class=\"btn btn-"
 "ghost\" href=\"https://www.odoo.com/r/aff-datalization\" target=\"_blank\" "
 "rel=\"sponsored noopener\">Odoo testen</a>"
-msgstr "<a class=\"btn\" href=\"%(u_booking)s\">Choose a time</a> <a class=\"btn btn-ghost\" href=\"https://www.odoo.com/r/aff-datalization\" target=\"_blank\" rel=\"sponsored noopener\">Try Odoo</a>"
+msgstr ""
+"<a class=\"btn\" href=\"%(u_booking)s\">Choose a time</a> <a class=\"btn btn-"
+"ghost\" href=\"https://www.odoo.com/r/aff-datalization\" target=\"_blank\" "
+"rel=\"sponsored noopener\">Try Odoo</a>"
 
 #: web/templates/v3/home.html:212
 msgid "Wo ein Problem ist, da ist auch eine Lösung."
@@ -4524,7 +4613,11 @@ msgid ""
 "digitalisieren Ihre Abläufe, bauen, was fehlt, und führen Ihre IT-Projekte "
 "bis zum Ziel. Bei uns sprechen Sie immer mit der Person, die auch die Arbeit "
 "macht."
-msgstr "You do not need your own IT department to work digitally and efficiently. We digitalize your processes, build what is missing and lead your IT projects to the finish. With us, you always talk to the person who actually does the work."
+msgstr ""
+"You do not need your own IT department to work digitally and efficiently. We "
+"digitalize your processes, build what is missing and lead your IT projects "
+"to the finish. With us, you always talk to the person who actually does the "
+"work."
 
 #: web/templates/v3/it_fuer_kmu.html:24 web/templates/v3/it_fuer_kmu.html:68
 #: web/templates/v3/it_projektleitung.html:23
@@ -4591,25 +4684,33 @@ msgstr "Digitalization"
 msgid ""
 "Ihre Daten sauber aus den alten Systemen holen und Wiederkehrendes "
 "automatisieren, ohne Datenverlust."
-msgstr "Get your data cleanly out of the old systems and automate recurring work, without data loss."
+msgstr ""
+"Get your data cleanly out of the old systems and automate recurring work, "
+"without data loss."
 
 #: web/templates/v3/it_fuer_kmu.html:52
 msgid ""
 "Kundenportale, interne Tools und Schnittstellen dort, wo Standardsoftware "
 "aufhört."
-msgstr "Customer portals, internal tools and interfaces where standard software stops."
+msgstr ""
+"Customer portals, internal tools and interfaces where standard software "
+"stops."
 
 #: web/templates/v3/it_fuer_kmu.html:56
 msgid ""
 "Ihr Projekt sauber geführt: Anforderungen, Anbieterwahl, Koordination bis "
 "zum Go-live. Das gilt auch, wenn wir es nicht selbst bauen."
-msgstr "Your project properly managed: requirements, vendor selection, coordination through to go-live. Even when we do not build it ourselves."
+msgstr ""
+"Your project properly managed: requirements, vendor selection, coordination "
+"through to go-live. Even when we do not build it ourselves."
 
 #: web/templates/v3/it_fuer_kmu.html:60
 msgid ""
 "Lizenzen, Microsoft-365-Betrieb und Mail-Umstellungen – ein Ansprechpartner "
 "für Ihre IT im Alltag."
-msgstr "Licences, Microsoft 365 operations and email migrations – one contact person for your everyday IT."
+msgstr ""
+"Licences, Microsoft 365 operations and email migrations – one contact person "
+"for your everyday IT."
 
 #: web/templates/v3/it_fuer_kmu.html:60
 msgid "Mehr zu IT-Support &amp; Microsoft 365"
@@ -4623,14 +4724,17 @@ msgstr "What does your business really need?"
 msgid ""
 "Das finden wir im kostenlosen Erstgespräch heraus – ehrlich und "
 "unverbindlich."
-msgstr "We find that out in the free first call – honestly and with no obligation."
+msgstr ""
+"We find that out in the free first call – honestly and with no obligation."
 
 #: web/templates/v3/it_projektleitung.html:19
 #, python-format
 msgid ""
 "<a href=\"%(u_home)s\">Startseite</a> / <a href=\"%(u_it_fuer_kmu)s\">IT für "
 "KMU</a> / IT-Projektleitung"
-msgstr "<a href=\"%(u_home)s\">Home</a> / <a href=\"%(u_it_fuer_kmu)s\">IT for SMEs</a> / IT project management"
+msgstr ""
+"<a href=\"%(u_home)s\">Home</a> / <a href=\"%(u_it_fuer_kmu)s\">IT for SMEs</"
+"a> / IT project management"
 
 #: web/templates/v3/it_projektleitung.html:20
 msgid "Ihr IT-Projekt&nbsp;– sauber geführt bis zum Ziel."
@@ -4643,7 +4747,12 @@ msgid ""
 "behält. Genau diese Rolle übernehmen wir – von den Anforderungen über die "
 "Anbieterwahl bis zum Go-live. Das gilt auch dann, wenn die Umsetzung jemand "
 "anderes macht."
-msgstr "An IT project rarely fails because of the technology, but because of coordination: unclear requirements, too many people involved, nobody keeping the overview. That is exactly the role we take on – from requirements and vendor selection through to go-live. Even when someone else does the implementation."
+msgstr ""
+"An IT project rarely fails because of the technology, but because of "
+"coordination: unclear requirements, too many people involved, nobody keeping "
+"the overview. That is exactly the role we take on – from requirements and "
+"vendor selection through to go-live. Even when someone else does the "
+"implementation."
 
 #: web/templates/v3/it_projektleitung.html:25
 msgid "6 Aufgaben, kein Plan"
@@ -4699,7 +4808,9 @@ msgstr "Requirements &amp; goals"
 msgid ""
 "Was soll das Projekt am Ende können? Wir übersetzen Ihre Bedürfnisse in "
 "klare, umsetzbare Anforderungen – bevor Geld ausgegeben wird."
-msgstr "What should the project be able to do in the end? We translate your needs into clear, actionable requirements – before any money is spent."
+msgstr ""
+"What should the project be able to do in the end? We translate your needs "
+"into clear, actionable requirements – before any money is spent."
 
 #: web/templates/v3/it_projektleitung.html:49
 msgid "Anbieter &amp; Lösung wählen"
@@ -4709,7 +4820,9 @@ msgstr "Choosing vendor &amp; solution"
 msgid ""
 "Offerten einholen, vergleichen und den passenden Partner oder die passende "
 "Software auswählen – neutral und in Ihrem Interesse."
-msgstr "Gather quotes, compare them and choose the right partner or software – neutrally and in your interest."
+msgstr ""
+"Gather quotes, compare them and choose the right partner or software – "
+"neutrally and in your interest."
 
 #: web/templates/v3/it_projektleitung.html:50
 msgid "Koordination &amp; Steuerung"
@@ -4719,7 +4832,9 @@ msgstr "Coordination &amp; control"
 msgid ""
 "Termine, Schnittstellen und alle Beteiligten an einem Strang: Wir halten das "
 "Projekt zusammen und Sie auf dem Laufenden."
-msgstr "Deadlines, interfaces and everyone involved pulling in the same direction: we hold the project together and keep you up to date."
+msgstr ""
+"Deadlines, interfaces and everyone involved pulling in the same direction: "
+"we hold the project together and keep you up to date."
 
 #: web/templates/v3/it_projektleitung.html:51
 msgid "Qualität &amp; Go-live"
@@ -4729,7 +4844,9 @@ msgstr "Quality &amp; go-live"
 msgid ""
 "Tests, Abnahme und ein sauberer Produktivstart – inklusive Übergabe in den "
 "Betrieb und Dokumentation."
-msgstr "Testing, acceptance and a clean production launch – including handover to operations and documentation."
+msgstr ""
+"Testing, acceptance and a clean production launch – including handover to "
+"operations and documentation."
 
 #: web/templates/v3/it_projektleitung.html:58
 msgid "Erstgespräch"
@@ -4773,14 +4890,20 @@ msgid ""
 "Netzwerk, bestimmte Fachsoftware –, holen wir sie aus unserem Netzwerk und "
 "koordinieren sie. Für Sie bleibt es einfach: Sie haben eine Ansprechperson, "
 "die den Überblick behält und geradesteht."
-msgstr "We do not build everything ourselves. Where specialists are needed – hardware, networks, particular industry software – we bring them in from our network and coordinate them. For you it stays simple: you have one contact person who keeps the overview and takes responsibility."
+msgstr ""
+"We do not build everything ourselves. Where specialists are needed – "
+"hardware, networks, particular industry software – we bring them in from our "
+"network and coordinate them. For you it stays simple: you have one contact "
+"person who keeps the overview and takes responsibility."
 
 #: web/templates/v3/it_projektleitung.html:69
 #, python-format
 msgid ""
 "<a class=\"link\" href=\"%(u_digitalisierung)s\">Digitalisierung</a><a "
 "class=\"link\" href=\"%(u_it_support)s\">IT-Support &amp; Microsoft 365</a>"
-msgstr "<a class=\"link\" href=\"%(u_digitalisierung)s\">Digitalization</a><a class=\"link\" href=\"%(u_it_support)s\">IT support &amp; Microsoft 365</a>"
+msgstr ""
+"<a class=\"link\" href=\"%(u_digitalisierung)s\">Digitalization</a><a "
+"class=\"link\" href=\"%(u_it_support)s\">IT support &amp; Microsoft 365</a>"
 
 #: web/templates/v3/it_projektleitung.html:74
 msgid "Wo steht Ihr Projekt, wo hakt es?"
@@ -4790,14 +4913,18 @@ msgstr "Where does your project stand, where is it stuck?"
 msgid ""
 "Rolle, Umfang und Aufwand halten wir vorab schriftlich fest – Sie wissen "
 "jederzeit, woran Sie sind."
-msgstr "We put role, scope and effort in writing beforehand – you always know where you stand."
+msgstr ""
+"We put role, scope and effort in writing beforehand – you always know where "
+"you stand."
 
 #: web/templates/v3/it_support_m365.html:19
 #, python-format
 msgid ""
 "<a href=\"%(u_home)s\">Startseite</a> / <a href=\"%(u_it_fuer_kmu)s\">IT für "
 "KMU</a> / IT-Support &amp; Microsoft 365"
-msgstr "<a href=\"%(u_home)s\">Home</a> / <a href=\"%(u_it_fuer_kmu)s\">IT for SMEs</a> / IT support &amp; Microsoft 365"
+msgstr ""
+"<a href=\"%(u_home)s\">Home</a> / <a href=\"%(u_it_fuer_kmu)s\">IT for SMEs</"
+"a> / IT support &amp; Microsoft 365"
 
 #: web/templates/v3/it_support_m365.html:20
 msgid "IT-Support &amp; Microsoft 365&nbsp;– Ihre IT läuft, Sie arbeiten."
@@ -4809,7 +4936,11 @@ msgid ""
 "Nebenbei erledigt, kostet das ein KMU Nerven und Zeit. Wir übernehmen Ihren "
 "Microsoft-365-Betrieb und den IT-Support – von der richtigen Lizenz bis zur "
 "sicheren E-Mail – als ein Ansprechpartner, der erreichbar bleibt."
-msgstr "Managing licences, migrating email, reaching someone when things go wrong: done on the side, it costs an SME nerves and time. We take over your Microsoft 365 operations and IT support – from the right licence to secure email – as one contact person who stays reachable."
+msgstr ""
+"Managing licences, migrating email, reaching someone when things go wrong: "
+"done on the side, it costs an SME nerves and time. We take over your "
+"Microsoft 365 operations and IT support – from the right licence to secure "
+"email – as one contact person who stays reachable."
 
 #: web/templates/v3/it_support_m365.html:25
 msgid "5 Meldungen vor dem ersten Kaffee"
@@ -4843,7 +4974,9 @@ msgstr "<b>Update failed</b><span>3rd attempt</span>"
 #: web/templates/v3/it_support_m365.html:35
 msgid ""
 "<b>Neue Mitarbeiterin am Montag</b><span>Konto und Laptop fehlen noch</span>"
-msgstr "<b>New colleague starting Monday</b><span>Account and laptop still missing</span>"
+msgstr ""
+"<b>New colleague starting Monday</b><span>Account and laptop still missing</"
+"span>"
 
 #: web/templates/v3/it_support_m365.html:36
 msgid "<b>Drucker</b><span>ist offline</span>"
@@ -4861,7 +4994,9 @@ msgstr "Microsoft 365 &amp; licences"
 msgid ""
 "Die richtigen Lizenzen beschaffen und verwalten – fair dimensioniert über "
 "den Distributor ALSO, ohne für Funktionen zu zahlen, die Sie nicht nutzen."
-msgstr "Procuring and managing the right licences – fairly sized through the distributor ALSO, without paying for features you do not use."
+msgstr ""
+"Procuring and managing the right licences – fairly sized through the "
+"distributor ALSO, without paying for features you do not use."
 
 #: web/templates/v3/it_support_m365.html:48
 msgid "E-Mail &amp; Umstellungen"
@@ -4871,7 +5006,9 @@ msgstr "Email &amp; migrations"
 msgid ""
 "Umzug auf Microsoft 365, eigene Domain, saubere Postfächer – eine Umstellung "
 "ohne verlorene E-Mails und ohne Ausfall."
-msgstr "Moving to Microsoft 365, your own domain, tidy mailboxes – a migration without lost emails and without downtime."
+msgstr ""
+"Moving to Microsoft 365, your own domain, tidy mailboxes – a migration "
+"without lost emails and without downtime."
 
 #: web/templates/v3/it_support_m365.html:49
 msgid "Laufender Support"
@@ -4881,7 +5018,9 @@ msgstr "Ongoing support"
 msgid ""
 "Ein fester Ansprechpartner für den IT-Alltag: Wenn etwas klemmt, erreichen "
 "Sie eine Person, die hilft – keine anonyme Hotline."
-msgstr "A dedicated contact for everyday IT: when something gets stuck, you reach a person who helps – not an anonymous hotline."
+msgstr ""
+"A dedicated contact for everyday IT: when something gets stuck, you reach a "
+"person who helps – not an anonymous hotline."
 
 #: web/templates/v3/it_support_m365.html:50
 msgid "Geräte &amp; Einrichtung"
@@ -4891,7 +5030,9 @@ msgstr "Devices &amp; setup"
 msgid ""
 "Neue Mitarbeitende, neue Geräte: Einrichtung, Zugänge und ein solider "
 "Grundschutz, damit alles vom ersten Tag an läuft."
-msgstr "New staff, new devices: setup, access and solid basic protection, so everything works from day one."
+msgstr ""
+"New staff, new devices: setup, access and solid basic protection, so "
+"everything works from day one."
 
 #: web/templates/v3/it_support_m365.html:56
 msgid "Alles aus einer Hand"
@@ -4903,14 +5044,20 @@ msgid ""
 "der auch Ihre Abläufe und Software kennt. So passt Ihre IT zusammen, statt "
 "aus Einzelteilen verschiedener Anbieter zu bestehen. Und wenn ein Projekt "
 "grösser wird, führen wir es für Sie."
-msgstr "You get licences, operations and support from a single source – from someone who also knows your processes and software. So your IT fits together instead of being made of separate parts from different vendors. And when a project gets bigger, we lead it for you."
+msgstr ""
+"You get licences, operations and support from a single source – from someone "
+"who also knows your processes and software. So your IT fits together instead "
+"of being made of separate parts from different vendors. And when a project "
+"gets bigger, we lead it for you."
 
 #: web/templates/v3/it_support_m365.html:59
 #, python-format
 msgid ""
 "<a class=\"link\" href=\"%(u_it_projektleitung)s\">IT-Projektleitung</a><a "
 "class=\"link\" href=\"%(u_digitalisierung)s\">Digitalisierung</a>"
-msgstr "<a class=\"link\" href=\"%(u_it_projektleitung)s\">IT project management</a><a class=\"link\" href=\"%(u_digitalisierung)s\">Digitalization</a>"
+msgstr ""
+"<a class=\"link\" href=\"%(u_it_projektleitung)s\">IT project management</"
+"a><a class=\"link\" href=\"%(u_digitalisierung)s\">Digitalization</a>"
 
 #: web/templates/v3/it_support_m365.html:64
 msgid "Was braucht Ihre IT im Alltag?"
@@ -4920,7 +5067,9 @@ msgstr "What does your IT need day to day?"
 msgid ""
 "Was Ihr Betrieb an Support und Microsoft 365 braucht, klären wir im "
 "kostenlosen Erstgespräch – ohne Verpflichtung."
-msgstr "What your business needs in support and Microsoft 365, we clarify in the free first call – with no obligation."
+msgstr ""
+"What your business needs in support and Microsoft 365, we clarify in the "
+"free first call – with no obligation."
 
 #: web/templates/v3/monekey.html:16
 #, python-format
@@ -4931,7 +5080,9 @@ msgstr "<a href=\"%(u_home)s\">Home</a> / Monekey"
 msgid ""
 "Dokumente teilen, ohne <span style=\"white-space:nowrap\">E-Mail-Chaos.</"
 "span>"
-msgstr "Share documents without <span style=\"white-space:nowrap\">email chaos.</span>"
+msgstr ""
+"Share documents without <span style=\"white-space:nowrap\">email chaos.</"
+"span>"
 
 #: web/templates/v3/monekey.html:20 web/templates/v3/monekey.html:106
 #, python-format
@@ -4955,7 +5106,10 @@ msgid ""
 "<span class=\"pre\">RE:</span><span class=\"pre\">AW:</span><span "
 "class=\"pre\">WG:</span><span class=\"pre\">AW:</span><span class=\"pre\">RE:"
 "</span><b>Unterlagen</b>"
-msgstr "<span class=\"pre\">RE:</span><span class=\"pre\">RE:</span><span class=\"pre\">FW:</span><span class=\"pre\">RE:</span><span class=\"pre\">RE:</span><b>Documents</b>"
+msgstr ""
+"<span class=\"pre\">RE:</span><span class=\"pre\">RE:</span><span "
+"class=\"pre\">FW:</span><span class=\"pre\">RE:</span><span class=\"pre\">RE:"
+"</span><b>Documents</b>"
 
 #: web/templates/v3/monekey.html:30
 msgid "<b>Unterlagen</b><span>im Portal, aktuell</span>"
@@ -4964,16 +5118,21 @@ msgstr "<b>Documents</b><span>in the portal, up to date</span>"
 #: web/templates/v3/monekey.html:42
 msgid ""
 "<span>Dokumente verteilt über E-Mail, Netzlaufwerk und Cloud-Ordner.</span>"
-msgstr "<span>Documents scattered across email, network drives and cloud folders.</span>"
+msgstr ""
+"<span>Documents scattered across email, network drives and cloud folders.</"
+"span>"
 
 #: web/templates/v3/monekey.html:43
 msgid ""
 "<span>Endlose Mail-Ketten mit Anhängen – unklar, welche Version gilt.</span>"
-msgstr "<span>Endless email chains with attachments – unclear which version is current.</span>"
+msgstr ""
+"<span>Endless email chains with attachments – unclear which version is "
+"current.</span>"
 
 #: web/templates/v3/monekey.html:44
 msgid "<span>Kunden fragen dieselben Unterlagen immer wieder an.</span>"
-msgstr "<span>Clients keep asking for the same documents again and again.</span>"
+msgstr ""
+"<span>Clients keep asking for the same documents again and again.</span>"
 
 #: web/templates/v3/monekey.html:45
 msgid "<span>Sensible Daten gehen ungeschützt per Mail hin und her.</span>"
@@ -4983,19 +5142,25 @@ msgstr "<span>Sensitive data goes back and forth unprotected by email.</span>"
 msgid ""
 "<b>Selbstbedienung</b><span>Ihre Kunden finden und laden ihre Unterlagen "
 "selbst – rund um die Uhr, am richtigen Ort.</span>"
-msgstr "<b>Self-service</b><span>Your clients find and upload their documents themselves – around the clock, in the right place.</span>"
+msgstr ""
+"<b>Self-service</b><span>Your clients find and upload their documents "
+"themselves – around the clock, in the right place.</span>"
 
 #: web/templates/v3/monekey.html:68
 msgid ""
 "<b>Sichere Freigabe</b><span>Sie geben gezielt frei, verschlüsselt und "
 "rollenbasiert – statt Anhänge zu verschicken.</span>"
-msgstr "<b>Secure sharing</b><span>You share selectively, encrypted and role-based – instead of sending attachments.</span>"
+msgstr ""
+"<b>Secure sharing</b><span>You share selectively, encrypted and role-based – "
+"instead of sending attachments.</span>"
 
 #: web/templates/v3/monekey.html:69
 msgid ""
 "<b>Nachvollziehbar</b><span>Versionen und Zugriffsprotokoll zeigen, wer wann "
 "worauf zugegriffen hat.</span>"
-msgstr "<b>Traceable</b><span>Versions and an access log show who accessed what and when.</span>"
+msgstr ""
+"<b>Traceable</b><span>Versions and an access log show who accessed what and "
+"when.</span>"
 
 #: web/templates/v3/monekey.html:95
 msgid "Bewusst schlank&nbsp;– und eine Schweizer Lösung"
@@ -5009,7 +5174,9 @@ msgstr "Take a relaxed look at Monekey"
 msgid ""
 "In einer kurzen Demo zeigen wir Ihnen das Portal. Vor jedem Projekt erhalten "
 "Sie eine Festpreisofferte, damit Sie wissen, woran Sie sind."
-msgstr "In a short demo we show you the portal. Before every project you receive a fixed-price quote, so you know where you stand."
+msgstr ""
+"In a short demo we show you the portal. Before every project you receive a "
+"fixed-price quote, so you know where you stand."
 
 #: web/templates/v3/odoo.html:19
 msgid ""
@@ -5040,7 +5207,9 @@ msgstr "Tell us how your business works today"
 msgid ""
 "<a href=\"%(u_home)s\">Startseite</a> / <a href=\"%(u_it_fuer_kmu)s\">IT für "
 "KMU</a> / Softwareentwicklung"
-msgstr "<a href=\"%(u_home)s\">Home</a> / <a href=\"%(u_it_fuer_kmu)s\">IT for SMEs</a> / Software development"
+msgstr ""
+"<a href=\"%(u_home)s\">Home</a> / <a href=\"%(u_it_fuer_kmu)s\">IT for SMEs</"
+"a> / Software development"
 
 #: web/templates/v3/softwareentwicklung.html:21
 msgid ""
@@ -5048,7 +5217,11 @@ msgid ""
 "kommen wir ins Spiel. Wir setzen sie von A bis Z um: massgeschneidert auf "
 "Ihre Ansprüche. Keine Software von der Stange, sondern das Werkzeug, das "
 "genau zu Ihrem Ablauf passt."
-msgstr "You have an idea and want to turn it into a simple solution – that is exactly where we come in. We implement it from A to Z: tailored to your requirements. Not off-the-shelf software, but the tool that fits your workflow exactly."
+msgstr ""
+"You have an idea and want to turn it into a simple solution – that is "
+"exactly where we come in. We implement it from A to Z: tailored to your "
+"requirements. Not off-the-shelf software, but the tool that fits your "
+"workflow exactly."
 
 #: web/templates/v3/softwareentwicklung.html:24
 msgid "3 Wünsche auf Zetteln"
@@ -5078,7 +5251,9 @@ msgstr "Free slots this week"
 msgid ""
 "<span>Mo</span><span>Di</span><span class=\"on\">Mi</span><span>Do</"
 "span><span>Fr</span>"
-msgstr "<span>Mon</span><span>Tue</span><span class=\"on\">Wed</span><span>Thu</span><span>Fri</span>"
+msgstr ""
+"<span>Mon</span><span>Tue</span><span class=\"on\">Wed</span><span>Thu</"
+"span><span>Fri</span>"
 
 #: web/templates/v3/softwareentwicklung.html:31
 msgid "Offerte?"
@@ -5088,7 +5263,8 @@ msgstr "Quote?"
 msgid ""
 "<span><b>Offerte 2041</b><br><small>bereit zum Versand</small></"
 "span><i>Senden</i>"
-msgstr "<span><b>Quote 2041</b><br><small>ready to send</small></span><i>Send</i>"
+msgstr ""
+"<span><b>Quote 2041</b><br><small>ready to send</small></span><i>Send</i>"
 
 #: web/templates/v3/softwareentwicklung.html:32
 msgid "Heute?"
@@ -5098,7 +5274,9 @@ msgstr "Today?"
 msgid ""
 "<span><b>08:00</b>Service</span><span><b>10:30</b>Abholung</"
 "span><span><b>14:00</b>Beratung</span>"
-msgstr "<span><b>08:00</b>Service</span><span><b>10:30</b>Pick-up</span><span><b>14:00</b>Consultation</span>"
+msgstr ""
+"<span><b>08:00</b>Service</span><span><b>10:30</b>Pick-up</"
+"span><span><b>14:00</b>Consultation</span>"
 
 #: web/templates/v3/softwareentwicklung.html:35
 msgid "Kunden sollen selber Termine buchen"
@@ -5128,7 +5306,9 @@ msgstr "Interfaces &amp; Odoo extensions"
 msgid ""
 "Wir verbinden Ihre Systeme über Schnittstellen und bauen Odoo-Erweiterungen "
 "genau dort, wo die Standardfunktionen aufhören."
-msgstr "We connect your systems through interfaces and build Odoo extensions exactly where the standard features stop."
+msgstr ""
+"We connect your systems through interfaces and build Odoo extensions exactly "
+"where the standard features stop."
 
 #: web/templates/v3/softwareentwicklung.html:56
 msgid "Idee verstehen"
@@ -5146,7 +5326,8 @@ msgstr "Development"
 msgid ""
 "Wir bauen die Lösung massgeschneidert – in Etappen, die Sie sehen und "
 "mitsteuern können."
-msgstr "We build the solution to measure – in stages you can see and help steer."
+msgstr ""
+"We build the solution to measure – in stages you can see and help steer."
 
 #: web/templates/v3/softwareentwicklung.html:59
 msgid "Betrieb &amp; Wartung"
@@ -5156,14 +5337,18 @@ msgstr "Operation &amp; maintenance"
 msgid ""
 "Die Lösung geht live und bleibt gepflegt. Wir bleiben erreichbar – Sie "
 "bleiben selbständig."
-msgstr "The solution goes live and stays maintained. We stay reachable – you stay independent."
+msgstr ""
+"The solution goes live and stays maintained. We stay reachable – you stay "
+"independent."
 
 #: web/templates/v3/softwareentwicklung.html:70
 #, python-format
 msgid ""
 "<a class=\"link\" href=\"%(u_digitalisierung)s\">Bestehende Abläufe "
 "digitalisieren: Digitalisierung</a>"
-msgstr "<a class=\"link\" href=\"%(u_digitalisierung)s\">Digitalize existing processes: digitalization</a>"
+msgstr ""
+"<a class=\"link\" href=\"%(u_digitalisierung)s\">Digitalize existing "
+"processes: digitalization</a>"
 
 #: web/templates/v3/softwareentwicklung.html:75
 msgid "Welche Idee tragen Sie mit sich herum?"
@@ -5173,7 +5358,36 @@ msgstr "What idea have you been carrying around?"
 msgid ""
 "Erzählen Sie sie uns im kostenlosen Erstgespräch. Vor jedem Projekt erhalten "
 "Sie eine Festpreisofferte, damit Sie wissen, woran Sie sind."
-msgstr "Tell us about it in the free first call. Before every project you receive a fixed-price quote, so you know where you stand."
+msgstr ""
+"Tell us about it in the free first call. Before every project you receive a "
+"fixed-price quote, so you know where you stand."
+
+#: web/templates/v3/ueber_datalization.html:63
+msgid "„Loyalität ist sehr teuer. Nicht jeder kann es sich leisten.“"
+msgstr "\"Loyalty is very expensive. Not everyone can afford it.\""
+
+#: web/templates/v3/ueber_datalization.html:64
+msgid ""
+"Datalization folgt einer klaren Vision: einfache Lösungen, die im Alltag "
+"tragen. Diesem Weg bleiben wir treu, auch wenn eine Abkürzung verlockender "
+"wäre. Wir stehen zu unseren Entscheidungen, sagen offen, was wir tun und was "
+"nicht – und halten, was wir versprechen."
+msgstr ""
+"Datalization follows a clear vision: simple solutions that hold up in "
+"everyday work. We stay true to this path, even when a shortcut would be more "
+"tempting. We stand by our decisions, say openly what we do and what we don't "
+"– and keep what we promise."
+
+#: web/templates/v3/ueber_datalization.html:69
+msgid ""
+"„Lernen, ohne zu denken, ist eitel; denken, ohne zu lernen, gefährlich.“"
+msgstr ""
+"\"Learning without thought is labour lost; thought without learning is "
+"perilous.\""
+
+#: web/templates/v3/ueber_datalization.html:75
+msgid "„Wir können den Wind nicht ändern, aber die Segel anders setzen.“"
+msgstr "\"We cannot change the wind, but we can adjust the sails.\""
 
 #: web/views.py:210
 msgid "Danke! Wir melden uns in Kürze."
@@ -5215,6 +5429,22 @@ msgstr ""
 #: web/views.py:512
 msgid "Ihre Nachricht wurde erfolgreich gesendet."
 msgstr ""
+
+#~ msgid "Ruhe nach dem Chaos."
+#~ msgstr "Calm after the chaos."
+
+#~ msgid "Neugier statt Besserwisserei."
+#~ msgstr "Curiosity over know-it-all."
+
+#~ msgid "Ich bin da, auch nächstes Jahr."
+#~ msgstr "I am here, next year too."
+
+#~ msgid ""
+#~ "Wer mit Datalization arbeitet, hat auch in einem Jahr noch dieselbe "
+#~ "Ansprechperson – die das System kennt, weil sie es gebaut hat."
+#~ msgstr ""
+#~ "Whoever works with Datalization still has the same contact person a year "
+#~ "later – one who knows the system because they built it."
 
 #, fuzzy
 #~| msgid "Verkauf & CRM"
