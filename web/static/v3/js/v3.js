@@ -332,6 +332,34 @@
       return busy;
     });
 
+    /* Umgesetzte Projekte als Register: Zeigen (Maus, nach 90 ms), Fokus oder Klick wählt ein Projekt.
+       Unter 1100 px klappt das Blatt unter dem Titel auf (Tippen/Klick), der Titel bleibt an seiner Stelle.
+       Pfeiltasten wechseln, nur das gewählte Register ist im Tab-Ablauf. Ohne Skript: alles untereinander. */
+    (function () {
+      var pj = $q('.pj'); if (!pj) return;
+      var tabs = $a('.pj-tab', pj), panels = $a('.pj-panel', pj), now = -1, timer = 0;
+      var side = window.matchMedia('(min-width:1100px)');
+      pj.style.setProperty('--n', tabs.length); pj.classList.add('live');
+      function pick(i) {
+        if (i === now) return; now = i;
+        tabs.forEach(function (t, k) { var on = k === i; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.classList.toggle('on', on); t.tabIndex = on ? 0 : -1; panels[k].classList.toggle('on', on); });
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () {
+          var y = t.getBoundingClientRect().top; pick(i);
+          if (!side.matches) window.scrollBy(0, t.getBoundingClientRect().top - y);
+        });
+        t.addEventListener('focus', function () { if (side.matches) pick(i); });
+        t.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse' || !side.matches) return; clearTimeout(timer); timer = setTimeout(function () { pick(i); }, 90); });
+        t.addEventListener('pointerleave', function () { clearTimeout(timer); });
+        t.addEventListener('keydown', function (e) {
+          var d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+          if (d) { e.preventDefault(); var n = (i + d + tabs.length) % tabs.length; pick(n); tabs[n].focus(); }
+        });
+      });
+      pick(0);
+    })();
+
     /* Monekey-Mails und Schritte: an die Scrollposition gekoppelt */
     var mkVis = $q('.mk-vis'), mails = $a('.mail');
     var stepsList = $q('.steps-list'), stepLis = stepsList ? $a('li', stepsList) : [];

@@ -576,3 +576,52 @@ section[id] { scroll-margin-top: var(--nav); }
 .vnote.long{font-size:clamp(17px,1.45vw,21px);line-height:1.08;padding-top:clamp(26px,2.6vw,36px)}
 .vnote .by{display:block;margin-top:8px;font-size:.85em;color:rgba(29,26,22,.65)}
 @media (max-width:760px){.vnote.long{width:clamp(180px,56vw,220px);font-size:19px}}
+
+/* =====================================================================
+   Startseite: Umgesetzte Projekte als Register mit Blatt (PROJEKTE.md, Prototyp 1797434798-f39a)
+   ersetzt die frühere Kartenansicht (.proj-grid)
+   ===================================================================== */
+/* Umgesetzte Projekte als Register: oben die Projekte nebeneinander, darunter liegt das Blatt des gewählten Projekts.
+   Zeigen mit der Maus, Tastaturfokus oder Klick wählt aus. Unter 1100 px klappt das Blatt direkt unter dem Titel auf (Tippen oder Klick).
+   Ohne Skript stehen alle Projekte mit ihren Blättern untereinander. */
+.proj{background:var(--desk);padding:var(--pad) var(--gut)}
+.proj-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-bottom:clamp(28px,4vw,56px)}
+.proj-head p{color:var(--mute)}
+.pj-tab{display:grid;gap:6px;align-content:start;justify-items:start;width:100%;margin:0;padding:18px 34px 22px 0;border:0;border-top:2px solid var(--ink);border-radius:0;background:none;color:var(--ink);font:inherit;text-align:left;position:relative}
+.pj-tab .cat{font-size:14px;color:var(--mute)}
+.pj-tab b{font-size:clamp(19px,1.55vw,24px);line-height:1.16;letter-spacing:-.02em;font-weight:700}
+.pj-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.2vw,34px) clamp(22px,3vw,48px);align-content:start;margin:0 0 34px;padding:clamp(22px,3vw,44px);background:var(--paper);border-radius:clamp(16px,1.8vw,24px);box-shadow:0 1px 1px rgba(46,32,12,.08),0 44px 60px -44px rgba(70,46,12,.5)}
+.pj-client,.pj-tech{grid-column:1/-1}
+.pj-client{font-size:16px} .pj-client span{color:var(--mute);margin-right:10px}
+.pj-panel h4{font-size:14px;font-weight:400;color:var(--mute);margin-bottom:6px}
+.pj-panel div>p{font-size:16px;line-height:1.5}
+.pj-panel li{position:relative;padding-left:18px;font-size:16px;line-height:1.4} .pj-panel li+li{margin-top:7px}
+.pj-panel li::before{content:"";position:absolute;left:0;top:.56em;width:7px;height:7px;border-radius:50%;background:var(--dot)}
+.pj-tech{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-top:clamp(14px,1.6vw,22px);border-top:1px solid var(--rule)}
+.pj-tech span{padding:4px 11px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--rule);font-size:13px;white-space:nowrap}
+.pj-tech .lbl{padding:0 6px 0 0;box-shadow:none;font-size:14px;color:var(--mute)}
+.pj.live .pj-tab{cursor:pointer}
+.pj.live .pj-tab:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (min-width:1100px){
+  .pj.live{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:clamp(20px,2vw,32px);row-gap:6px}
+  .pj.live .pj-tab{grid-row:1;color:var(--mute);border-top-color:var(--rule);transition:color .18s,border-color .18s}
+  .pj.live .pj-tab .cat{color:inherit}
+  .pj.live .pj-tab::after{content:"";position:absolute;right:6px;top:20px;width:11px;height:11px;border-radius:50%;background:var(--dot);transform:scale(0);transition:transform .22s}
+  .pj.live .pj-tab:hover{color:var(--ink)}
+  .pj.live .pj-tab[aria-selected="true"]{color:var(--ink);border-top-color:var(--ink)}
+  .pj.live .pj-tab[aria-selected="true"]::after{transform:scale(1)}
+  .pj.live .pj-panel{grid-row:2;grid-column:1/-1;align-self:start;margin:0;visibility:hidden;opacity:0;transform:translateY(10px);transition:opacity .22s,transform .28s,visibility 0s .28s}
+  .pj.live .pj-panel.on{visibility:visible;opacity:1;transform:none;transition:opacity .22s,transform .28s}
+}
+@media (max-width:1099px){
+  .pj-tab b{font-size:clamp(21px,2.4vw,26px)}
+  .pj.live .pj-tab{padding-right:44px}
+  .pj.live .pj-tab::after{content:"";position:absolute;right:4px;top:50%;width:14px;height:2px;margin-top:-1px;background:var(--ink)}
+  .pj.live .pj-tab::before{content:"";position:absolute;right:10px;top:50%;width:2px;height:14px;margin-top:-7px;background:var(--ink);transition:transform .2s}
+  .pj.live .pj-tab[aria-selected="true"]::before{transform:scaleY(0)}
+  .pj.live .pj-panel{display:none}
+  .pj.live .pj-panel.on{display:grid}
+}
+@media (max-width:899px){.pj-panel{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.pj-panel{margin-inline:calc(var(--gut)*-.4);padding:22px 20px}}
+@media (prefers-reduced-motion:reduce){.pj.live .pj-panel,.pj.live .pj-tab,.pj.live .pj-tab::after,.pj.live .pj-tab::before{transition:none}}

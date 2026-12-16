@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 16:02+0100\n"
+"POT-Creation-Date: 2026-12-16 16:32+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -85,9 +85,9 @@ msgstr ""
 msgid "Kein Interesse"
 msgstr ""
 
-#: leadgen/models.py:26
+#: leadgen/models.py:26 web/templates/v3/home.html:167
 msgid "Kunde"
-msgstr ""
+msgstr "Client"
 
 #: leadgen/models.py:36
 msgid "Gründung (HR-Eintrag)"
@@ -1036,7 +1036,7 @@ msgstr "Your business in one system – <em>instead of five programs.</em>"
 
 #: web/templates/v2/home.html:17 web/templates/v2/partials/footer.html:11
 #: web/templates/v2/ueber_datalization.html:47
-#: web/templates/v2/ueber_datalization.html:70 web/templates/v3/home.html:195
+#: web/templates/v2/ueber_datalization.html:70 web/templates/v3/home.html:201
 #: web/templates/v3/partials/footer.html:11
 #: web/templates/v3/ueber_datalization.html:30
 #: web/templates/v3/ueber_datalization.html:65
@@ -1238,7 +1238,8 @@ msgstr ""
 msgid "Werkzeuge"
 msgstr ""
 
-#: web/templates/v2/home.html:138 web/templates/v3/home.html:159
+#: web/templates/v2/home.html:138 web/templates/v3/home.html:162
+#: web/templates/v3/home.html:163
 msgid "Umgesetzte Projekte"
 msgstr "Completed projects"
 
@@ -1274,7 +1275,7 @@ msgstr ""
 msgid "Umsetzung."
 msgstr "Implementation."
 
-#: web/templates/v2/home.html:169 web/templates/v3/home.html:182
+#: web/templates/v2/home.html:169 web/templates/v3/home.html:188
 msgid "Einführung, Datenübernahme, Schulung – zum vereinbarten Festpreis."
 msgstr "Setup, data migration, training – at the agreed fixed price."
 
@@ -1308,11 +1309,11 @@ msgid "Arbeiten am Schreibtisch mit Laptop, Notizen und Auswertungen"
 msgstr "Working at a desk with laptop, notes and reports"
 
 #: web/templates/v2/home.html:185 web/templates/v2/ueber_datalization.html:54
-#: web/templates/v3/home.html:190 web/templates/v3/ueber_datalization.html:70
+#: web/templates/v3/home.html:196 web/templates/v3/ueber_datalization.html:70
 msgid "Wofür Datalization steht"
 msgstr "What Datalization stands for"
 
-#: web/templates/v2/home.html:186 web/templates/v3/home.html:191
+#: web/templates/v2/home.html:186 web/templates/v3/home.html:197
 msgid "Ein System, ein Ansprechpartner, ein klarer Preis."
 msgstr "One system, one contact, one clear price."
 
@@ -2083,7 +2084,7 @@ msgstr "Show me once how you work today – I take care of the rest."
 #: web/templates/v2/odoo_einfuehrung.html:129
 #: web/templates/v2/odoo_einfuehrung.html:146
 #: web/templates/v2/odoo_einfuehrung.html:163
-#: web/templates/v2/odoo_einfuehrung.html:180
+#: web/templates/v2/odoo_einfuehrung.html:180 web/templates/v3/home.html:170
 #: web/templates/v3/odoo_einfuehrung.html:82
 #: web/templates/v3/odoo_einfuehrung.html:99
 #: web/templates/v3/odoo_einfuehrung.html:116
@@ -3716,7 +3717,7 @@ msgstr ""
 "behind it, for the Zofingen region."
 
 #: web/templates/v2/ueber_datalization.html:7
-#: web/templates/v2/ueber_datalization.html:34 web/templates/v3/home.html:197
+#: web/templates/v2/ueber_datalization.html:34 web/templates/v3/home.html:203
 #: web/templates/v3/ueber_datalization.html:7
 #: web/templates/v3/ueber_datalization.html:50
 msgid "Über Datalization"
@@ -3785,7 +3786,7 @@ msgstr "When something in your business feels tedious –"
 msgid "mit Datalization."
 msgstr "with Datalization."
 
-#: web/templates/v2/ueber_datalization.html:58 web/templates/v3/home.html:193
+#: web/templates/v2/ueber_datalization.html:58 web/templates/v3/home.html:199
 #: web/templates/v3/ueber_datalization.html:72
 msgid "Loyal leben"
 msgstr "Living loyalty"
@@ -3806,7 +3807,7 @@ msgstr ""
 "who knows the system because they built it. A long-term partnership over a "
 "quick deal."
 
-#: web/templates/v2/ueber_datalization.html:64 web/templates/v3/home.html:194
+#: web/templates/v2/ueber_datalization.html:64 web/templates/v3/home.html:200
 #: web/templates/v3/ueber_datalization.html:73
 msgid "Eigenständig lernen"
 msgstr "Learning independently"
@@ -4015,7 +4016,7 @@ msgid "Welche Zahlen fehlen Ihnen heute?"
 msgstr "Which figures are you missing today?"
 
 #: web/templates/v3/data_analytics.html:68
-#: web/templates/v3/digitalisierung.html:74 web/templates/v3/home.html:209
+#: web/templates/v3/digitalisierung.html:74 web/templates/v3/home.html:215
 #: web/templates/v3/it_fuer_kmu.html:71
 #: web/templates/v3/it_projektleitung.html:79
 #: web/templates/v3/it_support_m365.html:69 web/templates/v3/monekey.html:109
@@ -4025,7 +4026,7 @@ msgid "Eine Tasse Kaffee von oben"
 msgstr "A cup of coffee seen from above"
 
 #: web/templates/v3/data_analytics.html:69
-#: web/templates/v3/digitalisierung.html:75 web/templates/v3/home.html:210
+#: web/templates/v3/digitalisierung.html:75 web/templates/v3/home.html:216
 #: web/templates/v3/it_fuer_kmu.html:72
 #: web/templates/v3/it_projektleitung.html:80
 #: web/templates/v3/it_support_m365.html:70 web/templates/v3/monekey.html:110
@@ -4035,7 +4036,7 @@ msgid "Ein Cappuccino von oben"
 msgstr "A cappuccino seen from above"
 
 #: web/templates/v3/data_analytics.html:70
-#: web/templates/v3/digitalisierung.html:76 web/templates/v3/home.html:211
+#: web/templates/v3/digitalisierung.html:76 web/templates/v3/home.html:217
 #: web/templates/v3/it_fuer_kmu.html:73
 #: web/templates/v3/it_projektleitung.html:81
 #: web/templates/v3/it_support_m365.html:71 web/templates/v3/monekey.html:111
@@ -4467,15 +4468,27 @@ msgstr "<b>RE: RE: RE: Thanks!</b><span>No attachment</span>"
 msgid "Beispielansicht mit erfundenen Daten"
 msgstr "Sample view with made-up data"
 
-#: web/templates/v3/home.html:159
+#: web/templates/v3/home.html:162
 msgid "Eine Auswahl"
 msgstr "A selection"
 
-#: web/templates/v3/home.html:174
+#: web/templates/v3/home.html:168
+msgid "Ausgangslage"
+msgstr "Starting point"
+
+#: web/templates/v3/home.html:169
+msgid "Lösung"
+msgstr "Solution"
+
+#: web/templates/v3/home.html:171
+msgid "Technik"
+msgstr "Technology"
+
+#: web/templates/v3/home.html:180
 msgid "Vier Schritte&nbsp;– ohne Überraschungen"
 msgstr "Four steps&nbsp;– no surprises"
 
-#: web/templates/v3/home.html:175
+#: web/templates/v3/home.html:181
 msgid ""
 "Sie wissen vorher, was es kostet. Jedes Projekt startet mit einer Pauschale "
 "und einem klar umrissenen Umfang. Mehraufwand gibt es nur, wenn Sie ihm "
@@ -4484,11 +4497,11 @@ msgstr ""
 "You know the cost in advance. Every project starts with a fixed fee and a "
 "clearly defined scope. Extra work only happens if you agree to it beforehand."
 
-#: web/templates/v3/home.html:180
+#: web/templates/v3/home.html:186
 msgid "Erstgespräch (kostenlos)"
 msgstr "First call (free)"
 
-#: web/templates/v3/home.html:180
+#: web/templates/v3/home.html:186
 msgid ""
 "Wir hören zuerst zu: 30 Minuten, kostenlos und ohne Verkaufsgespräch. Danach "
 "wissen Sie, ob wir zueinander passen."
@@ -4496,11 +4509,11 @@ msgstr ""
 "We listen first: 30 minutes, free and without a sales pitch. Afterwards you "
 "know whether we are a good fit."
 
-#: web/templates/v3/home.html:181 web/templates/v3/ueber_datalization.html:34
+#: web/templates/v3/home.html:187 web/templates/v3/ueber_datalization.html:34
 msgid "Digitalisierungs-Check"
 msgstr "Digitalization check"
 
-#: web/templates/v3/home.html:181
+#: web/templates/v3/home.html:187
 msgid ""
 "Wir analysieren Ihre heutigen Abläufe und zeigen konkret, was sich lohnt – "
 "inklusive Festpreisofferte."
@@ -4508,16 +4521,16 @@ msgstr ""
 "We analyse your current processes and show concretely what is worthwhile – "
 "including a fixed-price quote."
 
-#: web/templates/v3/home.html:182 web/templates/v3/it_projektleitung.html:35
+#: web/templates/v3/home.html:188 web/templates/v3/it_projektleitung.html:35
 #: web/templates/v3/ueber_datalization.html:35
 msgid "Umsetzung"
 msgstr "Implementation"
 
-#: web/templates/v3/home.html:183 web/templates/v3/ueber_datalization.html:36
+#: web/templates/v3/home.html:189 web/templates/v3/ueber_datalization.html:36
 msgid "Betreuung"
 msgstr "Ongoing support"
 
-#: web/templates/v3/home.html:183
+#: web/templates/v3/home.html:189
 msgid ""
 "Nach dem Go-Live lassen wir Sie nicht allein: Support, Updates und "
 "Weiterentwicklung gehören dazu."
@@ -4525,11 +4538,11 @@ msgstr ""
 "After go-live we do not leave you on your own: support, updates and further "
 "development are part of it."
 
-#: web/templates/v3/home.html:193 web/templates/v3/ueber_datalization.html:72
+#: web/templates/v3/home.html:199 web/templates/v3/ueber_datalization.html:72
 msgid "Loyalität ist sehr teuer. Nicht jeder kann es sich leisten."
 msgstr "Loyalty is very expensive. Not everyone can afford it."
 
-#: web/templates/v3/home.html:193
+#: web/templates/v3/home.html:199
 msgid ""
 "Wir verlieren unser Ziel nicht aus den Augen, auch wenn ein anderer Weg "
 "bequemer wäre. Zu unseren Entscheidungen stehen wir – und was wir zusagen, "
@@ -4538,17 +4551,17 @@ msgstr ""
 "We keep our goal in sight, even when another path would be more comfortable. "
 "We stand by our decisions – and what we promise holds."
 
-#: web/templates/v3/home.html:194 web/templates/v3/ueber_datalization.html:73
+#: web/templates/v3/home.html:200 web/templates/v3/ueber_datalization.html:73
 msgid "Lernen, ohne zu denken, ist eitel; denken, ohne zu lernen, gefährlich."
 msgstr ""
 "Learning without thought is labour lost; thought without learning is "
 "perilous."
 
-#: web/templates/v3/home.html:194 web/templates/v3/ueber_datalization.html:73
+#: web/templates/v3/home.html:200 web/templates/v3/ueber_datalization.html:73
 msgid "Konfuzius"
 msgstr "Confucius"
 
-#: web/templates/v3/home.html:194
+#: web/templates/v3/home.html:200
 msgid ""
 "Zuerst verstehen, wie Sie wirklich arbeiten – dann bauen. Ihr Team wird so "
 "eingearbeitet, dass Sie am Ende selbständig sind, nicht abhängig."
@@ -4556,15 +4569,15 @@ msgstr ""
 "First understand how you really work – then build. Your team is trained so "
 "that you end up independent, not dependent."
 
-#: web/templates/v3/home.html:195 web/templates/v3/ueber_datalization.html:74
+#: web/templates/v3/home.html:201 web/templates/v3/ueber_datalization.html:74
 msgid "Wir können den Wind nicht ändern, aber die Segel anders setzen."
 msgstr "We cannot change the wind, but we can adjust the sails."
 
-#: web/templates/v3/home.html:195 web/templates/v3/ueber_datalization.html:74
+#: web/templates/v3/home.html:201 web/templates/v3/ueber_datalization.html:74
 msgid "Aristoteles"
 msgstr "Aristotle"
 
-#: web/templates/v3/home.html:195
+#: web/templates/v3/home.html:201
 msgid ""
 "Gute Digitalisierung macht den Alltag leichter, nicht komplizierter. Das "
 "Ziel ist Ruhe – nicht noch ein Tool mehr."
@@ -4572,11 +4585,11 @@ msgstr ""
 "Good digitalization makes everyday work easier, not more complicated. The "
 "goal is calm – not yet another tool."
 
-#: web/templates/v3/home.html:201
+#: web/templates/v3/home.html:207
 msgid "Lernen wir uns kennen"
 msgstr "Let us get to know each other"
 
-#: web/templates/v3/home.html:202
+#: web/templates/v3/home.html:208
 msgid ""
 "30 Minuten, kostenlos, unverbindlich – danach wissen Sie, ob wir zueinander "
 "passen. Wir hören zuerst zu, ganz ohne Verkaufsgespräch."
@@ -4584,7 +4597,7 @@ msgstr ""
 "30 minutes, free, no obligation – afterwards you know whether we are a good "
 "fit. We listen first, with no sales pitch at all."
 
-#: web/templates/v3/home.html:204
+#: web/templates/v3/home.html:210
 #, python-format
 msgid ""
 "<a class=\"btn\" href=\"%(u_booking)s\">Termin wählen</a> <a class=\"btn btn-"
@@ -4595,7 +4608,7 @@ msgstr ""
 "ghost\" href=\"https://www.odoo.com/r/aff-datalization\" target=\"_blank\" "
 "rel=\"sponsored noopener\">Try Odoo</a>"
 
-#: web/templates/v3/home.html:212
+#: web/templates/v3/home.html:218
 msgid "Wo ein Problem ist, da ist auch eine Lösung."
 msgstr "Where there is a problem, there is a solution."
 

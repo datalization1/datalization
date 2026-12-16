@@ -78,6 +78,47 @@ class V3PreviewTests(TestCase):
         self.assertContains(resp, "Testprojekt aus der DB")
         self.assertContains(resp, "Punkt zwei")
 
+    def _case(self, title, day, **kw):
+        from web.models import CaseStudy
+        return CaseStudy.objects.create(title=title, category="Kat", published=kw.pop("published", True),
+                                        date=f"2026-12-{day:02d}", slug=f"case-{day}", **kw)
+
+    def test_projects_register_four_tabs_and_panels(self):
+        """Vier Referenzen → vier Register + vier Blätter; leere Felder entfallen; unveröffentlichte fehlen."""
+        self._case("Projekt Alpha", 1, client_brief="KMU (Schweiz)", problem_brief="Vorher mühsam",
+                   summary="Die Lösung", result_points="R1\nR2\nR3\nR4\nR5\nR6", tech_stack="Django, , Azure")
+        self._case("Projekt Beta", 2, result_points="Nur ein Punkt")          # ohne Kunde/Technik
+        self._case("Projekt Gamma", 3)
+        self._case("Projekt Delta", 4)
+        self._case("Projekt Versteckt", 5, published=False)
+        with translation.override("de"):
+            resp = self.client.get(reverse("v3:home"))
+        html = resp.content.decode()
+        self.assertEqual(html.count('class="pj-tab'), 4)
+        self.assertEqual(html.count('role="tabpanel"'), 4)
+        self.assertNotIn("Projekt Versteckt", html)
+        # neueste zuerst: Delta ist das erste, gewählte Register
+        self.assertRegex(html, r'id="pj-t0"[^>]*aria-selected="true"[^>]*>.*?Projekt Delta')
+        # Alpha: alle Blöcke, max. 5 Resultate, Tech-Liste ohne leere Einträge
+        alpha = html.split("Projekt Alpha", 1)[1].split('class="pj-tab', 1)[0]
+        for needle in ("Kunde", "KMU (Schweiz)", "Ausgangslage", "Vorher mühsam", "Lösung", "Die Lösung",
+                       "Ergebnis", "<li>R5</li>", "Technik", "<span>Django</span>", "<span>Azure</span>"):
+            self.assertIn(needle, alpha)
+        self.assertNotIn("<li>R6</li>", alpha)
+        self.assertNotIn("<span></span>", alpha)
+        # Beta: ohne Tech-Stack keine Zeile «Technik», ohne Kunde keine Zeile «Kunde»
+        beta = html.split("Projekt Beta", 1)[1].split('class="pj-tab', 1)[0]
+        self.assertNotIn("Technik", beta)
+        self.assertNotIn("pj-client", beta)
+        self.assertIn("<li>Nur ein Punkt</li>", beta)
+
+    def test_v2_home_keeps_three_results(self):
+        self._case("Projekt Alpha", 1, result_points="R1\nR2\nR3\nR4")
+        with translation.override("de"):
+            resp = self.client.get(reverse("v2:home"))
+        self.assertContains(resp, "R3")
+        self.assertNotContains(resp, "R4")
+
     def test_odoo_scene_texts_translated(self):
         with translation.override("en"):
             resp = self.client.get(reverse("v3:odoo"))

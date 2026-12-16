@@ -155,15 +155,21 @@
 </section>
 
 {% if projects %}
+{# Umgesetzte Projekte als Register: ab 1100 px nebeneinander, darunter das Blatt des gewählten Projekts
+   (Zeigen, Fokus, Klick); schmaler klappt das Blatt unter dem Titel auf. Ohne Skript stehen alle untereinander.
+   Daten aus CaseStudy (_home_projects), leere Felder entfallen. #}
 <section class="proj">
   <div class="proj-head"><h2 class="h2">{% trans "Umgesetzte Projekte" %}</h2><p>{% trans "Eine Auswahl" %}</p></div>
-  <div class="proj-grid">
+  <div class="pj" role="tablist" aria-label="{% trans 'Umgesetzte Projekte' %}">
     {% for p in projects %}
-    <article>
-      {% if p.category %}<p class="cat">{{ p.category }}</p>{% endif %}
-      <h3>{{ p.title }}</h3>
-      {% if p.points %}<ul>{% for pt in p.points %}<li>{{ pt }}</li>{% endfor %}</ul>{% endif %}
-    </article>
+    <button class="pj-tab{% if forloop.first %} on{% endif %}" type="button" role="tab" id="pj-t{{ forloop.counter0 }}" aria-controls="pj-p{{ forloop.counter0 }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{% if p.category %}<span class="cat">{{ p.category }}</span>{% endif %}<b>{{ p.title }}</b></button>
+    <div class="pj-panel{% if forloop.first %} on{% endif %}" role="tabpanel" id="pj-p{{ forloop.counter0 }}" aria-labelledby="pj-t{{ forloop.counter0 }}">
+      {% if p.client %}<p class="pj-client"><span>{% trans "Kunde" %}</span>{{ p.client }}</p>{% endif %}
+      {% if p.problem %}<div><h4>{% trans "Ausgangslage" %}</h4><p>{{ p.problem }}</p></div>{% endif %}
+      {% if p.solution %}<div><h4>{% trans "Lösung" %}</h4><p>{{ p.solution }}</p></div>{% endif %}
+      {% if p.points_all %}<div><h4>{% trans "Ergebnis" %}</h4><ul>{% for pt in p.points_all %}<li>{{ pt }}</li>{% endfor %}</ul></div>{% endif %}
+      {% if p.tech %}<p class="pj-tech"><span class="lbl">{% trans "Technik" %}</span>{% for t in p.tech %}<span>{{ t }}</span>{% endfor %}</p>{% endif %}
+    </div>
     {% endfor %}
   </div>
 </section>

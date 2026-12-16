@@ -102,7 +102,11 @@ def _home_projects(request, limit=4):
             "category": c.category,
             "client": c.client_brief,
             "problem": (c.problem_brief_en if en and c.problem_brief_en else c.problem_brief),
-            "points": points[:3],
+            "points": points[:3],        # v2-Startseite: drei Resultate (unverändert)
+            # v3-Startseite (Register mit Blatt, Design/Scroll-Relaunch/PROJEKTE.md):
+            "solution": (c.summary_en if en and c.summary_en else c.summary),
+            "points_all": points[:5],
+            "tech": [t.strip() for t in (c.tech_stack or "").split(",") if t.strip()],
         })
     return out
 
