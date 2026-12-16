@@ -41,6 +41,9 @@
 .v2c .sec-alt .card, .v2c .sec-alt .faq-item, .v2c .sec-alt .jcard, .v2c .sec-alt .get, .v2c .sec-alt .persona,
 .v2c .sec-alt .form-card, .v2c .sec-alt .sc-tab, .v2c .sec-alt .sc-card { background: #FFFDF8; }
 .v2c .sc-viz { background-color: #FFFDF8; }
+/* Aktiver Tab bleibt schwarz mit heller Schrift (sonst weiss auf Papier = unlesbar, Rückmeldung 16.12.) */
+.v2c .sc-tab.is-active, .v2c .sec-alt .sc-tab.is-active { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.v2c .sc-tab.is-active .sc-tab-sub { color: #BDBDBD; }
 .v2c .card:hover { border-color: var(--ink); box-shadow: 0 28px 56px -36px rgba(46, 32, 12, .4); }
 .v2c .card p, .v2c .faq-item .fq-a, .v2c .jcard p, .v2c .jd-row p, .v2c .get p, .v2c .pcard p, .v2c .doccard p, .v2c .persona p,
 .v2c .note p, .v2c .step p, .v2c .sc-text p, .v2c .timenote p, .v2c .verdict p, .v2c .cmptable th, .v2c .cmptable td,
