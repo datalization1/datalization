@@ -42,9 +42,6 @@ def robots_txt(request):
         # Interne v1-Admin-Oberfläche nicht indexieren lassen.
         "Disallow: /custom-admin/\n"
         "Disallow: /*/custom-admin/\n"
-        # Vorschau des Scroll-Relaunchs (v3) nicht crawlen.
-        "Disallow: /de/v3/\n"
-        "Disallow: /en/v3/\n"
         f"Sitemap: {sitemap_url}\n",
         content_type="text/plain",
     )
@@ -124,6 +121,15 @@ def redirect_to_lang_root(request):
 def redirect_v2_legacy(request, **kwargs):
     return redirect("v2:home", permanent=True)
 
+
+# Vorschau-Links des Scroll-Relaunchs (/<lang>/v3/<rest>) → gleiche Seite am Root (301),
+# Query-String bleibt erhalten. Die Sprache kommt aus dem i18n-Präfix der Anfrage.
+def redirect_v3_preview(request, rest=""):
+    target = f"/{get_language() or settings.LANGUAGE_CODE}/{rest}"
+    if request.META.get("QUERY_STRING"):
+        target += "?" + request.META["QUERY_STRING"]
+    return redirect(target, permanent=True)
+
 urlpatterns = [
     path("", redirect_to_lang_root, name="root"),                 # <— Fix für 404 auf /
     path("robots.txt", robots_txt),
@@ -139,13 +145,11 @@ urlpatterns = [
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 urlpatterns += i18n_patterns(
-    # Vorschau Scroll-Relaunch (v3): dieselben URL-Namen ein zweites Mal unter /v3/.
-    # App-Name bleibt "v2", Instanz-Namespace ist "v3" → {% url 'v2:…' %} löst innerhalb
-    # der Vorschau von selbst auf /…/v3/… auf. Views wählen v3/-Templates (Fallback v2/).
-    # noindex + robots.txt-Sperre. Siehe Design/Scroll-Relaunch/UEBERGABE.md.
-    path("v3/", include(("web.urls_v2", "v2"), namespace="v3")),
+    # Frühere Vorschau des Scroll-Relaunchs: /<lang>/v3/… dauerhaft auf dieselbe Seite am Root.
+    path("v3/", redirect_v3_preview),
+    path("v3/<path:rest>", redirect_v3_preview),
 
-    # Website v2.0 ist seit dem Go-live die produktive Seite am Root.
+    # Produktive Seite am Root (URL-Namen "v2:…", Gestaltung v3 seit dem Scroll-Relaunch).
     path("", include(("web.urls_v2", "v2"), namespace="v2")),
 
     # 301-Weiterleitungen der abgelösten v1-Seiten auf das passende v2-Pendant.
