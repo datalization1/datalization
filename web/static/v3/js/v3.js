@@ -315,7 +315,8 @@
       }
       if (stepsList) {
         var r2 = stepsList.getBoundingClientRect();
-        var sp = clamp((vh * .6 - r2.top) / r2.height); stepsList.style.setProperty('--sp', sp.toFixed(4));
+        /* Auslöselinie bei 42 % der Fensterhöhe (Prototyp: 60 % → zu früh, Rückmeldung 16.12.) */
+        var sp = clamp((vh * .42 - r2.top) / r2.height); stepsList.style.setProperty('--sp', sp.toFixed(4));
         var runY = r2.top + 6 + (r2.height - 32) * sp + 10;
         stepLis.forEach(function (li) { li.classList.toggle('on', li.getBoundingClientRect().top <= runY + 4); });
       }
