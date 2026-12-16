@@ -155,9 +155,11 @@
 </section>
 
 {% if projects %}
-{# Umgesetzte Projekte als Register: ab 1100 px nebeneinander, darunter das Blatt des gewählten Projekts
-   (Zeigen, Fokus, Klick); schmaler klappt das Blatt unter dem Titel auf. Ohne Skript stehen alle untereinander.
-   Daten aus CaseStudy (_home_projects), leere Felder entfallen. #}
+{% comment %}
+  Umgesetzte Projekte als Register: ab 1100 px nebeneinander, darunter das Blatt des gewählten Projekts
+  (Zeigen, Fokus, Klick); schmaler klappt das Blatt unter dem Titel auf. Ohne Skript stehen alle untereinander.
+  Daten aus CaseStudy (_home_projects), leere Felder entfallen.
+{% endcomment %}
 <section class="proj">
   <div class="proj-head"><h2 class="h2">{% trans "Umgesetzte Projekte" %}</h2><p>{% trans "Eine Auswahl" %}</p></div>
   <div class="pj">

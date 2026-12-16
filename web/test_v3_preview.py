@@ -31,6 +31,19 @@ class V3PreviewTests(TestCase):
                 self.assertEqual(resp.status_code, 200, f"{name} [{lang}]")
                 self.assertContains(resp, 'name="robots" content="noindex', msg_prefix=f"{name} [{lang}]")
 
+    def test_no_template_syntax_leaks_into_pages(self):
+        """Mehrzeilige {# … #}-Kommentare o. Ä. dürfen nie als Text erscheinen."""
+        from web.models import CaseStudy
+        CaseStudy.objects.create(title="Leak-Test", category="K", published=True, date="2026-12-01", slug="leak")
+        for name in PAGES:
+            for lang in ("de", "en"):
+                with translation.override(lang):
+                    html = self.client.get(reverse(f"v3:{name}")).content.decode()
+                import re
+                html = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", "", html, flags=re.S)   # JSON-LD enthält legitim }}
+                for marker in ("{#", "#}", "{%", "%}", "{{", "}}"):
+                    self.assertNotIn(marker, html, f"{name} [{lang}]: {marker}")
+
     def test_v2_pages_stay_indexable(self):
         for name in PAGES:
             with translation.override("de"):
