@@ -1,0 +1,116 @@
+{% extends "v3/base.html" %}
+{% load i18n static %}
+{% get_current_language as LANGUAGE_CODE %}
+
+{% block title %}{% trans "Monekey – Dokumentenportal für Verwaltungen & Treuhänder | Datalization" %}{% endblock %}
+{% block meta_description %}{% trans "Ein Portal, in dem Ihre Kunden ihre Unterlagen finden – statt in E-Mail-Anhängen. Monekey, das schlanke Dokumentenportal für Immobilienverwaltungen, Treuhänder und Broker." %}{% endblock %}
+{% block og_title %}{% trans "Dokumente teilen, ohne E-Mail-Chaos." %}{% endblock %}
+{% block page %}mk{% endblock %}
+
+{% block content %}
+{% url 'v2:booking' as u_booking %}
+{% url 'v2:home' as u_home %}
+<section class="sp-hero mk-hero">
+  <div class="sp-stage">
+    <div class="sp-text">
+      <p class="crumb">{% blocktrans trimmed %}<a href="{{ u_home }}">Startseite</a> / Monekey{% endblocktrans %}</p>
+      <h1 class="h1">{% blocktrans trimmed %}Dokumente teilen, ohne <span style="white-space:nowrap">E-Mail-Chaos.</span>{% endblocktrans %}</h1>
+      <div class="sp-more">
+        <p class="lead">{% blocktrans trimmed %}Abrechnungen, Verträge, Protokolle: Wer Immobilien verwaltet, Mandate betreut oder Kunden berät, verschickt täglich Dokumente – und sucht sie morgen in zehn Mail-Verläufen wieder.{% endblocktrans %}</p>
+        <div class="sp-row">{% blocktrans trimmed %}<a class="btn" href="{{ u_booking }}">Demo vereinbaren</a>{% endblocktrans %}</div>
+      </div>
+      {% trans "5 Weiterleitungen, 1 Dokument" as t_full %}{% trans "Noch {n}" as t_left %}{% trans "Einmal hochladen." as t_done %}
+      <p class="tally" aria-hidden="true" data-full="{{ t_full }}" data-left="{{ t_left }}" data-done="{{ t_done }}"><i></i><span>{{ t_full }}</span></p>
+    </div>
+    <div class="sp-vis mk-hvis" aria-hidden="true">
+      <img class="deco" src="{% static 'v3/scene/plant.webp' %}" alt="" width="608" height="578" style="right:-10%;top:-10%;transform:rotate(-24deg);width:clamp(150px,36cqmin,260px)">
+      <div class="subj">
+        <p class="subj-k">{% blocktrans trimmed %}Betreff{% endblocktrans %}</p>
+        <p class="subj-line">{% blocktrans trimmed %}<span class="pre">RE:</span><span class="pre">AW:</span><span class="pre">WG:</span><span class="pre">AW:</span><span class="pre">RE:</span><b>Unterlagen</b>{% endblocktrans %}<i></i></p>
+        <p class="subj-row"><i class="fold"></i>{% blocktrans trimmed %}<b>Unterlagen</b><span>im Portal, aktuell</span>{% endblocktrans %}</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="sp-intro"></div>
+<section class="sp-sec paper">
+  <div class="sp-head"><h2 class="h2">{% blocktrans trimmed %}Das kennen Sie?{% endblocktrans %}</h2></div>
+  <div class="vs">
+    <div class="old">
+      <h3>{% blocktrans trimmed %}Heute{% endblocktrans %}</h3>
+      <ul>
+        <li>{% blocktrans trimmed %}<span>Dokumente verteilt über E-Mail, Netzlaufwerk und Cloud-Ordner.</span>{% endblocktrans %}</li>
+        <li>{% blocktrans trimmed %}<span>Endlose Mail-Ketten mit Anhängen – unklar, welche Version gilt.</span>{% endblocktrans %}</li>
+        <li>{% blocktrans trimmed %}<span>Kunden fragen dieselben Unterlagen immer wieder an.</span>{% endblocktrans %}</li>
+        <li>{% blocktrans trimmed %}<span>Sensible Daten gehen ungeschützt per Mail hin und her.</span>{% endblocktrans %}</li>
+      </ul>
+    </div>
+    <div class="new">
+      <h3>{% blocktrans trimmed %}Mit Monekey{% endblocktrans %}</h3>
+      <ul>
+        <li>{% blocktrans trimmed %}Eine zentrale, mandantenfähige Ablage für alle Dokumente.{% endblocktrans %}</li>
+        <li>{% blocktrans trimmed %}Ein sicheres Kundenportal, in dem sich Kunden selbst bedienen.{% endblocktrans %}</li>
+        <li>{% blocktrans trimmed %}Rollen und Berechtigungen bis auf einzelne Dokumente.{% endblocktrans %}</li>
+        <li>{% blocktrans trimmed %}Nachvollziehbare Ablage mit Versionen und Protokoll.{% endblocktrans %}</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="sp-sec">
+  <div class="mk2">
+    <div>
+      <div class="sp-head" style="margin-bottom:0">
+        <h2 class="h2">{% blocktrans trimmed %}Ein Portal für Ihre Kunden{% endblocktrans %}</h2>
+        <p class="lead">{% blocktrans trimmed %}Monekey ist das Dokumentenportal von Datalization: Ihre Kunden melden sich an und finden ihre Unterlagen – aktuell, vollständig, am richtigen Ort. Sie laden einmal hoch, statt dreimal zu mailen.{% endblocktrans %}</p>
+      </div>
+      <ul class="mk2-list">
+        <li>{% blocktrans trimmed %}<b>Selbstbedienung</b><span>Ihre Kunden finden und laden ihre Unterlagen selbst – rund um die Uhr, am richtigen Ort.</span>{% endblocktrans %}</li>
+        <li>{% blocktrans trimmed %}<b>Sichere Freigabe</b><span>Sie geben gezielt frei, verschlüsselt und rollenbasiert – statt Anhänge zu verschicken.</span>{% endblocktrans %}</li>
+        <li>{% blocktrans trimmed %}<b>Nachvollziehbar</b><span>Versionen und Zugriffsprotokoll zeigen, wer wann worauf zugegriffen hat.</span>{% endblocktrans %}</li>
+      </ul>
+    </div>
+    <div class="pv" aria-hidden="true">
+    <div class="portal">
+      <div class="portal-bar">{% blocktrans trimmed %}<b>Kundenportal</b><span>Muster AG</span>{% endblocktrans %}</div>
+      <ul>
+        <li><i></i>{% blocktrans trimmed %}<b>Verträge</b><span>12 Dokumente</span>{% endblocktrans %}</li>
+        <li><i></i>{% blocktrans trimmed %}<b>Abrechnungen</b><span>8 Dokumente</span>{% endblocktrans %}</li>
+        <li><i></i>{% blocktrans trimmed %}<b>Steuerunterlagen</b><span>23 Dokumente</span>{% endblocktrans %}</li>
+        <li><i></i>{% blocktrans trimmed %}<b>Protokolle</b><span>5 Dokumente</span>{% endblocktrans %}</li>
+      </ul>
+    </div>
+<p class="fine">{% blocktrans trimmed %}Beispielansicht mit erfundenen Daten{% endblocktrans %}</p></div>
+  </div>
+</section>
+<section class="sp-sec paper">
+  <div class="sp-head"><h2 class="h2">{% blocktrans trimmed %}Für wen Monekey gemacht ist{% endblocktrans %}</h2></div>
+  <div class="rows two">
+    <article><h3>{% blocktrans trimmed %}Immobilienverwaltung{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Mietverträge, Grundbuchauszüge, Abrechnungen und Protokolle – je Liegenschaft geordnet, mit gezieltem Zugriff für Eigentümer und Mieter.{% endblocktrans %}</p></article>
+    <article><h3>{% blocktrans trimmed %}Treuhand{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Steuerunterlagen, Buchhaltung und Belege je Mandant gesichert – das Portal ersetzt den Mail-Anhang.{% endblocktrans %}</p></article>
+    <article><h3>{% blocktrans trimmed %}Brokerage{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Portfolio-Auszüge, KYC-Unterlagen und Reports – strukturiert, mit Versionen und klaren Zugriffsrechten.{% endblocktrans %}</p></article>
+    <article><h3>{% blocktrans trimmed %}Aktienregister{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Aktionärsdaten, Übertragungen und Registerauszüge – transparent, mit Protokoll und rollenbasierten Rechten.{% endblocktrans %}</p></article>
+  </div>
+</section>
+<section class="sp-sec">
+  <div class="sp-head"><h2 class="h2">{% blocktrans trimmed %}Bewusst schlank&nbsp;– und eine Schweizer Lösung{% endblocktrans %}</h2></div>
+  <div class="rows two">
+    <article><h3>{% blocktrans trimmed %}Bewusst schlank{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Monekey macht eine Sache richtig, statt hundert Dinge halb. Keine wochenlange Einführung, kein Schulungsmarathon.{% endblocktrans %}</p></article>
+    <article><h3>{% blocktrans trimmed %}Schweizer Lösung{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Entwickelt und betreut in der Schweiz, direkter Draht zum Entwickler.{% endblocktrans %}</p></article>
+  </div>
+</section>
+<section class="end slim">
+  <div class="cta">
+    <div class="cta-text">
+      <h2 class="h2">{% blocktrans trimmed %}Schauen Sie sich Monekey in Ruhe an{% endblocktrans %}<span class="dot" aria-hidden="true"></span><span class="sr">.</span></h2>
+      <p class="lead">{% blocktrans trimmed %}In einer kurzen Demo zeigen wir Ihnen das Portal. Vor jedem Projekt erhalten Sie eine Festpreisofferte, damit Sie wissen, woran Sie sind.{% endblocktrans %}</p>
+      <div class="cta-row">{% blocktrans trimmed %}<a class="btn" href="{{ u_booking }}">Demo vereinbaren</a>{% endblocktrans %}</div>
+    </div>
+    <figure class="cup">
+      <img class="c1" src="{% static 'v3/scene/7a.webp' %}" alt="{% trans "Eine Tasse Kaffee von oben" %}" width="809" height="907" loading="lazy">
+      <img class="c2" src="{% static 'v3/scene/capp.webp' %}" alt="{% trans "Ein Cappuccino von oben" %}" width="505" height="550" loading="lazy">
+      <img class="c3" src="{% static 'v3/scene/plate.webp' %}" alt="{% trans "Ein Teller mit Guetzli und Schokolade" %}" width="517" height="518" loading="lazy">
+      <figcaption class="hand">{% blocktrans trimmed %}Kaffee oder Cappuccino? Beides steht bereit.{% endblocktrans %}</figcaption>
+    </figure>
+  </div>
+</section>
+{% endblock %}

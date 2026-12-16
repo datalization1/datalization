@@ -1,0 +1,81 @@
+{% extends "v3/base.html" %}
+{% load i18n static %}
+{% get_current_language as LANGUAGE_CODE %}
+
+{% block title %}{% trans "Datenmigration & Automatisierung für KMU | Datalization Zofingen" %}{% endblock %}
+{% block meta_description %}{% trans "Daten sauber aus Altsystemen übernehmen, Abläufe automatisieren, fehlende Software bauen. Digitalisierung für kleine Betriebe – ohne Datenverlust, mit Festpreis." %}{% endblock %}
+{% block og_title %}{% trans "Digitalisieren, ohne dass Daten verloren gehen." %}{% endblock %}
+{% block page %}dig{% endblock %}
+
+{% block content %}
+{% url 'v2:booking' as u_booking %}
+{% url 'v2:data_analytics' as u_data_analytics %}
+{% url 'v2:home' as u_home %}
+{% url 'v2:it_fuer_kmu' as u_it_fuer_kmu %}
+{% url 'v2:softwareentwicklung' as u_softwareentwicklung %}
+<section class="sp-hero">
+  <div class="sp-stage">
+    <div class="sp-text">
+      <p class="crumb">{% blocktrans trimmed %}<a href="{{ u_home }}">Startseite</a> / <a href="{{ u_it_fuer_kmu }}">IT für KMU</a> / Digitalisierung{% endblocktrans %}</p>
+      <h1 class="h1">{% blocktrans trimmed %}Digitalisieren, ohne dass Daten verloren gehen.{% endblocktrans %}</h1>
+      <div class="sp-more">
+        <p class="lead">{% blocktrans trimmed %}Der heikelste Moment jeder Digitalisierung ist der Umzug: Kundendaten, Artikel, Belege und Historie stecken im alten System – und sollen vollständig und korrekt im neuen ankommen. Genau das ist unsere Kernkompetenz.{% endblocktrans %}</p>
+        <div class="sp-row">{% blocktrans trimmed %}<a class="btn" href="{{ u_booking }}">Kostenloses Erstgespräch</a>{% endblocktrans %}</div>
+      </div>
+      {% trans "6 Stapel, ein Umzug" as t_full %}{% trans "Noch {n} Stapel" as t_left %}{% trans "Alles drüben. Nichts verloren." as t_done %}
+      <p class="tally" aria-hidden="true" data-full="{{ t_full }}" data-left="{{ t_left }}" data-done="{{ t_done }}"><i></i><span>{{ t_full }}</span></p>
+    </div>
+    <div class="sp-vis dig-vis" aria-hidden="true">
+      <img class="deco" src="{% static 'v3/scene/succ.webp' %}" alt="" width="354" height="355" style="right:1%;top:1%;transform:rotate(12deg);width:clamp(96px,21cqmin,150px)">
+      <div class="tab">
+        <img src="{% static 'v3/scene/tablet.webp' %}" alt="" width="1094" height="866">
+        <div class="mig">
+          <p class="mig-top">{% blocktrans trimmed %}<b>Datenübernahme</b><span>altes System → neues System</span>{% endblocktrans %}</p>
+          <ul>
+            <li data-n="412">{% blocktrans trimmed %}<b>Kunden</b>{% endblocktrans %}<span>0 / 412</span><i></i></li>
+            <li data-n="1280">{% blocktrans trimmed %}<b>Artikel</b>{% endblocktrans %}<span>0 / 1’280</span><i></i></li>
+            <li data-n="37">{% blocktrans trimmed %}<b>Offene Rechnungen</b>{% endblocktrans %}<span>0 / 37</span><i></i></li>
+            <li data-n="2946">{% blocktrans trimmed %}<b>Belege 2019–2025</b>{% endblocktrans %}<span>0 / 2’946</span><i></i></li>
+          </ul>
+          <p class="mig-end"><i></i>{% blocktrans trimmed %}0 Datensätze verloren<span>Beispiel mit erfundenen Zahlen</span>{% endblocktrans %}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="sp-intro"></div>
+<section class="sp-sec">
+  <div class="sp-head"><h2 class="h2">{% blocktrans trimmed %}Was wir für Sie tun{% endblocktrans %}</h2></div>
+  <div class="da-do">
+    <div class="da-pic" data-g="2" aria-hidden="true"></div>
+    <div class="rows">
+      <article><h3>{% blocktrans trimmed %}Datenübernahme bei Systemwechseln{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Wir holen Ihre Daten aus dem Altsystem, bereinigen sie und bringen sie strukturiert ins neue – nachvollziehbar und geprüft.{% endblocktrans %}</p></article>
+      <article><h3>{% blocktrans trimmed %}Automatisierung wiederkehrender Abläufe{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Rechnungen, Mahnungen, Berichte, Dateiablage: Was sich wiederholt, kann der Computer übernehmen.{% endblocktrans %}</p></article>
+      <article><h3>{% blocktrans trimmed %}Individuelle Softwareentwicklung{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Wo Standardsoftware aufhört, bauen wir das fehlende Stück: massgeschneiderte Anwendungen, Schnittstellen und Erweiterungen.{% endblocktrans %}</p></article>
+      <article><h3>{% blocktrans trimmed %}IT-Support und Betrieb{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Wir betreuen bestehende Anwendungen und halten sie am Laufen – zuverlässig und erreichbar.{% endblocktrans %}</p></article>
+    </div>
+  </div>
+</section>
+<section class="sp-sec paper">
+  <div class="sp-head" style="margin-bottom:0">
+    <h2 class="h2">{% blocktrans trimmed %}So gehen wir vor{% endblocktrans %}</h2>
+    <p class="lead wide">{% blocktrans trimmed %}Am Anfang steht der Digitalisierungs-Check: Wir schauen uns Ihre heutigen Abläufe an und zeigen Ihnen, wo Digitalisierung wirklich etwas bringt – und wo nicht. Sie erhalten einen konkreten Vorschlag mit Festpreisofferte. Erst dann entscheiden Sie.{% endblocktrans %}</p>
+  </div>
+  <p class="more">{% blocktrans trimmed %}<a class="link" href="{{ u_softwareentwicklung }}">Eigene Idee umsetzen: Softwareentwicklung</a><a class="link" href="{{ u_data_analytics }}">Zahlen &amp; Auswertungen: Daten &amp; Analyse</a>{% endblocktrans %}</p>
+</section>
+<section class="end slim">
+  <div class="cta">
+    <div class="cta-text">
+      <h2 class="h2">{% blocktrans trimmed %}Welche Daten sollen mit umziehen?{% endblocktrans %}</h2>
+      <p class="lead">{% blocktrans trimmed %}Im kostenlosen Erstgespräch hören wir zuerst zu. Vor jedem Projekt erhalten Sie eine Festpreisofferte, damit Sie wissen, woran Sie sind.{% endblocktrans %}</p>
+      <div class="cta-row">{% blocktrans trimmed %}<a class="btn" href="{{ u_booking }}">Kostenloses Erstgespräch</a>{% endblocktrans %}</div>
+    </div>
+    <figure class="cup">
+      <img class="c1" src="{% static 'v3/scene/7a.webp' %}" alt="{% trans "Eine Tasse Kaffee von oben" %}" width="809" height="907" loading="lazy">
+      <img class="c2" src="{% static 'v3/scene/capp.webp' %}" alt="{% trans "Ein Cappuccino von oben" %}" width="505" height="550" loading="lazy">
+      <img class="c3" src="{% static 'v3/scene/plate.webp' %}" alt="{% trans "Ein Teller mit Guetzli und Schokolade" %}" width="517" height="518" loading="lazy">
+      <figcaption class="hand">{% blocktrans trimmed %}Kaffee oder Cappuccino? Beides steht bereit.{% endblocktrans %}</figcaption>
+    </figure>
+  </div>
+</section>
+{% endblock %}

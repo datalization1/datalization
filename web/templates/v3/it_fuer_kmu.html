@@ -1,0 +1,78 @@
+{% extends "v3/base.html" %}
+{% load i18n static %}
+{% get_current_language as LANGUAGE_CODE %}
+
+{% block title %}{% if LANGUAGE_CODE == 'de' %}IT für KMU – Digitalisierung, Software, Projektleitung &amp; Support | Zofingen – Datalization{% else %}IT for SMEs – Digitalization, Software, Project Management &amp; Support | Zofingen – Datalization{% endif %}{% endblock %}
+{% block meta_description %}{% if LANGUAGE_CODE == 'de' %}IT für kleine Betriebe ohne eigene IT-Abteilung: Digitalisierung, Softwareentwicklung, IT-Projektleitung und IT-Support mit Microsoft 365 – persönlich in der Region Zofingen.{% else %}IT for small businesses without an in-house IT department: digitalization, software development, IT project management and IT support with Microsoft 365 – personal, in the Zofingen region.{% endif %}{% endblock %}
+{% block og_title %}{% if LANGUAGE_CODE == 'de' %}IT für KMU – ohne eigene IT-Abteilung{% else %}IT for SMEs – without your own IT department{% endif %}{% endblock %}
+{% block page %}it{% endblock %}
+
+{% block content %}
+{% url 'v2:booking' as u_booking %}
+{% url 'v2:digitalisierung' as u_digitalisierung %}
+{% url 'v2:home' as u_home %}
+{% url 'v2:it_projektleitung' as u_it_projektleitung %}
+{% url 'v2:it_support' as u_it_support %}
+{% url 'v2:softwareentwicklung' as u_softwareentwicklung %}
+<section class="sp-hero it-hero">
+  <div class="sp-stage">
+    <div class="sp-text">
+      <p class="crumb">{% blocktrans trimmed %}<a href="{{ u_home }}">Startseite</a> / IT für KMU{% endblocktrans %}</p>
+      <h1 class="h1">{% blocktrans trimmed %}IT für KMU&nbsp;– ohne eigene IT-Abteilung.{% endblocktrans %}</h1>
+      <div class="sp-more">
+        <p class="lead">{% blocktrans trimmed %}Sie brauchen keine eigene Informatik, um digital effizient zu arbeiten. Wir digitalisieren Ihre Abläufe, bauen, was fehlt, und führen Ihre IT-Projekte bis zum Ziel. Bei uns sprechen Sie immer mit der Person, die auch die Arbeit macht.{% endblocktrans %}</p>
+        <div class="sp-row">{% blocktrans trimmed %}<a class="btn" href="{{ u_booking }}">Kostenloses Erstgespräch buchen</a>{% endblocktrans %}</div>
+      </div>
+      {% trans "5 Zettel, 5 Zuständige" as t_full %}{% trans "Noch {n}" as t_left %}{% trans "Ein Ansprechpartner." as t_done %}
+      <p class="tally" aria-hidden="true" data-full="{{ t_full }}" data-left="{{ t_left }}" data-done="{{ t_done }}"><i></i><span>{{ t_full }}</span></p>
+    </div>
+    <div class="sp-vis it-vis" aria-hidden="true">
+      <img class="deco" src="{% static 'v3/scene/succ.webp' %}" alt="" width="354" height="355" style="left:41%;bottom:calc(1.5% + var(--slack));transform:rotate(-10deg);width:clamp(96px,21cqmin,150px)">
+      <div class="bcard">
+        <span class="brand"><svg class="mark" viewBox="0 0 512 512"><path fill="#FFFFFF" fill-rule="evenodd" d="M 269.5 118.5 A 30.5 30.5 0 0 1 330.5 118.5 L 330.5 322.5 A 38 38 0 0 0 368.5 360.5 L 393.5 360.5 A 30.5 30.5 0 0 1 393.5 421.5 L 202 421.5 A 120 120 0 0 1 202 181.5 L 251.5 181.5 A 18 18 0 0 0 269.5 163.5 Z M 253.5 242.5 A 16 16 0 0 1 269.5 258.5 L 269.5 344.5 A 16 16 0 0 1 253.5 360.5 L 202 360.5 A 59 59 0 0 1 202 242.5 Z"></path><circle cx="393.5" cy="208" r="34" fill="#F48B2D"></circle></svg><span class="word">{% blocktrans trimmed %}datalization{% endblocktrans %}</span></span>
+        <p>{% blocktrans trimmed %}<b>Einfache Lösungen schaffen<i></i></b>{% endblocktrans %}</p>
+      </div>
+      <p class="note hand" style="--x:5;--y:7;--r:-7;--ex:-80;--ey:-46;--rr:-26;--c:#F6B25C">{% blocktrans trimmed %}IT-Problem? Den Neffen fragen.{% endblocktrans %}</p>
+      <p class="note hand" style="--x:53;--y:4;--r:5;--ex:84;--ey:-50;--rr:30;--c:#F3DE92">{% blocktrans trimmed %}Drucker: aus- und wieder einschalten{% endblocktrans %}</p>
+      <p class="note hand" style="--x:29;--y:33;--r:-3;--ex:-104;--ey:16;--rr:-34;--c:#F9CB90">{% blocktrans trimmed %}Passwort klebt unter der Tastatur{% endblocktrans %}</p>
+      <p class="note hand" style="--x:4;--y:61;--r:6;--ex:-84;--ey:52;--rr:24;--c:#EFE8DA">{% blocktrans trimmed %}Backup?? Macht doch die Cloud.{% endblocktrans %}</p>
+      <p class="note hand" style="--x:55;--y:59;--r:-8;--ex:88;--ey:56;--rr:-28;--c:#F2A64A">{% blocktrans trimmed %}Excel-Makro: NICHT anfassen!{% endblocktrans %}</p>
+    </div>
+  </div>
+</section>
+<div class="sp-intro"></div>
+<section class="sp-sec">
+  <div class="sp-head"><h2 class="h2">{% blocktrans trimmed %}Vier Leistungen, ein Ansprechpartner{% endblocktrans %}</h2></div>
+  <div class="it-row">
+    <div class="it-pic" data-g="2" aria-hidden="true"></div>
+    <div class="it-txt"><h3>{% blocktrans trimmed %}Digitalisierung{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Ihre Daten sauber aus den alten Systemen holen und Wiederkehrendes automatisieren, ohne Datenverlust.{% endblocktrans %}</p><a class="link" href="{{ u_digitalisierung }}">{% blocktrans trimmed %}Mehr zur Digitalisierung{% endblocktrans %}</a></div>
+  </div>
+  <div class="it-row">
+    <div class="it-pic" data-g="3" aria-hidden="true"></div>
+    <div class="it-txt"><h3>{% blocktrans trimmed %}Softwareentwicklung{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Kundenportale, interne Tools und Schnittstellen dort, wo Standardsoftware aufhört.{% endblocktrans %}</p><a class="link" href="{{ u_softwareentwicklung }}">{% blocktrans trimmed %}Mehr zur Softwareentwicklung{% endblocktrans %}</a></div>
+  </div>
+  <div class="it-row">
+    <div class="it-pic" data-g="5" aria-hidden="true"></div>
+    <div class="it-txt"><h3>{% blocktrans trimmed %}IT-Projektleitung{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Ihr Projekt sauber geführt: Anforderungen, Anbieterwahl, Koordination bis zum Go-live. Das gilt auch, wenn wir es nicht selbst bauen.{% endblocktrans %}</p><a class="link" href="{{ u_it_projektleitung }}">{% blocktrans trimmed %}Mehr zur IT-Projektleitung{% endblocktrans %}</a></div>
+  </div>
+  <div class="it-row">
+    <div class="it-pic" data-g="6" aria-hidden="true"></div>
+    <div class="it-txt"><h3>{% blocktrans trimmed %}IT-Support &amp; Microsoft 365{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Lizenzen, Microsoft-365-Betrieb und Mail-Umstellungen – ein Ansprechpartner für Ihre IT im Alltag.{% endblocktrans %}</p><a class="link" href="{{ u_it_support }}">{% blocktrans trimmed %}Mehr zu IT-Support &amp; Microsoft 365{% endblocktrans %}</a></div>
+  </div>
+</section>
+<section class="end slim">
+  <div class="cta">
+    <div class="cta-text">
+      <h2 class="h2">{% blocktrans trimmed %}Was braucht Ihr Betrieb wirklich?{% endblocktrans %}</h2>
+      <p class="lead">{% blocktrans trimmed %}Das finden wir im kostenlosen Erstgespräch heraus – ehrlich und unverbindlich.{% endblocktrans %}</p>
+      <div class="cta-row">{% blocktrans trimmed %}<a class="btn" href="{{ u_booking }}">Kostenloses Erstgespräch buchen</a>{% endblocktrans %}</div>
+    </div>
+    <figure class="cup">
+      <img class="c1" src="{% static 'v3/scene/7a.webp' %}" alt="{% trans "Eine Tasse Kaffee von oben" %}" width="809" height="907" loading="lazy">
+      <img class="c2" src="{% static 'v3/scene/capp.webp' %}" alt="{% trans "Ein Cappuccino von oben" %}" width="505" height="550" loading="lazy">
+      <img class="c3" src="{% static 'v3/scene/plate.webp' %}" alt="{% trans "Ein Teller mit Guetzli und Schokolade" %}" width="517" height="518" loading="lazy">
+      <figcaption class="hand">{% blocktrans trimmed %}Kaffee oder Cappuccino? Beides steht bereit.{% endblocktrans %}</figcaption>
+    </figure>
+  </div>
+</section>
+{% endblock %}

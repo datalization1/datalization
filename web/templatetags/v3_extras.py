@@ -1,17 +1,21 @@
 """
 Template-Tags für die Vorschau des Scroll-Relaunchs (v3).
 
-v3_assets: Das Szenen-Skript (static/v3/js/v3.js) setzt Bild- und Videonamen selbst
+v3_assets: Das Szenen-Skript (static/v3/js/v3.js) setzt Bild-, Video- und Maskennamen selbst
 zusammen. Mit CompressedManifestStaticFilesStorage heissen die Dateien nach
 `collectstatic` aber `knife.<hash>.webp`. Dieses Tag schreibt für eine Namensliste die
 endgültigen Adressen als JSON in die Seite; das Skript liest sie über
 `document.getElementById('v3-assets')`.
 
     {% v3_assets "scene/knife.webp scene/t1.webp" %}
+    {% v3_assets "scene/* loops/* masks/*" %}      {# * = alle Dateien des Ordners #}
 """
 import json
+import os
+from functools import lru_cache
 
 from django import template
+from django.contrib.staticfiles import finders
 from django.contrib.staticfiles.storage import staticfiles_storage
 from django.utils.safestring import mark_safe
 
@@ -20,11 +24,25 @@ register = template.Library()
 PREFIX = "v3/"
 
 
+@lru_cache(maxsize=None)
+def _folder(folder):
+    path = finders.find(PREFIX + folder)
+    if not path or not os.path.isdir(path):
+        return ()
+    return tuple(sorted(f"{folder}/{f}" for f in os.listdir(path) if not f.startswith(".")))
+
+
+def _expand(names):
+    for name in (names or "").split():
+        if name.endswith("/*"):
+            yield from _folder(name[:-2])
+        else:
+            yield name
+
+
 @register.simple_tag
 def v3_assets(names):
-    urls = {}
-    for name in (names or "").split():
-        urls[name] = staticfiles_storage.url(PREFIX + name)
+    urls = {name: staticfiles_storage.url(PREFIX + name) for name in _expand(names)}
     data = json.dumps(urls, separators=(",", ":"))
     # JSON in <script> sicher machen (kein </script>-Ausbruch möglich).
     data = data.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")

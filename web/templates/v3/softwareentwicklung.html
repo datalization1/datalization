@@ -1,0 +1,87 @@
+{% extends "v3/base.html" %}
+{% load i18n static %}
+{% get_current_language as LANGUAGE_CODE %}
+
+{% block title %}{% trans "Individuelle Softwareentwicklung für KMU | Datalization Zofingen" %}{% endblock %}
+{% block meta_description %}{% trans "Aus Ihrer Idee wird eine einfache Lösung: massgeschneiderte Software von A bis Z – Webanwendungen, Schnittstellen, Odoo-Erweiterungen und Automatisierungen. Für kleine Betriebe, zum Festpreis." %}{% endblock %}
+{% block og_title %}{% trans "Aus Ihrer Idee wird eine einfache Lösung." %}{% endblock %}
+{% block page %}sw{% endblock %}
+
+{% block content %}
+{% url 'v2:booking' as u_booking %}
+{% url 'v2:digitalisierung' as u_digitalisierung %}
+{% url 'v2:home' as u_home %}
+{% url 'v2:it_fuer_kmu' as u_it_fuer_kmu %}
+<section class="sp-hero">
+  <div class="sp-stage">
+    <div class="sp-text">
+      <p class="crumb">{% blocktrans trimmed %}<a href="{{ u_home }}">Startseite</a> / <a href="{{ u_it_fuer_kmu }}">IT für KMU</a> / Softwareentwicklung{% endblocktrans %}</p>
+      <h1 class="h1">{% blocktrans trimmed %}Aus Ihrer Idee wird eine einfache Lösung.{% endblocktrans %}</h1>
+      <div class="sp-more">
+        <p class="lead">{% blocktrans trimmed %}Sie haben eine Idee und wollen daraus eine einfache Lösung machen – genau da kommen wir ins Spiel. Wir setzen sie von A bis Z um: massgeschneidert auf Ihre Ansprüche. Keine Software von der Stange, sondern das Werkzeug, das genau zu Ihrem Ablauf passt.{% endblocktrans %}</p>
+        <div class="sp-row">{% blocktrans trimmed %}<a class="btn" href="{{ u_booking }}">Kostenloses Erstgespräch</a>{% endblocktrans %}</div>
+      </div>
+      {% trans "3 Wünsche auf Zetteln" as t_full %}{% trans "Noch {n}" as t_left %}{% trans "Eine Lösung, die passt." as t_done %}
+      <p class="tally" aria-hidden="true" data-full="{{ t_full }}" data-left="{{ t_left }}" data-done="{{ t_done }}"><i></i><span>{{ t_full }}</span></p>
+    </div>
+    <div class="sp-vis sw-vis" aria-hidden="true">
+      <div class="app">
+        {% trans "Entwurf" as s_draft %}{% trans "Läuft" as s_live %}<p class="app-top"><b>{% trans "Werkstatt Muster" %}</b><span data-draft="{{ s_draft }}" data-live="{{ s_live }}">{{ s_draft }}</span></p>
+        <div class="blk"><i class="sk hand">{% blocktrans trimmed %}Kalender?{% endblocktrans %}</i><div class="re"><small>{% blocktrans trimmed %}Freie Termine diese Woche{% endblocktrans %}</small><div class="days">{% blocktrans trimmed %}<span>Mo</span><span>Di</span><span class="on">Mi</span><span>Do</span><span>Fr</span>{% endblocktrans %}</div></div></div>
+        <div class="blk"><i class="sk hand">{% blocktrans trimmed %}Offerte?{% endblocktrans %}</i><div class="re send">{% blocktrans trimmed %}<span><b>Offerte 2041</b><br><small>bereit zum Versand</small></span><i>Senden</i>{% endblocktrans %}</div></div>
+        <div class="blk"><i class="sk hand">{% blocktrans trimmed %}Heute?{% endblocktrans %}</i><div class="re today">{% blocktrans trimmed %}<span><b>08:00</b>Service</span><span><b>10:30</b>Abholung</span><span><b>14:00</b>Beratung</span>{% endblocktrans %}</div></div>
+        <p class="fine">{% blocktrans trimmed %}Beispielansicht mit erfundenen Daten{% endblocktrans %}</p>
+      </div>
+      <p class="note hand" style="--x:3;--y:5;--r:-7;--ex:34;--ey:16;--rr:10;--c:#F6B25C">{% blocktrans trimmed %}Kunden sollen selber Termine buchen{% endblocktrans %}</p>
+      <p class="note hand" style="--x:1;--y:37;--r:5;--ex:38;--ey:6;--rr:-8;--c:#F3DE92">{% blocktrans trimmed %}Offerte per Knopfdruck{% endblocktrans %}</p>
+      <p class="note hand" style="--x:5;--y:66;--r:-4;--ex:34;--ey:-4;--rr:9;--c:#F9CB90">{% blocktrans trimmed %}Am Morgen sehen, was heute ansteht{% endblocktrans %}</p>
+    </div>
+  </div>
+</section>
+<div class="sp-intro"></div>
+<section class="sp-sec">
+  <div class="sp-head"><h2 class="h2">{% blocktrans trimmed %}Was wir für Sie entwickeln{% endblocktrans %}</h2></div>
+  <div class="da-do">
+    <div class="da-pic" data-g="3" aria-hidden="true"></div>
+    <div class="rows">
+      <article><h3>{% blocktrans trimmed %}Webanwendungen &amp; interne Tools{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Vom Kundenportal bis zum internen Werkzeug: Anwendungen, die genau den Ablauf abbilden, für den es keine passende Standardsoftware gibt.{% endblocktrans %}</p></article>
+      <article><h3>{% blocktrans trimmed %}Schnittstellen &amp; Odoo-Erweiterungen{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Wir verbinden Ihre Systeme über Schnittstellen und bauen Odoo-Erweiterungen genau dort, wo die Standardfunktionen aufhören.{% endblocktrans %}</p></article>
+      <article><h3>{% blocktrans trimmed %}Automatisierung{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Wiederkehrende Aufgaben übernimmt der Computer: Daten übernehmen, Dokumente erzeugen, Abläufe im Hintergrund auslösen.{% endblocktrans %}</p></article>
+    </div>
+  </div>
+</section>
+<section class="sp-sec paper">
+  <div class="sp-head"><h2 class="h2">{% blocktrans trimmed %}So entsteht Ihre Lösung{% endblocktrans %}</h2></div>
+  <div class="rows four">
+    <article><span class="n">01</span><h3>{% blocktrans trimmed %}Idee verstehen{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Wir schauen uns Ihre Idee und Ihren Ablauf genau an – was soll am Ende einfacher sein?{% endblocktrans %}</p></article>
+    <article><span class="n">02</span><h3>{% blocktrans trimmed %}Konzept &amp; Festpreis{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Sie erhalten einen konkreten Vorschlag mit klarem Umfang und Festpreisofferte. Erst dann entscheiden Sie.{% endblocktrans %}</p></article>
+    <article><span class="n">03</span><h3>{% blocktrans trimmed %}Entwicklung{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Wir bauen die Lösung massgeschneidert – in Etappen, die Sie sehen und mitsteuern können.{% endblocktrans %}</p></article>
+    <article><span class="n">04</span><h3>{% blocktrans trimmed %}Betrieb &amp; Wartung{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Die Lösung geht live und bleibt gepflegt. Wir bleiben erreichbar – Sie bleiben selbständig.{% endblocktrans %}</p></article>
+  </div>
+</section>
+<section class="sp-sec">
+  <div class="sp-head"><h2 class="h2">{% blocktrans trimmed %}Was Sie am Ende haben{% endblocktrans %}</h2></div>
+  <ul class="ticks">
+    <li>{% blocktrans trimmed %}Software, die genau zu Ihrem Ablauf passt – nicht umgekehrt.{% endblocktrans %}</li>
+    <li>{% blocktrans trimmed %}Eine einfache Lösung statt eines weiteren komplizierten Tools.{% endblocktrans %}</li>
+    <li>{% blocktrans trimmed %}Einen Ansprechpartner, der sie gebaut hat und weiter pflegt.{% endblocktrans %}</li>
+    <li>{% blocktrans trimmed %}Klare Kosten – Festpreis statt offener Rechnung.{% endblocktrans %}</li>
+  </ul>
+  <p class="more">{% blocktrans trimmed %}<a class="link" href="{{ u_digitalisierung }}">Bestehende Abläufe digitalisieren: Digitalisierung</a>{% endblocktrans %}</p>
+</section>
+<section class="end slim">
+  <div class="cta">
+    <div class="cta-text">
+      <h2 class="h2">{% blocktrans trimmed %}Welche Idee tragen Sie mit sich herum?{% endblocktrans %}</h2>
+      <p class="lead">{% blocktrans trimmed %}Erzählen Sie sie uns im kostenlosen Erstgespräch. Vor jedem Projekt erhalten Sie eine Festpreisofferte, damit Sie wissen, woran Sie sind.{% endblocktrans %}</p>
+      <div class="cta-row">{% blocktrans trimmed %}<a class="btn" href="{{ u_booking }}">Kostenloses Erstgespräch</a>{% endblocktrans %}</div>
+    </div>
+    <figure class="cup">
+      <img class="c1" src="{% static 'v3/scene/7a.webp' %}" alt="{% trans "Eine Tasse Kaffee von oben" %}" width="809" height="907" loading="lazy">
+      <img class="c2" src="{% static 'v3/scene/capp.webp' %}" alt="{% trans "Ein Cappuccino von oben" %}" width="505" height="550" loading="lazy">
+      <img class="c3" src="{% static 'v3/scene/plate.webp' %}" alt="{% trans "Ein Teller mit Guetzli und Schokolade" %}" width="517" height="518" loading="lazy">
+      <figcaption class="hand">{% blocktrans trimmed %}Kaffee oder Cappuccino? Beides steht bereit.{% endblocktrans %}</figcaption>
+    </figure>
+  </div>
+</section>
+{% endblock %}

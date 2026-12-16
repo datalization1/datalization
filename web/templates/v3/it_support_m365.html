@@ -1,0 +1,76 @@
+{% extends "v3/base.html" %}
+{% load i18n static %}
+{% get_current_language as LANGUAGE_CODE %}
+
+{% block title %}{% if LANGUAGE_CODE == 'de' %}IT-Support &amp; Microsoft 365 für KMU | Datalization Zofingen{% else %}IT support &amp; Microsoft 365 for SMEs | Datalization Zofingen{% endif %}{% endblock %}
+{% block meta_description %}{% if LANGUAGE_CODE == 'de' %}Microsoft-365-Betrieb, Lizenzen und Mail-Umstellungen für kleine Betriebe – ein fester Ansprechpartner statt Hotline. IT-Support in der Region Zofingen.{% else %}Microsoft 365 operations, licences and mail migrations for small businesses – one fixed contact instead of a hotline. IT support in the Zofingen region.{% endif %}{% endblock %}
+{% block og_title %}{% if LANGUAGE_CODE == 'de' %}IT-Support &amp; Microsoft 365 – Ihre IT läuft, Sie arbeiten{% else %}IT support &amp; Microsoft 365 – your IT runs, you work{% endif %}{% endblock %}
+{% block page %}sup{% endblock %}
+
+{% block content %}
+{% url 'v2:booking' as u_booking %}
+{% url 'v2:digitalisierung' as u_digitalisierung %}
+{% url 'v2:home' as u_home %}
+{% url 'v2:it_fuer_kmu' as u_it_fuer_kmu %}
+{% url 'v2:it_projektleitung' as u_it_projektleitung %}
+<section class="sp-hero">
+  <div class="sp-stage">
+    <div class="sp-text">
+      <p class="crumb">{% blocktrans trimmed %}<a href="{{ u_home }}">Startseite</a> / <a href="{{ u_it_fuer_kmu }}">IT für KMU</a> / IT-Support &amp; Microsoft 365{% endblocktrans %}</p>
+      <h1 class="h1">{% blocktrans trimmed %}IT-Support &amp; Microsoft 365&nbsp;– Ihre IT läuft, Sie arbeiten.{% endblocktrans %}</h1>
+      <div class="sp-more">
+        <p class="lead">{% blocktrans trimmed %}Lizenzen verwalten, E-Mail umstellen, bei Problemen jemanden erreichen: Nebenbei erledigt, kostet das ein KMU Nerven und Zeit. Wir übernehmen Ihren Microsoft-365-Betrieb und den IT-Support – von der richtigen Lizenz bis zur sicheren E-Mail – als ein Ansprechpartner, der erreichbar bleibt.{% endblocktrans %}</p>
+        <div class="sp-row">{% blocktrans trimmed %}<a class="btn" href="{{ u_booking }}">Kostenloses Erstgespräch buchen</a>{% endblocktrans %}</div>
+      </div>
+      {% trans "5 Meldungen vor dem ersten Kaffee" as t_full %}{% trans "Noch {n}" as t_left %}{% trans "Läuft." as t_done %}
+      <p class="tally" aria-hidden="true" data-full="{{ t_full }}" data-left="{{ t_left }}" data-done="{{ t_done }}"><i></i><span>{{ t_full }}</span></p>
+    </div>
+    <div class="sp-vis sup-vis" aria-hidden="true">
+      <img class="capp" src="{% static 'v3/scene/capp.webp' %}" alt="" width="505" height="550">
+      <div class="toasts">
+        <div class="calm"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" fill="#F48B2D"></circle><path d="M14 24.5l7 7 13-14" stroke="#0A0A0A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg><b>{% blocktrans trimmed %}Alles läuft.{% endblocktrans %}</b><span>{% blocktrans trimmed %}Heute keine Meldungen.{% endblocktrans %}</span></div>
+        <div class="toast" style="--i:0;--r:-2;--x:-5"><i></i>{% blocktrans trimmed %}<b>Microsoft 365</b><span>Lizenz läuft morgen ab</span>{% endblocktrans %}</div>
+        <div class="toast" style="--i:1;--r:1.5;--x:4"><i class="w"></i>{% blocktrans trimmed %}<b>Postfach</b><span>zu 99 % voll</span>{% endblocktrans %}</div>
+        <div class="toast" style="--i:2;--r:-1;--x:-2"><i></i>{% blocktrans trimmed %}<b>Update fehlgeschlagen</b><span>3. Versuch</span>{% endblocktrans %}</div>
+        <div class="toast" style="--i:3;--r:2;--x:6"><i class="w"></i>{% blocktrans trimmed %}<b>Neue Mitarbeiterin am Montag</b><span>Konto und Laptop fehlen noch</span>{% endblocktrans %}</div>
+        <div class="toast" style="--i:4;--r:-1.5;--x:-4"><i></i>{% blocktrans trimmed %}<b>Drucker</b><span>ist offline</span>{% endblocktrans %}</div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="sp-intro"></div>
+<section class="sp-sec">
+  <div class="sp-head"><h2 class="h2">{% blocktrans trimmed %}Was wir für Sie übernehmen{% endblocktrans %}</h2></div>
+  <div class="da-do">
+    <div class="da-pic" data-g="6" aria-hidden="true"></div>
+    <div class="rows">
+      <article><h3>{% blocktrans trimmed %}Microsoft 365 &amp; Lizenzen{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Die richtigen Lizenzen beschaffen und verwalten – fair dimensioniert über den Distributor ALSO, ohne für Funktionen zu zahlen, die Sie nicht nutzen.{% endblocktrans %}</p></article>
+      <article><h3>{% blocktrans trimmed %}E-Mail &amp; Umstellungen{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Umzug auf Microsoft 365, eigene Domain, saubere Postfächer – eine Umstellung ohne verlorene E-Mails und ohne Ausfall.{% endblocktrans %}</p></article>
+      <article><h3>{% blocktrans trimmed %}Laufender Support{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Ein fester Ansprechpartner für den IT-Alltag: Wenn etwas klemmt, erreichen Sie eine Person, die hilft – keine anonyme Hotline.{% endblocktrans %}</p></article>
+      <article><h3>{% blocktrans trimmed %}Geräte &amp; Einrichtung{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Neue Mitarbeitende, neue Geräte: Einrichtung, Zugänge und ein solider Grundschutz, damit alles vom ersten Tag an läuft.{% endblocktrans %}</p></article>
+    </div>
+  </div>
+</section>
+<section class="sp-sec paper">
+  <div class="sp-head" style="margin-bottom:0">
+    <h2 class="h2">{% blocktrans trimmed %}Alles aus einer Hand{% endblocktrans %}</h2>
+    <p class="lead wide">{% blocktrans trimmed %}Sie bekommen Lizenzen, Betrieb und Support aus einer Hand – von jemandem, der auch Ihre Abläufe und Software kennt. So passt Ihre IT zusammen, statt aus Einzelteilen verschiedener Anbieter zu bestehen. Und wenn ein Projekt grösser wird, führen wir es für Sie.{% endblocktrans %}</p>
+  </div>
+  <p class="more">{% blocktrans trimmed %}<a class="link" href="{{ u_it_projektleitung }}">IT-Projektleitung</a><a class="link" href="{{ u_digitalisierung }}">Digitalisierung</a>{% endblocktrans %}</p>
+</section>
+<section class="end slim">
+  <div class="cta">
+    <div class="cta-text">
+      <h2 class="h2">{% blocktrans trimmed %}Was braucht Ihre IT im Alltag?{% endblocktrans %}</h2>
+      <p class="lead">{% blocktrans trimmed %}Was Ihr Betrieb an Support und Microsoft 365 braucht, klären wir im kostenlosen Erstgespräch – ohne Verpflichtung.{% endblocktrans %}</p>
+      <div class="cta-row">{% blocktrans trimmed %}<a class="btn" href="{{ u_booking }}">Kostenloses Erstgespräch buchen</a>{% endblocktrans %}</div>
+    </div>
+    <figure class="cup">
+      <img class="c1" src="{% static 'v3/scene/7a.webp' %}" alt="{% trans "Eine Tasse Kaffee von oben" %}" width="809" height="907" loading="lazy">
+      <img class="c2" src="{% static 'v3/scene/capp.webp' %}" alt="{% trans "Ein Cappuccino von oben" %}" width="505" height="550" loading="lazy">
+      <img class="c3" src="{% static 'v3/scene/plate.webp' %}" alt="{% trans "Ein Teller mit Guetzli und Schokolade" %}" width="517" height="518" loading="lazy">
+      <figcaption class="hand">{% blocktrans trimmed %}Kaffee oder Cappuccino? Beides steht bereit.{% endblocktrans %}</figcaption>
+    </figure>
+  </div>
+</section>
+{% endblock %}

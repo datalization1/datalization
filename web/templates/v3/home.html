@@ -1,0 +1,216 @@
+{% extends "v3/base.html" %}
+{% load i18n static %}
+{% get_current_language as LANGUAGE_CODE %}
+
+{% block title %}{% trans "ERP & CRM für Kleinbetriebe | Odoo Partner Zofingen – Datalization" %}{% endblock %}
+{% block meta_description %}{% trans "Geschäftssoftware, Automatisierung und saubere Daten für kleine Betriebe. Odoo-Einführung mit Festpreisofferte. Kostenloses Erstgespräch in der Region Zofingen." %}{% endblock %}
+{% block og_title %}{% trans "Ihr Betrieb in einem System – statt in fünf Programmen." %}{% endblock %}
+{% load v3_extras %}
+{% block page %}home{% endblock %}
+{% block assets %}{% v3_assets "scene/* loops/* masks/* film/*" %}{% endblock %}
+
+{% block content %}
+{% url 'v2:booking' as u_booking %}
+{% url 'v2:data_analytics' as u_data_analytics %}
+{% url 'v2:digitalisierung' as u_digitalisierung %}
+{% url 'v2:it_projektleitung' as u_it_projektleitung %}
+{% url 'v2:it_support' as u_it_support %}
+{% url 'v2:monekey' as u_monekey %}
+{% url 'v2:odoo' as u_odoo %}
+{% url 'v2:softwareentwicklung' as u_softwareentwicklung %}
+{% url 'v2:ueber_datalization' as u_ueber_datalization %}
+<section class="hero" id="top">
+  <div class="hero-stage">
+    <div class="hero-copy">
+      <h1 class="slogan">{% blocktrans trimmed %}Einfache<br>Lösungen<br>schaffen{% endblocktrans %}<span class="dot" aria-hidden="true"></span><span class="sr">.</span></h1>
+      <div class="hero-side">
+        <p>{% blocktrans trimmed %}Datalization bringt Ruhe in die IT von KMU: Geschäftssoftware, Automatisierung und saubere Daten aus einer Hand. Für Betriebe ohne eigene IT-Abteilung, in der Region Zofingen und darüber hinaus.{% endblocktrans %}</p>
+        <div class="hero-cta">
+          {% blocktrans trimmed %}<a class="btn" href="{{ u_booking }}">Kostenloses Erstgespräch</a>
+          <span class="partner">Odoo Learning-Partner</span>{% endblocktrans %}
+        </div>
+      </div>
+    </div>
+    <div class="clutter" aria-hidden="true"></div>
+    {% trans "Scrollen Sie. Wir räumen auf." as h_start %}{% trans "Noch {n} Dinge auf dem Tisch" as h_left %}{% trans "Kaffee, Guetzli und Pflanze bleiben." as h_done %}
+    <p class="status" aria-hidden="true" data-start="{{ h_start }}" data-left="{{ h_left }}" data-done="{{ h_done }}"><i></i><span>{{ h_start }}</span></p>
+  </div>
+</section>
+
+<section class="film" id="alltag">
+  <div class="film-stage">
+    <div class="film-text">
+      <h2 class="h2">{% blocktrans trimmed %}<span>Fünf Fernbedienungen.</span> <span>Eine würde reichen.</span>{% endblocktrans %}</h2>
+      <p class="lead">{% blocktrans trimmed %}So sieht es in vielen Betrieben aus, nur mit Programmen statt Fernbedienungen. Einfach heisst für uns: weglassen, was niemand braucht.{% endblocktrans %}</p>
+      {% trans "5 Fernbedienungen, 1 Fernseher" as f0 %}{% trans "Noch 4" as f1 %}{% trans "Noch 3" as f2 %}{% trans "Noch 2" as f3 %}{% trans "Noch 1" as f4 %}{% trans "Keine ist auch keine Lösung." as f5 %}{% trans "Eine. Mit einer Taste." as f6 %}
+      <p class="tally" aria-hidden="true" data-steps="{{ f0 }}|{{ f1 }}|{{ f2 }}|{{ f3 }}|{{ f4 }}|{{ f5 }}|{{ f6 }}"><i></i><span>{{ f0 }}</span></p>
+    </div>
+    <div class="film-vis">
+      <canvas width="960" height="960" role="img" aria-label="{% trans "Kurzfilm: Fünf Fernbedienungen rutschen nacheinander vom Tisch. Übrig bleibt eine einzige mit einer Taste." %}"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="system" id="system">
+  <div class="sys-stage">
+    <div class="sys-text">
+      <h2 class="h2">{% blocktrans trimmed %}Ihr Betrieb in einem System{% endblocktrans %}</h2>
+      <p class="lead">{% blocktrans trimmed %}Offerten, Rechnungen, Lager, Projekte und Buchhaltung an einem Ort – statt in fünf Programmen und zwanzig Excel-Listen.{% endblocktrans %}</p>
+      <a class="link" href="{{ u_odoo }}">{% blocktrans trimmed %}Mehr zur Geschäftssoftware{% endblocktrans %}</a>
+    </div>
+    <div class="sys-device" aria-hidden="true">
+      <div class="tablet">
+        <img src="{% static 'v3/scene/tablet.webp' %}" alt="" width="1094" height="866">
+        <div class="screen">
+          <div class="win" style="--old:#EDE3CF"><div class="win-bar">{% blocktrans trimmed %}<span class="old">Offerte_final_v3.xlsx</span><span class="new">Offerten</span>{% endblocktrans %}</div><div class="win-body b-lines"></div></div>
+          <div class="win" style="--old:#D9E2EA"><div class="win-bar">{% blocktrans trimmed %}<span class="old">Rechnungen NEU (2).doc</span><span class="new">Rechnungen</span>{% endblocktrans %}</div><div class="win-body b-table"></div></div>
+          <div class="win" style="--old:#E4E4E0"><div class="win-bar">{% blocktrans trimmed %}<span class="old">Lagerliste_Kopie.xlsx</span><span class="new">Lager</span>{% endblocktrans %}</div><div class="win-body b-grid"></div></div>
+          <div class="win" style="--old:#EADFE3"><div class="win-bar">{% blocktrans trimmed %}<span class="old">Projekte_alt_2.mpp</span><span class="new">Projekte</span>{% endblocktrans %}</div><div class="win-body b-kanban"></div></div>
+          <div class="win" style="--old:#DFE8DD"><div class="win-bar">{% blocktrans trimmed %}<span class="old">Buha_2024_definitiv.xls</span><span class="new">Buchhaltung</span>{% endblocktrans %}</div><div class="win-body b-bars"></div></div>
+          <div class="win one"><i></i>{% blocktrans trimmed %}Ein System.{% endblocktrans %}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="svc" id="leistungen">
+  <div class="svc-head">
+    <h2 class="h2">{% blocktrans trimmed %}Expertise aus einer Hand{% endblocktrans %}</h2>
+    <p class="lead">{% blocktrans trimmed %}Von der Geschäftssoftware über eigene Anwendungen bis zum IT-Betrieb: Datalization deckt ab, was ein Betrieb für seine Digitalisierung braucht – und verbindet es zu einem Ganzen.{% endblocktrans %}</p>
+  </div>
+  <div class="svc-body">
+    <div class="svc-stage" aria-hidden="true"></div>
+    <ul class="svc-list">
+      <li class="svc-item">
+        <h3>{% blocktrans trimmed %}Odoo &amp; Geschäftssoftware{% endblocktrans %}</h3>
+        <p>{% blocktrans trimmed %}Einführung, Einrichtung und Schulung – Offerten, Rechnungen, Lager, Projekte und Buchhaltung in einem System.{% endblocktrans %}</p>
+        <p class="off"><i></i>{% blocktrans trimmed %}Räumt vom Tisch: Rechenstreifen, Belegstapel und Stempel.{% endblocktrans %}</p>
+        <a class="link" href="{{ u_odoo }}">{% blocktrans trimmed %}Mehr zu Odoo{% endblocktrans %}</a>
+      </li>
+      <li class="svc-item">
+        <h3>{% blocktrans trimmed %}Digitalisierung &amp; Datenübernahme{% endblocktrans %}</h3>
+        <p>{% blocktrans trimmed %}Abläufe aufnehmen, Papier ablösen, Daten verlustfrei aus alten Systemen übernehmen.{% endblocktrans %}</p>
+        <p class="off"><i></i>{% blocktrans trimmed %}Räumt vom Tisch: Papierstapel und Ordner.{% endblocktrans %}</p>
+        <a class="link" href="{{ u_digitalisierung }}">{% blocktrans trimmed %}Mehr zur Digitalisierung{% endblocktrans %}</a>
+      </li>
+      <li class="svc-item">
+        <h3>{% blocktrans trimmed %}Softwareentwicklung{% endblocktrans %}</h3>
+        <p>{% blocktrans trimmed %}Apps, Kundenportale und Schnittstellen, wenn Standardsoftware nicht reicht.{% endblocktrans %}</p>
+        <p class="off"><i></i>{% blocktrans trimmed %}Räumt vom Tisch: Skizzen auf dem Block und Klebezettel.{% endblocktrans %}</p>
+        <a class="link" href="{{ u_softwareentwicklung }}">{% blocktrans trimmed %}Mehr zur Softwareentwicklung{% endblocktrans %}</a>
+      </li>
+      <li class="svc-item">
+        <h3>{% blocktrans trimmed %}Daten &amp; Analyse{% endblocktrans %}</h3>
+        <p>{% blocktrans trimmed %}Saubere Daten, automatische Auswertungen und Dashboards – Ihre Zahlen auf einen Blick.{% endblocktrans %}</p>
+        <p class="off"><i></i>{% blocktrans trimmed %}Räumt vom Tisch: ausgedruckte Tabellen, Leuchtstift und Lupe.{% endblocktrans %}</p>
+        <a class="link" href="{{ u_data_analytics }}">{% blocktrans trimmed %}Mehr zu Daten &amp; Analyse{% endblocktrans %}</a>
+      </li>
+      <li class="svc-item">
+        <h3>{% blocktrans trimmed %}IT-Projektleitung{% endblocktrans %}</h3>
+        <p>{% blocktrans trimmed %}Planung, Anbieter-Koordination und Einführung – Ihr IT-Projekt sauber geführt bis zum Ziel.{% endblocktrans %}</p>
+        <p class="off"><i></i>{% blocktrans trimmed %}Räumt vom Tisch: vollgekritzelte Agenda und Visitenkarten-Sammlung.{% endblocktrans %}</p>
+        <a class="link" href="{{ u_it_projektleitung }}">{% blocktrans trimmed %}Mehr zur IT-Projektleitung{% endblocktrans %}</a>
+      </li>
+      <li class="svc-item">
+        <h3>{% blocktrans trimmed %}IT-Support &amp; Microsoft 365{% endblocktrans %}</h3>
+        <p>{% blocktrans trimmed %}Lizenzen, Geräte, E-Mail und Sicherheit – damit Ihre IT läuft und Sie arbeiten können.{% endblocktrans %}</p>
+        <p class="off"><i></i>{% blocktrans trimmed %}Räumt vom Tisch: Kabelsalat.{% endblocktrans %}</p>
+        <a class="link" href="{{ u_it_support }}">{% blocktrans trimmed %}Mehr zum IT-Support{% endblocktrans %}</a>
+      </li>
+    </ul>
+  </div>
+  <p class="tools">{% blocktrans trimmed %}<b>Werkzeuge:</b> Odoo, Microsoft 365, Azure, Power BI, Python / Django{% endblocktrans %}</p>
+</section>
+
+<section class="mk" id="portal">
+  <div class="mk-text">
+    <p class="mk-name">{% blocktrans trimmed %}Monekey, das Dokumentenportal von Datalization{% endblocktrans %}</p>
+    <h2 class="h2">{% blocktrans trimmed %}Dokumente teilen, ohne <span style="white-space:nowrap">E-Mail-Chaos</span>{% endblocktrans %}</h2>
+    <p class="lead">{% blocktrans trimmed %}Ein Portal, in dem Ihre Kunden ihre Unterlagen finden – statt Anhängen in zehn Mail-Verläufen.{% endblocktrans %}</p>
+    <a class="link" href="{{ u_monekey }}">{% blocktrans trimmed %}Mehr zu Monekey{% endblocktrans %}</a>
+  </div>
+  <div class="mk-vis" aria-hidden="true">
+    <div class="portal">
+      <div class="portal-bar">{% blocktrans trimmed %}<b>Kundenportal</b><span>Muster AG</span>{% endblocktrans %}</div>
+      <ul>
+        <li><i></i>{% blocktrans trimmed %}<b>Verträge</b><span>12 Dokumente</span>{% endblocktrans %}</li>
+        <li><i></i>{% blocktrans trimmed %}<b>Abrechnungen</b><span>8 Dokumente</span>{% endblocktrans %}</li>
+        <li><i></i>{% blocktrans trimmed %}<b>Steuerunterlagen</b><span>23 Dokumente</span>{% endblocktrans %}</li>
+        <li><i></i>{% blocktrans trimmed %}<b>Protokolle</b><span>5 Dokumente</span>{% endblocktrans %}</li>
+      </ul>
+    </div>
+    <div class="mail" style="--x:-3;--y:2;--r:-5;--ex:-70;--ey:-18">{% blocktrans trimmed %}<b>AW: AW: WG: Unterlagen</b><span>3 Anhänge</span>{% endblocktrans %}</div>
+    <div class="mail" style="--x:34;--y:5;--r:4;--ex:80;--ey:-24">{% blocktrans trimmed %}<b>Vertrag_final_v3_NEU.pdf</b><span>1 Anhang</span>{% endblocktrans %}</div>
+    <div class="mail" style="--x:8;--y:15;--r:3;--ex:-85;--ey:6">{% blocktrans trimmed %}<b>Fwd: Scan_0047.pdf</b><span>1 Anhang</span>{% endblocktrans %}</div>
+    <div class="mail" style="--x:40;--y:20;--r:-6;--ex:78;--ey:2">{% blocktrans trimmed %}<b>AW: Welche Version gilt jetzt?</b><span>Ohne Anhang</span>{% endblocktrans %}</div>
+    <div class="mail" style="--x:0;--y:28;--r:6;--ex:-74;--ey:20">{% blocktrans trimmed %}<b>Abrechnung (korrigiert) (2).xlsx</b><span>1 Anhang</span>{% endblocktrans %}</div>
+    <div class="mail" style="--x:30;--y:33;--r:-3;--ex:84;--ey:16">{% blocktrans trimmed %}<b>WG: AW: Nochmals der Anhang</b><span>2 Anhänge</span>{% endblocktrans %}</div>
+    <div class="mail" style="--x:6;--y:42;--r:-7;--ex:-80;--ey:34">{% blocktrans trimmed %}<b>Erinnerung: Unterlagen fehlen noch</b><span>Ohne Anhang</span>{% endblocktrans %}</div>
+    <div class="mail" style="--x:38;--y:46;--r:5;--ex:76;--ey:40">{% blocktrans trimmed %}<b>AW: Hat jemand das Protokoll?</b><span>Ohne Anhang</span>{% endblocktrans %}</div>
+    <div class="mail" style="--x:-2;--y:55;--r:2;--ex:-72;--ey:52">{% blocktrans trimmed %}<b>IMG_2291.jpg</b><span>1 Anhang</span>{% endblocktrans %}</div>
+    <div class="mail" style="--x:32;--y:58;--r:-4;--ex:82;--ey:56">{% blocktrans trimmed %}<b>AW: AW: AW: Danke!</b><span>Ohne Anhang</span>{% endblocktrans %}</div>
+    <p class="mk-note">{% blocktrans trimmed %}Beispielansicht mit erfundenen Daten{% endblocktrans %}</p>
+  </div>
+</section>
+
+{% if projects %}
+<section class="proj">
+  <div class="proj-head"><h2 class="h2">{% trans "Umgesetzte Projekte" %}</h2><p>{% trans "Eine Auswahl" %}</p></div>
+  <div class="proj-grid">
+    {% for p in projects %}
+    <article>
+      {% if p.category %}<p class="cat">{{ p.category }}</p>{% endif %}
+      <h3>{{ p.title }}</h3>
+      {% if p.points %}<ul>{% for pt in p.points %}<li>{{ pt }}</li>{% endfor %}</ul>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="steps" id="vorgehen">
+  <div class="steps-head">
+    <h2 class="h2">{% blocktrans trimmed %}Vier Schritte&nbsp;– ohne Überraschungen{% endblocktrans %}</h2>
+    <p class="steps-note">{% blocktrans trimmed %}Sie wissen vorher, was es kostet. Jedes Projekt startet mit einer Pauschale und einem klar umrissenen Umfang. Mehraufwand gibt es nur, wenn Sie ihm vorher zustimmen.{% endblocktrans %}</p>
+  </div>
+  <div class="steps-list">
+    <span class="run" aria-hidden="true"></span>
+    <ol>
+    <li><span class="n">01</span><h3>{% blocktrans trimmed %}Erstgespräch (kostenlos){% endblocktrans %}</h3><p>{% blocktrans trimmed %}Wir hören zuerst zu: 30 Minuten, kostenlos und ohne Verkaufsgespräch. Danach wissen Sie, ob wir zueinander passen.{% endblocktrans %}</p></li>
+    <li><span class="n">02</span><h3>{% blocktrans trimmed %}Digitalisierungs-Check{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Wir analysieren Ihre heutigen Abläufe und zeigen konkret, was sich lohnt – inklusive Festpreisofferte.{% endblocktrans %}</p></li>
+    <li><span class="n">03</span><h3>{% blocktrans trimmed %}Umsetzung{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Einführung, Datenübernahme, Schulung – zum vereinbarten Festpreis.{% endblocktrans %}</p></li>
+    <li><span class="n">04</span><h3>{% blocktrans trimmed %}Betreuung{% endblocktrans %}</h3><p>{% blocktrans trimmed %}Nach dem Go-Live lassen wir Sie nicht allein: Support, Updates und Weiterentwicklung gehören dazu.{% endblocktrans %}</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="end">
+  <div class="stance">
+    <h2>{% blocktrans trimmed %}Wofür Datalization steht{% endblocktrans %}</h2>
+    <p class="stance-big">{% blocktrans trimmed %}Ein System, ein Ansprechpartner, ein klarer Preis.{% endblocktrans %}</p>
+    <div class="values">
+      <article><h3>{% blocktrans trimmed %}Loyal leben{% endblocktrans %}</h3><q class="hand">{% blocktrans trimmed %}Ich bin da, auch nächstes Jahr.{% endblocktrans %}</q><p>{% blocktrans trimmed %}Wer mit Datalization arbeitet, hat auch in einem Jahr noch dieselbe Ansprechperson – die das System kennt, weil sie es gebaut hat.{% endblocktrans %}</p></article>
+      <article><h3>{% blocktrans trimmed %}Eigenständig lernen{% endblocktrans %}</h3><q class="hand">{% blocktrans trimmed %}Neugier statt Besserwisserei.{% endblocktrans %}</q><p>{% blocktrans trimmed %}Zuerst verstehen, wie Sie wirklich arbeiten – dann bauen. Ihr Team wird so eingearbeitet, dass Sie am Ende selbständig sind, nicht abhängig.{% endblocktrans %}</p></article>
+      <article><h3>{% blocktrans trimmed %}Einfache Lösungen schaffen{% endblocktrans %}</h3><q class="hand">{% blocktrans trimmed %}Ruhe nach dem Chaos.{% endblocktrans %}</q><p>{% blocktrans trimmed %}Gute Digitalisierung macht den Alltag leichter, nicht komplizierter. Das Ziel ist Ruhe – nicht noch ein Tool mehr.{% endblocktrans %}</p></article>
+    </div>
+    <a class="link" href="{{ u_ueber_datalization }}">{% blocktrans trimmed %}Über Datalization{% endblocktrans %}</a>
+  </div>
+  <div class="cta" id="kontakt">
+    <div class="cta-text">
+      <h2 class="h2">{% blocktrans trimmed %}Lernen wir uns kennen{% endblocktrans %}<span class="dot" aria-hidden="true"></span><span class="sr">.</span></h2>
+      <p class="lead">{% blocktrans trimmed %}30 Minuten, kostenlos, unverbindlich – danach wissen Sie, ob wir zueinander passen. Wir hören zuerst zu, ganz ohne Verkaufsgespräch.{% endblocktrans %}</p>
+      <div class="cta-row">
+        {% blocktrans trimmed %}<a class="btn" href="{{ u_booking }}">Termin wählen</a>
+        <a class="btn btn-ghost" href="https://www.odoo.com/r/aff-datalization" target="_blank" rel="sponsored noopener">Odoo testen</a>{% endblocktrans %}
+      </div>
+    </div>
+    <figure class="cup">
+      <img class="c1" src="{% static 'v3/scene/7a.webp' %}" alt="{% trans "Eine Tasse Kaffee von oben" %}" width="809" height="907" loading="lazy">
+      <img class="c2" src="{% static 'v3/scene/capp.webp' %}" alt="{% trans "Ein Cappuccino von oben" %}" width="505" height="550" loading="lazy">
+      <img class="c3" src="{% static 'v3/scene/plate.webp' %}" alt="{% trans "Ein Teller mit Guetzli und Schokolade" %}" width="517" height="518" loading="lazy">
+      <figcaption class="hand">{% blocktrans trimmed %}Wo ein Problem ist, da ist auch eine Lösung.{% endblocktrans %}</figcaption>
+    </figure>
+  </div>
+</section>
+{% endblock %}

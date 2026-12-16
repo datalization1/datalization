@@ -94,7 +94,7 @@
   {% include 'v3/partials/footer.html' %}
 
   {# Adressen der Szenen-Dateien (mit Hash nach collectstatic) für v3.js #}
-  {% block assets %}{% v3_assets "" %}{% endblock %}
+  {% block assets %}{% v3_assets "scene/* loops/* masks/*" %}{% endblock %}
   <script src="{% static 'v3/js/v3.js' %}" defer></script>
   {% block extra_js %}{% endblock %}
 </body>
