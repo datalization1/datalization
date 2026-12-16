@@ -334,7 +334,7 @@
 
     /* Umgesetzte Projekte als Register: Zeigen (Maus, nach 90 ms), Fokus oder Klick wählt ein Projekt.
        Unter 1100 px klappt das Blatt unter dem Titel auf (Tippen/Klick), der Titel bleibt an seiner Stelle.
-       Pfeiltasten wechseln, nur das gewählte Register ist im Tab-Ablauf. Ohne Skript: alles untereinander. */
+       Pfeiltasten wechseln; Aufklapp-Muster (aria-expanded), alle Register per Tab erreichbar. Ohne Skript: alles untereinander. */
     (function () {
       var pj = $q('.pj'); if (!pj) return;
       var tabs = $a('.pj-tab', pj), panels = $a('.pj-panel', pj), now = -1, timer = 0;
@@ -342,7 +342,7 @@
       pj.style.setProperty('--n', tabs.length); pj.classList.add('live');
       function pick(i) {
         if (i === now) return; now = i;
-        tabs.forEach(function (t, k) { var on = k === i; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.classList.toggle('on', on); t.tabIndex = on ? 0 : -1; panels[k].classList.toggle('on', on); });
+        tabs.forEach(function (t, k) { var on = k === i; t.setAttribute('aria-expanded', on ? 'true' : 'false'); t.classList.toggle('on', on); panels[k].classList.toggle('on', on); });
       }
       tabs.forEach(function (t, i) {
         t.addEventListener('click', function () {

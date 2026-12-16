@@ -95,10 +95,10 @@ class V3PreviewTests(TestCase):
             resp = self.client.get(reverse("v3:home"))
         html = resp.content.decode()
         self.assertEqual(html.count('class="pj-tab'), 4)
-        self.assertEqual(html.count('role="tabpanel"'), 4)
+        self.assertEqual(html.count('role="region" id="pj-p'), 4)
         self.assertNotIn("Projekt Versteckt", html)
         # neueste zuerst: Delta ist das erste, gewählte Register
-        self.assertRegex(html, r'id="pj-t0"[^>]*aria-selected="true"[^>]*>.*?Projekt Delta')
+        self.assertRegex(html, r'id="pj-t0"[^>]*aria-expanded="true"[^>]*>.*?Projekt Delta')
         # Alpha: alle Blöcke, max. 5 Resultate, Tech-Liste ohne leere Einträge
         alpha = html.split("Projekt Alpha", 1)[1].split('class="pj-tab', 1)[0]
         for needle in ("Kunde", "KMU (Schweiz)", "Ausgangslage", "Vorher mühsam", "Lösung", "Die Lösung",
