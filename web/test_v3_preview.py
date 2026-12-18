@@ -137,6 +137,22 @@ class V3LiveTests(TestCase):
         self.assertContains(resp, "Tell us how your business works today")
         self.assertNotContains(resp, "Erzählen Sie uns")
 
+    def test_google_tag_only_live_and_once(self):
+        from django.test import override_settings
+        with override_settings(DEBUG=False, GOOGLE_TAG_ID="GTM-TEST123"):
+            for name in ("home", "booking_thanks", "datenschutz"):
+                html = self.client.get(reverse(f"v2:{name}")).content.decode()
+                self.assertEqual(html.count("googletagmanager.com/gtm.js?id=GTM-TEST123"), 1, name)
+        with override_settings(DEBUG=True, GOOGLE_TAG_ID="GTM-TEST123"):
+            self.assertNotContains(self.client.get(reverse("v2:home")), "googletagmanager")
+        with override_settings(DEBUG=False, GOOGLE_TAG_ID=""):
+            self.assertNotContains(self.client.get(reverse("v2:home")), "googletagmanager")
+
+    def test_privacy_policy_mentions_google_ads(self):
+        for lang, needle in (("de", "Google Ads und Conversion-Tracking"), ("en", "Google Ads and conversion tracking")):
+            with translation.override(lang):
+                self.assertContains(self.client.get(reverse("v2:datenschutz")), needle)
+
     def test_robots_and_sitemap_without_preview(self):
         resp = self.client.get("/robots.txt")
         self.assertNotContains(resp, "/v3/")
