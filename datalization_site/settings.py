@@ -40,6 +40,11 @@ ALLOWED_HOSTS = os.getenv(
 # Passwort der eigenständigen Admin – aus der Umgebung, NICHT im Code.
 ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "")
 
+# Google-Tag (Google Ads Conversion-Tracking: Terminanfrage = Seite /<lang>/termin/danke/).
+# Lädt nur ausserhalb von DEBUG (Live-Seite), siehe web/templatetags/v3_extras.py → google_tag.
+# Leer setzen (GOOGLE_TAG_ID=""), um das Tag abzuschalten.
+GOOGLE_TAG_ID = os.getenv("GOOGLE_TAG_ID", "GTM-KCPL7SB4")
+
 _csrf_defaults = ["https://*.herokuapp.com"]
 if DEBUG:
     _csrf_defaults += ["http://localhost:8000", "http://127.0.0.1:8000"]

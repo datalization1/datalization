@@ -41,6 +41,23 @@ def _expand(names):
 
 
 @register.simple_tag
+def google_tag():
+    """Google-Tag für Google Ads (Conversion-Tracking). Nur auf der Live-Seite (DEBUG aus) und nur,
+    wenn settings.GOOGLE_TAG_ID gesetzt ist. Gehört direkt hinter <head>, einmal pro Seite."""
+    from django.conf import settings
+    tag_id = getattr(settings, "GOOGLE_TAG_ID", "")
+    if settings.DEBUG or not tag_id:
+        return ""
+    tag_id = "".join(ch for ch in tag_id if ch.isalnum() or ch == "-")   # nur gültige ID-Zeichen
+    # Snippet exakt wie von Google Ads vorgegeben (Google-Tag-Container GTM-…, Dez. 2026).
+    return mark_safe(
+        f'<script async src="https://www.googletagmanager.com/gtm.js?id={tag_id}"></script>\n'
+        "  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+        "gtag('js',new Date());</script>"
+    )
+
+
+@register.simple_tag
 def v3_assets(names):
     urls = {name: staticfiles_storage.url(PREFIX + name) for name in _expand(names)}
     data = json.dumps(urls, separators=(",", ":"))
