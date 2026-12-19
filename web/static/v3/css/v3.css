@@ -219,7 +219,10 @@ section[id] { scroll-margin-top: var(--nav); }
 .tools b{color:var(--ink);font-weight:600}
 @media (max-width:760px){
   .svc-body{grid-template-columns:minmax(0,1fr);gap:0}
-  .svc-stage{height:calc(var(--vh)*40);z-index:2;background:var(--desk);margin-inline:calc(var(--gut)*-1);border-bottom:1px solid var(--rule)}
+  /* Bühne läuft unten weich in die Tischfläche aus statt harter Kante + Linie (Rückmeldung 19.12.):
+     die Texte tauchen sanft darunter ab. */
+  .svc-stage{height:calc(var(--vh)*40);z-index:2;margin-inline:calc(var(--gut)*-1);background:var(--desk);
+    box-shadow:0 34px 26px -8px var(--desk)}   /* weicher Verlauf unterhalb der Bühne, ohne die Gegenstände zu überdecken */
   .svc-item{min-height:calc(var(--vh)*52)}
 }
 
