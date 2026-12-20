@@ -175,6 +175,20 @@ class V3LiveTests(TestCase):
         with translation.override("de"):
             self.assertContains(self.client.get(reverse("v2:it_fuer_kmu")), "ein Ansprechpartner für Ihre ganze")
 
+    def test_no_fixed_price_advertising(self):
+        """Keine Festpreis-Werbung mehr (Rückmeldung 20.12.2026): weder im Text noch in Titel,
+        Beschreibung oder strukturierten Daten – in beiden Sprachen."""
+        bad = re.compile(r"festpreis|fixpreis|pauschal|fixed[- ]price|fixed fee|flat fee", re.I)
+        for name in PAGES:
+            for lang in ("de", "en"):
+                with translation.override(lang):
+                    html = self.client.get(reverse(f"v2:{name}")).content.decode()
+                self.assertIsNone(bad.search(html), f"{name} [{lang}]: {bad.search(html) and bad.search(html).group(0)}")
+        with translation.override("de"):
+            self.assertContains(self.client.get(reverse("v2:odoo")), "transparente Offerte")
+        with translation.override("en"):
+            self.assertContains(self.client.get(reverse("v2:odoo")), "transparent quote")
+
     def test_robots_and_sitemap_without_preview(self):
         resp = self.client.get("/robots.txt")
         self.assertNotContains(resp, "/v3/")

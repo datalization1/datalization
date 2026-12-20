@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 13:53+0100\n"
+"POT-Creation-Date: 2026-12-20 16:06+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -903,7 +903,6 @@ msgid "Datenmigration & Automatisierung für KMU | Datalization Zofingen"
 msgstr "Data migration & automation for SMEs | Datalization Zofingen"
 
 #: web/templates/v2/digitalisierung.html:6
-#: web/templates/v3/digitalisierung.html:6
 msgid ""
 "Daten sauber aus Altsystemen übernehmen, Abläufe automatisieren, fehlende "
 "Software bauen. Digitalisierung für kleine Betriebe – ohne Datenverlust, mit "
@@ -1004,8 +1003,6 @@ msgstr ""
 #: web/templates/v2/odoo.html:140 web/templates/v2/odoo_einfuehrung.html:201
 #: web/templates/v2/odoo_partner_zofingen.html:63
 #: web/templates/v2/softwareentwicklung.html:85
-#: web/templates/v3/odoo_einfuehrung.html:205
-#: web/templates/v3/odoo_partner_zofingen.html:67
 msgid ""
 "Vor jedem Projekt erhalten Sie eine Festpreisofferte. Was sie kostet und "
 "enthält, besprechen wir im kostenlosen Erstgespräch."
@@ -1017,7 +1014,7 @@ msgstr ""
 msgid "ERP & CRM für Kleinbetriebe | Odoo Partner Zofingen – Datalization"
 msgstr "ERP & CRM for small businesses | Odoo Partner Zofingen – Datalization"
 
-#: web/templates/v2/home.html:6 web/templates/v3/home.html:6
+#: web/templates/v2/home.html:6
 msgid ""
 "Geschäftssoftware, Automatisierung und saubere Daten für kleine Betriebe. "
 "Odoo-Einführung mit Festpreisofferte. Kostenloses Erstgespräch in der Region "
@@ -1275,7 +1272,7 @@ msgstr ""
 msgid "Umsetzung."
 msgstr "Implementation."
 
-#: web/templates/v2/home.html:169 web/templates/v3/home.html:207
+#: web/templates/v2/home.html:169
 msgid "Einführung, Datenübernahme, Schulung – zum vereinbarten Festpreis."
 msgstr "Setup, data migration, training – at the agreed fixed price."
 
@@ -1592,7 +1589,7 @@ msgid ""
 msgstr ""
 "Odoo for small businesses – business software from one source | Datalization"
 
-#: web/templates/v2/odoo.html:6 web/templates/v3/odoo.html:6
+#: web/templates/v2/odoo.html:6
 msgid ""
 "Offerten, Rechnungen, Lager und Buchhaltung in einem System. Odoo-Einführung "
 "für kleine Betriebe – mit Datenübernahme, Schulung und Festpreisofferte."
@@ -1917,7 +1914,6 @@ msgid "Odoo einführen – Ablauf, Datenübernahme & Schulung | Datalization"
 msgstr "Implementing Odoo – process, data migration & training | Datalization"
 
 #: web/templates/v2/odoo_einfuehrung.html:6
-#: web/templates/v3/odoo_einfuehrung.html:6
 msgid ""
 "Wie eine Odoo-Einführung für kleine Betriebe abläuft: vom Digitalisierungs-"
 "Check über Datenübernahme und Schulung bis zur Betreuung – zum Festpreis."
@@ -1980,12 +1976,10 @@ msgstr ""
 "We look at which data from legacy systems and Excel can come across cleanly."
 
 #: web/templates/v2/odoo_einfuehrung.html:42
-#: web/templates/v3/odoo_einfuehrung.html:46
 msgid "Festpreisofferte"
 msgstr "Fixed-price quote"
 
 #: web/templates/v2/odoo_einfuehrung.html:43
-#: web/templates/v3/odoo_einfuehrung.html:47
 msgid ""
 "Sie erhalten einen konkreten Vorschlag mit Festpreis. Erst dann entscheiden "
 "Sie."
@@ -2292,7 +2286,6 @@ msgid "Odoo Partner Region Zofingen & Aargau | Datalization"
 msgstr "Odoo Partner Zofingen region & Aargau | Datalization"
 
 #: web/templates/v2/odoo_partner_zofingen.html:6
-#: web/templates/v3/odoo_partner_zofingen.html:6
 msgid ""
 "Odoo-Einführung, Datenübernahme und Betreuung für kleine Betriebe in der "
 "Region Zofingen, Olten und im Aargau. Persönlich, mit Festpreisofferte."
@@ -2348,7 +2341,6 @@ msgid "Was ich anbiete"
 msgstr "What I offer"
 
 #: web/templates/v2/odoo_partner_zofingen.html:52
-#: web/templates/v3/odoo_partner_zofingen.html:56
 msgid ""
 "Odoo-Einführung mit Datenübernahme und Schulung, Automatisierung Ihrer "
 "Abläufe, individuelle Erweiterungen und laufende Betreuung – alles mit "
@@ -2795,7 +2787,7 @@ msgstr ""
 msgid "Was kostet Odoo?"
 msgstr "What does Odoo cost?"
 
-#: web/templates/v2/odoo_wieso.html:166 web/templates/v3/odoo_wieso.html:170
+#: web/templates/v2/odoo_wieso.html:166
 msgid ""
 "Die Lizenz richtet sich nach den genutzten Modulen und Nutzern, die "
 "Einführung erhalten Sie als Festpreisofferte. Konkrete Zahlen besprechen wir "
@@ -3015,7 +3007,7 @@ msgstr ""
 msgid "Geschäftssoftware & ERP für KMU in der Schweiz | Datalization"
 msgstr "Business software & ERP for SMEs in Switzerland | Datalization"
 
-#: web/templates/v2/seo_erp_kmu.html:6 web/templates/v3/seo_erp_kmu.html:6
+#: web/templates/v2/seo_erp_kmu.html:6
 msgid ""
 "Die passende Geschäftssoftware für kleine Betriebe: Offerten, Rechnungen, "
 "Lager und Buchhaltung in einem System statt fünf Programme. ERP-Einführung "
@@ -3097,11 +3089,11 @@ msgstr ""
 "Your existing data moves cleanly into the new system – customers, products, "
 "open items, history. Nothing is lost."
 
-#: web/templates/v2/seo_erp_kmu.html:46 web/templates/v3/seo_erp_kmu.html:50
+#: web/templates/v2/seo_erp_kmu.html:46
 msgid "Bezahlbar, mit Festpreis"
 msgstr "Affordable, at a fixed price"
 
-#: web/templates/v2/seo_erp_kmu.html:47 web/templates/v3/seo_erp_kmu.html:51
+#: web/templates/v2/seo_erp_kmu.html:47
 msgid ""
 "Vor jedem Projekt eine Festpreisofferte – kein Konzern-ERP mit Funktionen "
 "und Kosten, die ein Kleinbetrieb nie braucht."
@@ -3140,7 +3132,7 @@ msgstr ""
 "modular and without dependence on a single product. I handle the "
 "implementation personally – from data migration to training."
 
-#: web/templates/v2/seo_erp_kmu.html:74 web/templates/v3/seo_erp_kmu.html:78
+#: web/templates/v2/seo_erp_kmu.html:74
 msgid ""
 "Welche Geschäftssoftware zu Ihrem Betrieb passt, finden wir im kostenlosen "
 "Erstgespräch heraus – mit Festpreisofferte, bevor Sie sich entscheiden."
@@ -3300,7 +3292,7 @@ msgid ""
 msgstr ""
 "Odoo Partner Olten – business software for companies in Olten | Datalization"
 
-#: web/templates/v2/seo_olten.html:6 web/templates/v3/seo_olten.html:6
+#: web/templates/v2/seo_olten.html:6
 msgid ""
 "Ihr Odoo-Partner in Olten: ERP-Einführung, Datenübernahme und Betreuung für "
 "kleine Betriebe in Olten und Umgebung. Persönlich, vor Ort, mit "
@@ -3374,7 +3366,7 @@ msgstr ""
 msgid "Was ich für Betriebe in Olten tue"
 msgstr "What I do for companies in Olten"
 
-#: web/templates/v2/seo_olten.html:48 web/templates/v3/seo_olten.html:52
+#: web/templates/v2/seo_olten.html:48
 msgid ""
 "Odoo-Einführung mit Datenübernahme und Schulung, Automatisierung Ihrer "
 "Abläufe, individuelle Erweiterungen und laufende Betreuung – alles mit "
@@ -3403,7 +3395,7 @@ msgid "Software für Treuhänder & Treuhandbüros | Odoo & Monekey – Datalizat
 msgstr ""
 "Software for fiduciaries & accounting firms | Odoo & Monekey – Datalization"
 
-#: web/templates/v2/seo_treuhand.html:6 web/templates/v3/seo_treuhand.html:6
+#: web/templates/v2/seo_treuhand.html:6
 msgid ""
 "Digitale Lösungen für Treuhandbüros: Mandanten, Belege und Abläufe im Griff. "
 "Odoo-Einführung und das Dokumentenportal Monekey – persönlich, mit "
@@ -3532,7 +3524,6 @@ msgid "Individuelle Softwareentwicklung für KMU | Datalization Zofingen"
 msgstr "Individual software development for SMEs | Datalization Zofingen"
 
 #: web/templates/v2/softwareentwicklung.html:6
-#: web/templates/v3/softwareentwicklung.html:6
 msgid ""
 "Aus Ihrer Idee wird eine einfache Lösung: massgeschneiderte Software von A "
 "bis Z – Webanwendungen, Schnittstellen, Odoo-Erweiterungen und "
@@ -3627,7 +3618,6 @@ msgid "Konzept & Festpreis."
 msgstr "Concept & fixed price."
 
 #: web/templates/v2/softwareentwicklung.html:58
-#: web/templates/v3/softwareentwicklung.html:57
 msgid ""
 "Sie erhalten einen konkreten Vorschlag mit klarem Umfang und "
 "Festpreisofferte. Erst dann entscheiden Sie."
@@ -3679,7 +3669,6 @@ msgid "Einen Ansprechpartner, der sie gebaut hat und weiter pflegt."
 msgstr "A single contact who built it and keeps maintaining it."
 
 #: web/templates/v2/softwareentwicklung.html:75
-#: web/templates/v3/softwareentwicklung.html:68
 msgid "Klare Kosten – Festpreis statt offener Rechnung."
 msgstr "Clear costs – a fixed price instead of an open invoice."
 
@@ -3689,7 +3678,6 @@ msgid "Über Datalization – Werte & Ansatz | Datalization"
 msgstr "About Datalization – values & approach | Datalization"
 
 #: web/templates/v2/ueber_datalization.html:6
-#: web/templates/v3/ueber_datalization.html:6
 msgid ""
 "Datalization stellt kleine Betriebe digital so auf, dass der Alltag leichter "
 "wird: ein System, ein Ansprechpartner, Festpreis. Werte, Ansatz – und die "
@@ -4036,6 +4024,13 @@ msgstr "A plate with biscuits and chocolate"
 msgid "Kaffee oder Cappuccino? Beides steht bereit."
 msgstr "Coffee or cappuccino? Both are ready."
 
+#: web/templates/v3/digitalisierung.html:6
+msgid ""
+"Daten sauber aus Altsystemen übernehmen, Abläufe automatisieren, fehlende "
+"Software bauen. Digitalisierung für kleine Betriebe – ohne Datenverlust, mit "
+"transparenter Offerte."
+msgstr "Cleanly migrate data from legacy systems, automate processes, build the missing software. Digitalization for small businesses – without data loss, with a transparent quote."
+
 #: web/templates/v3/digitalisierung.html:19
 #, python-format
 msgid ""
@@ -4137,13 +4132,9 @@ msgstr ""
 msgid ""
 "Am Anfang steht der Digitalisierungs-Check: Wir schauen uns Ihre heutigen "
 "Abläufe an und zeigen Ihnen, wo Digitalisierung wirklich etwas bringt – und "
-"wo nicht. Sie erhalten einen konkreten Vorschlag mit Festpreisofferte. Erst "
-"dann entscheiden Sie."
-msgstr ""
-"It starts with the digitalization check: we look at your current processes "
-"and show you where digitalization really pays off – and where it does not. "
-"You receive a concrete proposal with a fixed-price quote. Only then do you "
-"decide."
+"wo nicht. Sie erhalten einen konkreten Vorschlag mit transparenter Offerte. "
+"Erst dann entscheiden Sie."
+msgstr "It starts with the digitalization check: we look at your current processes and show you where digitalization really pays off – and where it does not. You receive a concrete proposal with a transparent quote. Only then do you decide."
 
 #: web/templates/v3/digitalisierung.html:64
 #, python-format
@@ -4164,10 +4155,15 @@ msgstr "Which data should move with you?"
 #: web/templates/v3/digitalisierung.html:70 web/templates/v3/odoo.html:78
 msgid ""
 "Im kostenlosen Erstgespräch hören wir zuerst zu. Vor jedem Projekt erhalten "
-"Sie eine Festpreisofferte, damit Sie wissen, woran Sie sind."
-msgstr ""
-"In the free initial call, we listen first. Before every project you receive "
-"a fixed-price quote, so you know where you stand."
+"Sie eine transparente Offerte, damit Sie wissen, woran Sie sind."
+msgstr "In the free initial call, we listen first. Before every project you receive a transparent quote, so you know where you stand."
+
+#: web/templates/v3/home.html:6
+msgid ""
+"Geschäftssoftware, Automatisierung und saubere Daten für kleine Betriebe. "
+"Odoo-Einführung mit transparenter Offerte. Kostenloses Erstgespräch in der "
+"Region Zofingen."
+msgstr "Business software, automation and clean data for small businesses. Odoo implementation with a transparent quote. Free first call in the Zofingen region."
 
 #: web/templates/v3/home.html:25
 msgid "Einfache<br>Lösungen<br>schaffen"
@@ -4519,12 +4515,10 @@ msgstr "Four steps&nbsp;– no surprises"
 
 #: web/templates/v3/home.html:200
 msgid ""
-"Sie wissen vorher, was es kostet. Jedes Projekt startet mit einer Pauschale "
-"und einem klar umrissenen Umfang. Mehraufwand gibt es nur, wenn Sie ihm "
-"vorher zustimmen."
-msgstr ""
-"You know the cost in advance. Every project starts with a fixed fee and a "
-"clearly defined scope. Extra work only happens if you agree to it beforehand."
+"Sie wissen vorher, womit Sie rechnen können. Jedes Projekt startet mit einer "
+"transparenten Offerte und einem klar umrissenen Umfang. Ändert sich der "
+"Umfang, besprechen wir das, bevor Kosten entstehen."
+msgstr "You know in advance what to expect. Every project starts with a transparent quote and a clearly defined scope. If the scope changes, we discuss it before any costs arise."
 
 #: web/templates/v3/home.html:205
 msgid "Erstgespräch (kostenlos)"
@@ -4545,15 +4539,17 @@ msgstr "Digitalization check"
 #: web/templates/v3/home.html:206
 msgid ""
 "Wir analysieren Ihre heutigen Abläufe und zeigen konkret, was sich lohnt – "
-"inklusive Festpreisofferte."
-msgstr ""
-"We analyse your current processes and show concretely what is worthwhile – "
-"including a fixed-price quote."
+"inklusive transparenter Offerte."
+msgstr "We analyse your current processes and show concretely what is worthwhile – including a transparent quote."
 
 #: web/templates/v3/home.html:207 web/templates/v3/it_projektleitung.html:35
 #: web/templates/v3/ueber_datalization.html:35
 msgid "Umsetzung"
 msgstr "Implementation"
+
+#: web/templates/v3/home.html:207
+msgid "Einführung, Datenübernahme, Schulung – im vereinbarten Umfang."
+msgstr "Setup, data migration, training – within the agreed scope."
 
 #: web/templates/v3/home.html:208 web/templates/v3/ueber_datalization.html:36
 msgid "Betreuung"
@@ -5220,10 +5216,14 @@ msgstr "Take a relaxed look at Monekey"
 #: web/templates/v3/monekey.html:105
 msgid ""
 "In einer kurzen Demo zeigen wir Ihnen das Portal. Vor jedem Projekt erhalten "
-"Sie eine Festpreisofferte, damit Sie wissen, woran Sie sind."
-msgstr ""
-"In a short demo we show you the portal. Before every project you receive a "
-"fixed-price quote, so you know where you stand."
+"Sie eine transparente Offerte, damit Sie wissen, woran Sie sind."
+msgstr "In a short demo we show you the portal. Before every project you receive a transparent quote, so you know where you stand."
+
+#: web/templates/v3/odoo.html:6
+msgid ""
+"Offerten, Rechnungen, Lager und Buchhaltung in einem System. Odoo-Einführung "
+"für kleine Betriebe – mit Datenübernahme, Schulung und transparenter Offerte."
+msgstr "Quotes, invoices, inventory and accounting in one system. Odoo implementation for small businesses – with data migration, training and a transparent quote."
 
 #: web/templates/v3/odoo.html:19
 msgid ""
@@ -5249,21 +5249,36 @@ msgstr "One tool for everything."
 msgid "Erzählen Sie uns, wie Ihr Betrieb heute arbeitet"
 msgstr "Tell us how your business works today"
 
+#: web/templates/v3/odoo_einfuehrung.html:6
+msgid ""
+"Wie eine Odoo-Einführung für kleine Betriebe abläuft: vom Digitalisierungs-"
+"Check über Datenübernahme und Schulung bis zur Betreuung – mit transparenter "
+"Offerte."
+msgstr "How an Odoo implementation for small businesses works: from the digitalization check through data migration and training to ongoing support – with a transparent quote."
+
 #: web/templates/v3/odoo_einfuehrung.html:19
 msgid ""
 "Am Anfang steht der Digitalisierungs-Check: Wir schauen uns Ihre heutigen "
 "Abläufe an und zeigen Ihnen, wo sich Odoo lohnt – und wo nicht. Sie erhalten "
-"einen konkreten Vorschlag mit Festpreisofferte. Erst dann entscheiden Sie."
-msgstr ""
-"It starts with the digitalization check: we look at your current processes "
-"and show you where Odoo pays off – and where it doesn't. You get a concrete "
-"proposal with a fixed-price quote. Only then do you decide."
+"einen konkreten Vorschlag mit transparenter Offerte. Erst dann entscheiden "
+"Sie."
+msgstr "It starts with the digitalization check: we look at your current processes and show you where Odoo pays off – and where it doesn't. You get a concrete proposal with a transparent quote. Only then do you decide."
 
 #: web/templates/v3/odoo_einfuehrung.html:32
 msgid ""
 "Wir schauen uns an, wie Sie heute wirklich arbeiten – vom Angebot bis zur "
 "Rechnung."
 msgstr "We look at how you really work today – from quote to invoice."
+
+#: web/templates/v3/odoo_einfuehrung.html:46
+msgid "Transparente Offerte"
+msgstr "Transparent quote"
+
+#: web/templates/v3/odoo_einfuehrung.html:47
+msgid ""
+"Sie erhalten einen konkreten Vorschlag mit klarem Umfang und transparenten "
+"Kosten. Erst dann entscheiden Sie."
+msgstr "You get a concrete proposal with a clear scope and transparent costs. Only then do you decide."
 
 #: web/templates/v3/odoo_einfuehrung.html:81
 msgid "Einmal zeigen, wie Sie heute arbeiten – den Rest übernehmen wir."
@@ -5333,6 +5348,19 @@ msgstr ""
 "and we coach you by the hour through the decisions and pitfalls. You get to "
 "know your system inside out – and only pay for the guidance."
 
+#: web/templates/v3/odoo_einfuehrung.html:205
+#: web/templates/v3/odoo_partner_zofingen.html:67
+msgid ""
+"Vor jedem Projekt erhalten Sie eine transparente Offerte. Was sie kostet und "
+"enthält, besprechen wir im kostenlosen Erstgespräch."
+msgstr "Before every project you receive a transparent quote. What it costs and includes, we discuss in a free first call."
+
+#: web/templates/v3/odoo_partner_zofingen.html:6
+msgid ""
+"Odoo-Einführung, Datenübernahme und Betreuung für kleine Betriebe in der "
+"Region Zofingen, Olten und im Aargau. Persönlich, mit transparenter Offerte."
+msgstr "Odoo implementation, data migration and support for small businesses in the Zofingen region, Olten and across Aargau. Personal, with a transparent quote."
+
 #: web/templates/v3/odoo_partner_zofingen.html:36
 msgid ""
 "Erstgespräch und Prozessaufnahme bei Ihnen im Betrieb – wir sehen, wie Sie "
@@ -5345,6 +5373,13 @@ msgstr ""
 msgid "Was wir anbieten"
 msgstr "What we offer"
 
+#: web/templates/v3/odoo_partner_zofingen.html:56
+msgid ""
+"Odoo-Einführung mit Datenübernahme und Schulung, Automatisierung Ihrer "
+"Abläufe, individuelle Erweiterungen und laufende Betreuung – alles mit "
+"transparenter Offerte vor Projektstart."
+msgstr "Odoo implementation with data migration and training, automation of your processes, custom extensions and ongoing support – all with a transparent quote before the project starts."
+
 #: web/templates/v3/odoo_wieso.html:169
 msgid ""
 "Wir übernehmen Kunden, Artikel, offene Posten und Historie sauber ins neue "
@@ -5352,6 +5387,13 @@ msgid ""
 msgstr ""
 "We migrate customers, products, open items and history cleanly into the new "
 "system. Nothing gets lost – traceable and verified."
+
+#: web/templates/v3/odoo_wieso.html:170
+msgid ""
+"Die Lizenz richtet sich nach den genutzten Modulen und Nutzern, für die "
+"Einführung erhalten Sie eine transparente Offerte. Konkrete Zahlen "
+"besprechen wir im kostenlosen Erstgespräch."
+msgstr "The license depends on the modules and users you use; for the implementation you receive a transparent quote. We discuss concrete figures in a free first call."
 
 #: web/templates/v3/seo_buchhaltung.html:67
 msgid ""
@@ -5369,9 +5411,26 @@ msgstr ""
 "end. We handle the implementation personally, including a clean migration of "
 "your existing accounting data."
 
+#: web/templates/v3/seo_erp_kmu.html:6
+msgid ""
+"Die passende Geschäftssoftware für kleine Betriebe: Offerten, Rechnungen, "
+"Lager und Buchhaltung in einem System statt fünf Programme. ERP-Einführung "
+"mit transparenter Offerte – persönlich in der Region Zofingen."
+msgstr "The right business software for small companies: quotes, invoices, inventory and accounting in one system instead of five programs. ERP implementation with a transparent quote – personal, in the Zofingen region."
+
 #: web/templates/v3/seo_erp_kmu.html:40 web/templates/v3/seo_handwerk.html:55
 msgid "Ein Ansprechpartner für alles"
 msgstr "One point of contact for everything"
+
+#: web/templates/v3/seo_erp_kmu.html:50
+msgid "Bezahlbar und transparent"
+msgstr "Affordable and transparent"
+
+#: web/templates/v3/seo_erp_kmu.html:51
+msgid ""
+"Vor jedem Projekt eine transparente Offerte – kein Konzern-ERP mit "
+"Funktionen und Kosten, die ein Kleinbetrieb nie braucht."
+msgstr "A transparent quote before every project – not a corporate ERP with features and costs a small company never needs."
 
 #: web/templates/v3/seo_erp_kmu.html:65
 msgid "Unsere Lösung: Odoo"
@@ -5392,6 +5451,12 @@ msgstr ""
 "modular and without dependence on a single product. We handle the "
 "implementation personally – from data migration to training."
 
+#: web/templates/v3/seo_erp_kmu.html:78
+msgid ""
+"Welche Geschäftssoftware zu Ihrem Betrieb passt, finden wir im kostenlosen "
+"Erstgespräch heraus – mit transparenter Offerte, bevor Sie sich entscheiden."
+msgstr "Which business software fits your company is something we work out in a free first call – with a transparent quote before you decide."
+
 #: web/templates/v3/seo_handwerk.html:67
 msgid ""
 "Als Software setzen wir auf Odoo – richtig dimensioniert für einen "
@@ -5399,13 +5464,16 @@ msgid ""
 "Rechnung und Buchhaltung hängen zusammen: einmal erfasst, überall verfügbar. "
 "Modular aufgebaut, sodass Sie nur das nutzen, was Sie wirklich brauchen, und "
 "später erweitern können. Wir führen es persönlich ein, übernehmen Ihre "
-"bestehenden Daten und schulen Ihr Team – zum Festpreis."
-msgstr ""
-"As software we rely on Odoo – sized right for a trade or craft business. "
-"Quote, order, work report, materials, invoice and accounting all connect: "
-"entered once, available everywhere. Built modularly, so you only use what "
-"you really need and can expand later. We implement it personally, migrate "
-"your existing data and train your team – at a fixed price."
+"bestehenden Daten und schulen Ihr Team – mit transparenter Offerte vor dem "
+"Start."
+msgstr "As software we rely on Odoo – sized right for a trade or craft business. Quote, order, work report, materials, invoice and accounting all connect: entered once, available everywhere. Built modularly, so you only use what you really need and can expand later. We implement it personally, migrate your existing data and train your team – with a transparent quote before we start."
+
+#: web/templates/v3/seo_olten.html:6
+msgid ""
+"Ihr Odoo-Partner in Olten: ERP-Einführung, Datenübernahme und Betreuung für "
+"kleine Betriebe in Olten und Umgebung. Persönlich, vor Ort, mit "
+"transparenter Offerte."
+msgstr "Your Odoo partner in Olten: ERP implementation, data migration and support for small companies in Olten and the surrounding area. Personal, on site, with a transparent quote."
 
 #: web/templates/v3/seo_olten.html:19
 msgid ""
@@ -5431,17 +5499,35 @@ msgstr ""
 msgid "Was wir für Betriebe in Olten tun"
 msgstr "What we do for companies in Olten"
 
+#: web/templates/v3/seo_olten.html:52
+msgid ""
+"Odoo-Einführung mit Datenübernahme und Schulung, Automatisierung Ihrer "
+"Abläufe, individuelle Erweiterungen und laufende Betreuung – alles mit "
+"transparenter Offerte vor Projektstart. Offerten, Rechnungen, Lager und "
+"Buchhaltung landen in einem System, zugeschnitten auf Ihren Betrieb in Olten."
+msgstr "Odoo implementation with data migration and training, automation of your workflows, custom extensions and ongoing support – all with a transparent quote before the project starts. Quotes, invoices, inventory and accounting land in one system, tailored to your company in Olten."
+
+#: web/templates/v3/seo_treuhand.html:6
+msgid ""
+"Digitale Lösungen für Treuhandbüros: Mandanten, Belege und Abläufe im Griff. "
+"Odoo-Einführung und das Dokumentenportal Monekey – persönlich, mit "
+"transparenter Offerte, in der Region Zofingen."
+msgstr "Digital solutions for accounting and fiduciary firms: clients, receipts and workflows under control. Odoo implementation and the Monekey document portal – personal, with a transparent quote, in the Zofingen region."
+
 #: web/templates/v3/seo_treuhand.html:71
 msgid ""
 "Dazu kommt bei Bedarf Odoo als Geschäftssoftware: Rechnungen, Buchhaltung "
 "und wiederkehrende Abläufe an einem Ort, modular auf Ihr Büro zugeschnitten. "
 "Wir führen es persönlich ein, übernehmen Ihre bestehenden Daten sauber und "
-"schulen Ihr Team – zum Festpreis."
-msgstr ""
-"If needed, Odoo comes on top as your business software: invoices, accounting "
-"and recurring workflows in one place, modular and tailored to your office. "
-"We implement it personally, migrate your existing data cleanly and train "
-"your team – at a fixed price."
+"schulen Ihr Team – mit transparenter Offerte vor dem Start."
+msgstr "If needed, Odoo comes on top as your business software: invoices, accounting and recurring workflows in one place, modular and tailored to your office. We implement it personally, migrate your existing data cleanly and train your team – with a transparent quote before we start."
+
+#: web/templates/v3/softwareentwicklung.html:6
+msgid ""
+"Aus Ihrer Idee wird eine einfache Lösung: massgeschneiderte Software von A "
+"bis Z – Webanwendungen, Schnittstellen, Odoo-Erweiterungen und "
+"Automatisierungen. Für kleine Betriebe, mit transparenter Offerte."
+msgstr "Your idea becomes a simple solution: bespoke software from A to Z – web applications, interfaces, Odoo extensions and automation. For small businesses, with a transparent quote."
 
 #: web/templates/v3/softwareentwicklung.html:18
 #, python-format
@@ -5556,8 +5642,14 @@ msgid "Idee verstehen"
 msgstr "Understand the idea"
 
 #: web/templates/v3/softwareentwicklung.html:57
-msgid "Konzept &amp; Festpreis"
-msgstr "Concept &amp; fixed price"
+msgid "Konzept &amp; Offerte"
+msgstr "Concept &amp; quote"
+
+#: web/templates/v3/softwareentwicklung.html:57
+msgid ""
+"Sie erhalten einen konkreten Vorschlag mit klarem Umfang und transparenter "
+"Offerte. Erst dann entscheiden Sie."
+msgstr "You receive a concrete proposal with a clear scope and a transparent quote. Only then do you decide."
 
 #: web/templates/v3/softwareentwicklung.html:58
 msgid "Entwicklung"
@@ -5582,6 +5674,10 @@ msgstr ""
 "The solution goes live and stays maintained. We stay reachable – you stay "
 "independent."
 
+#: web/templates/v3/softwareentwicklung.html:68
+msgid "Klare Kosten – transparente Offerte vor dem Start."
+msgstr "Clear costs – a transparent quote before we start."
+
 #: web/templates/v3/softwareentwicklung.html:70
 #, python-format
 msgid ""
@@ -5598,10 +5694,15 @@ msgstr "What idea have you been carrying around?"
 #: web/templates/v3/softwareentwicklung.html:76
 msgid ""
 "Erzählen Sie sie uns im kostenlosen Erstgespräch. Vor jedem Projekt erhalten "
-"Sie eine Festpreisofferte, damit Sie wissen, woran Sie sind."
-msgstr ""
-"Tell us about it in the free first call. Before every project you receive a "
-"fixed-price quote, so you know where you stand."
+"Sie eine transparente Offerte, damit Sie wissen, woran Sie sind."
+msgstr "Tell us about it in the free first call. Before every project you receive a transparent quote, so you know where you stand."
+
+#: web/templates/v3/ueber_datalization.html:6
+msgid ""
+"Datalization stellt kleine Betriebe digital so auf, dass der Alltag leichter "
+"wird: ein System, ein Ansprechpartner, transparente Offerten. Werte, Ansatz "
+"– und die Person dahinter, für die Region Zofingen."
+msgstr "Datalization sets up small companies digitally so daily work gets easier: one system, one contact, transparent quotes. Values, approach – and the person behind it, for the Zofingen region."
 
 #: web/templates/v3/ueber_datalization.html:19
 msgid ""

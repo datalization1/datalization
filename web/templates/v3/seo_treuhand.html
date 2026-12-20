@@ -3,7 +3,7 @@
 {% get_current_language as LANGUAGE_CODE %}
 
 {% block title %}{% trans "Software für Treuhänder & Treuhandbüros | Odoo & Monekey – Datalization" %}{% endblock %}
-{% block meta_description %}{% trans "Digitale Lösungen für Treuhandbüros: Mandanten, Belege und Abläufe im Griff. Odoo-Einführung und das Dokumentenportal Monekey – persönlich, mit Festpreisofferte, in der Region Zofingen." %}{% endblock %}
+{% block meta_description %}{% trans "Digitale Lösungen für Treuhandbüros: Mandanten, Belege und Abläufe im Griff. Odoo-Einführung und das Dokumentenportal Monekey – persönlich, mit transparenter Offerte, in der Region Zofingen." %}{% endblock %}
 {% block og_title %}{% trans "Software für Treuhänder, die den Alltag erleichtert" %}{% endblock %}
 
 {% block extra_css %}<link rel="stylesheet" href="{% static 'v3/css/v2c.css' %}"><link rel="stylesheet" href="{% static 'v3/css/v2c-theme.css' %}">{% endblock %}
@@ -68,7 +68,7 @@
     <div class="split reveal">
       <h2>{% trans "Odoo: Abläufe automatisieren" %}</h2>
       <div>
-        <p>{% blocktrans trimmed %}Dazu kommt bei Bedarf Odoo als Geschäftssoftware: Rechnungen, Buchhaltung und wiederkehrende Abläufe an einem Ort, modular auf Ihr Büro zugeschnitten. Wir führen es persönlich ein, übernehmen Ihre bestehenden Daten sauber und schulen Ihr Team – zum Festpreis.{% endblocktrans %}</p>
+        <p>{% blocktrans trimmed %}Dazu kommt bei Bedarf Odoo als Geschäftssoftware: Rechnungen, Buchhaltung und wiederkehrende Abläufe an einem Ort, modular auf Ihr Büro zugeschnitten. Wir führen es persönlich ein, übernehmen Ihre bestehenden Daten sauber und schulen Ihr Team – mit transparenter Offerte vor dem Start.{% endblocktrans %}</p>
         <div class="inlinelinks">
           <a href="{% url 'v2:odoo' %}">{% trans "Mehr zu Odoo" %} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
           <a href="{% url 'v2:digitalisierung' %}">{% if LANGUAGE_CODE == 'de' %}Digitalisierung &amp; Entwicklung{% else %}Digitalization &amp; Development{% endif %} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>

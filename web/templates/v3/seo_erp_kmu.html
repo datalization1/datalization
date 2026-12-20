@@ -3,7 +3,7 @@
 {% get_current_language as LANGUAGE_CODE %}
 
 {% block title %}{% trans "Geschäftssoftware & ERP für KMU in der Schweiz | Datalization" %}{% endblock %}
-{% block meta_description %}{% trans "Die passende Geschäftssoftware für kleine Betriebe: Offerten, Rechnungen, Lager und Buchhaltung in einem System statt fünf Programme. ERP-Einführung mit Festpreisofferte – persönlich in der Region Zofingen." %}{% endblock %}
+{% block meta_description %}{% trans "Die passende Geschäftssoftware für kleine Betriebe: Offerten, Rechnungen, Lager und Buchhaltung in einem System statt fünf Programme. ERP-Einführung mit transparenter Offerte – persönlich in der Region Zofingen." %}{% endblock %}
 {% block og_title %}{% trans "Geschäftssoftware für KMU – ein System statt fünf Programme" %}{% endblock %}
 
 {% block extra_css %}<link rel="stylesheet" href="{% static 'v3/css/v2c.css' %}"><link rel="stylesheet" href="{% static 'v3/css/v2c-theme.css' %}">{% endblock %}
@@ -47,8 +47,8 @@
       </article>
       <article class="card reveal">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"></path><path d="M9 12.5l1.8 1.8 3.7-3.8"></path></svg></div>
-        <h3>{% trans "Bezahlbar, mit Festpreis" %}</h3>
-        <p>{% blocktrans trimmed %}Vor jedem Projekt eine Festpreisofferte – kein Konzern-ERP mit Funktionen und Kosten, die ein Kleinbetrieb nie braucht.{% endblocktrans %}</p>
+        <h3>{% trans "Bezahlbar und transparent" %}</h3>
+        <p>{% blocktrans trimmed %}Vor jedem Projekt eine transparente Offerte – kein Konzern-ERP mit Funktionen und Kosten, die ein Kleinbetrieb nie braucht.{% endblocktrans %}</p>
       </article>
       <article class="card reveal">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"></path><path d="M4 20h16"></path><rect x="8" y="11" width="3" height="6"></rect><rect x="13" y="7" width="3" height="10"></rect></svg></div>
@@ -75,7 +75,7 @@
     <div class="box reveal">
       <div class="box-text">
         <span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
-        <span>{% blocktrans trimmed %}Welche Geschäftssoftware zu Ihrem Betrieb passt, finden wir im kostenlosen Erstgespräch heraus – mit Festpreisofferte, bevor Sie sich entscheiden.{% endblocktrans %}</span>
+        <span>{% blocktrans trimmed %}Welche Geschäftssoftware zu Ihrem Betrieb passt, finden wir im kostenlosen Erstgespräch heraus – mit transparenter Offerte, bevor Sie sich entscheiden.{% endblocktrans %}</span>
       </div>
       <a class="btn" href="{% url 'v2:booking' %}" data-loader>{% trans "Kostenloses Erstgespräch" %} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
     </div>
