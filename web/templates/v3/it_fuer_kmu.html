@@ -3,8 +3,8 @@
 {% get_current_language as LANGUAGE_CODE %}
 
 {% block title %}{% if LANGUAGE_CODE == 'de' %}IT für KMU – Digitalisierung, Software, Projektleitung &amp; Support | Zofingen – Datalization{% else %}IT for SMEs – Digitalization, Software, Project Management &amp; Support | Zofingen – Datalization{% endif %}{% endblock %}
-{% block meta_description %}{% if LANGUAGE_CODE == 'de' %}IT für kleine Betriebe ohne eigene IT-Abteilung: Digitalisierung, Softwareentwicklung, IT-Projektleitung und IT-Support mit Microsoft 365 – persönlich in der Region Zofingen.{% else %}IT for small businesses without an in-house IT department: digitalization, software development, IT project management and IT support with Microsoft 365 – personal, in the Zofingen region.{% endif %}{% endblock %}
-{% block og_title %}{% if LANGUAGE_CODE == 'de' %}IT für KMU – ohne eigene IT-Abteilung{% else %}IT for SMEs – without your own IT department{% endif %}{% endblock %}
+{% block meta_description %}{% if LANGUAGE_CODE == 'de' %}IT für KMU aus einer Hand: ein Ansprechpartner für Digitalisierung, Softwareentwicklung, IT-Projektleitung und IT-Support mit Microsoft 365 – persönlich in der Region Zofingen.{% else %}IT for SMEs from a single source: one point of contact for digitalization, software development, IT project management and IT support with Microsoft 365 – personal, in the Zofingen region.{% endif %}{% endblock %}
+{% block og_title %}{% if LANGUAGE_CODE == 'de' %}IT für KMU – ein Ansprechpartner für Ihre ganze IT{% else %}IT for SMEs – one point of contact for all your IT{% endif %}{% endblock %}
 {% block page %}it{% endblock %}
 
 {% block content %}
@@ -18,9 +18,9 @@
   <div class="sp-stage">
     <div class="sp-text">
       <p class="crumb">{% blocktrans trimmed %}<a href="{{ u_home }}">Startseite</a> / IT für KMU{% endblocktrans %}</p>
-      <h1 class="h1">{% blocktrans trimmed %}IT für KMU&nbsp;– ohne eigene IT-Abteilung.{% endblocktrans %}</h1>
+      <h1 class="h1">{% blocktrans trimmed %}IT für KMU&nbsp;– ein Ansprechpartner für Ihre ganze&nbsp;IT.{% endblocktrans %}</h1>
       <div class="sp-more">
-        <p class="lead">{% blocktrans trimmed %}Sie brauchen keine eigene Informatik, um digital effizient zu arbeiten. Wir digitalisieren Ihre Abläufe, bauen, was fehlt, und führen Ihre IT-Projekte bis zum Ziel. Bei uns sprechen Sie immer mit der Person, die auch die Arbeit macht.{% endblocktrans %}</p>
+        <p class="lead">{% blocktrans trimmed %}Sie konzentrieren sich auf Ihr Geschäft, wir kümmern uns um die IT. Wir digitalisieren Ihre Abläufe, bauen, was fehlt, und führen Ihre IT-Projekte bis zum Ziel. Bei uns sprechen Sie immer mit der Person, die auch die Arbeit macht.{% endblocktrans %}</p>
         <div class="sp-row">{% blocktrans trimmed %}<a class="btn" href="{{ u_booking }}">Kostenloses Erstgespräch buchen</a>{% endblocktrans %}</div>
       </div>
       {% trans "5 Zettel, 5 Zuständige" as t_full %}{% trans "Noch {n}" as t_left %}{% trans "Ein Ansprechpartner." as t_done %}

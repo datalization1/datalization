@@ -208,6 +208,24 @@ section[id] { scroll-margin-top: var(--nav); }
 .svc-item{min-height:calc(var(--vh)*72);display:grid;align-content:center;gap:14px;justify-items:start;opacity:var(--o,1)}
 .svc-item h3{font-size:clamp(26px,2.7vw,40px);line-height:1.08;letter-spacing:-.03em}
 .svc-item p{max-width:30em}
+/* Leistungs-Szene: Tablet in der Bühnenmitte, Stapel wandern als Kacheln in den Bildschirm (Grösse/Lage setzt v3.js) */
+.svc-dev{position:absolute;left:50%;top:50%;width:min(62%,560px);transform:translate(-50%,-50%);z-index:1}
+.svc-dev>img{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 18px rgba(60,40,20,.2))}
+.svc-scr{position:absolute;inset:10.5% 8.3%;border-radius:1.6%;overflow:hidden;background:#F7F4EF;font-size:14px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto 1fr 1fr;gap:.55em;padding:.7em .85em .85em}
+.svc-scr::after{content:"";position:absolute;inset:0;background:#161514;opacity:var(--off,0);pointer-events:none}
+.svc-bar{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:1em;margin:0;font-size:.7em;line-height:1.2;color:var(--mute);font-variant-numeric:tabular-nums}
+.svc-bar b{display:flex;align-items:center;gap:.45em;color:var(--ink)}
+.svc-bar i{width:.7em;height:.7em;border-radius:50%;background:var(--dot)}
+.svc-tile{display:grid;align-content:center;justify-items:center;gap:.3em;min-width:0;padding:.3em;border-radius:.55em;background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.08);font-size:.62em;font-weight:600;line-height:1.15;text-align:center;
+  opacity:var(--k,1);transform:scale(calc(.72 + .28 * var(--k,1)));transition:box-shadow .3s}
+.svc-tile svg{width:2.3em;height:2.3em;padding:.5em;border-radius:.55em;background:var(--c);color:#fff}
+.svc-tile small{font-size:.86em;font-weight:500;color:#2F7D4A}
+.svc-tile.on{box-shadow:0 0 0 .16em var(--dot),0 4px 12px rgba(0,0,0,.1)}
+.svc-stage .grp{z-index:2}
+/* Vorlauf: Die Bühne rastet ein, solange noch alles auf dem Tisch liegt und der Bildschirm aus ist */
+.svc-list{padding-top:calc(var(--vh)*34)}
 .off{display:flex;gap:10px;align-items:baseline;font-size:15px;color:var(--mute)}
 .off i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--dot)}
 .grp{position:absolute;left:0;top:0;will-change:transform}
@@ -219,8 +237,14 @@ section[id] { scroll-margin-top: var(--nav); }
 .tools b{color:var(--ink);font-weight:600}
 @media (max-width:760px){
   .svc-body{grid-template-columns:minmax(0,1fr);gap:0}
-  .svc-stage{height:calc(var(--vh)*40);z-index:2;background:var(--desk);margin-inline:calc(var(--gut)*-1);border-bottom:1px solid var(--rule)}
+  /* Bühne läuft unten weich in die Tischfläche aus statt harter Kante + Linie (Rückmeldung 19.12.):
+     die Texte tauchen sanft darunter ab. */
+  .svc-stage{height:calc(var(--vh)*46);z-index:2;margin-inline:calc(var(--gut)*-1);background:var(--desk);
+    box-shadow:0 34px 26px -8px var(--desk)}   /* weicher Verlauf unterhalb der Bühne, ohne die Gegenstände zu überdecken */
   .svc-item{min-height:calc(var(--vh)*52)}
+  .svc-list{padding-top:calc(var(--vh)*34)}
+  .svc-tile small{display:none}
+  .svc-scr{gap:.45em;padding:.6em .7em .7em}
 }
 
 .mk{overflow:hidden;background:var(--paper);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:5vw;align-items:center;padding:clamp(72px,calc(var(--vh)*14),160px) var(--gut)}
@@ -513,7 +537,7 @@ section[id] { scroll-margin-top: var(--nav); }
   .svc{position:relative;z-index:1;margin-top:calc(var(--slack)*-1)}
   .svc-stage{height:calc(var(--band) - var(--nav));top:calc(var(--nav) + var(--slack))}
   .svc-item{min-height:calc(var(--band)*.72)}
-  .svc-list{padding-bottom:calc(var(--band)*.14)}
+  .svc-list{padding-bottom:calc(var(--band)*.14);padding-top:calc(var(--band)*.34)}
   .sp-hero{margin-bottom:calc(var(--slack)*-1)}
   .sp-hero~*{position:relative;z-index:1}
 }

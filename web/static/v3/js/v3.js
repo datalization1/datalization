@@ -299,35 +299,57 @@
     }
     addScene(system, $q('.sys-stage', system), sysDraw, function () { TW = tablet.clientWidth; });
 
-    /* Leistungen: ein Gegenstand pro Leistung */
-    var sStage = $q('.svc-stage'), items = $a('.svc-item');
-    var PILE_ROT = [-8, 6, -4, 9, -6, 5];
+    /* Leistungen: Die sechs Stapel liegen um ein Tablet; mit jeder Leistung wandert ein Stapel in den Bildschirm
+       und wird dort zur Kachel, bis der Tisch frei ist. Lage je Gruppe: [Mitte x, Mitte y (Anteil der Bühne), Breite (Anteil D), Drehung] */
+    var sStage = $q('.svc-stage'), items = $a('.svc-item'), dev = $q('.svc-dev', sStage), scr = $q('.svc-scr', sStage);
+    var tiles = $a('.svc-tile', sStage), sLeft = $q('.svc-bar span', sStage);
+    var POS_D = [[.2, .2, .3, -9], [.79, .19, .36, 7], [.12, .58, .2, 6], [.88, .57, .26, -7], [.36, .83, .32, 4], [.73, .84, .32, -5]];
+    var POS_M = [[.16, .13, .3, -9], [.82, .12, .34, 7], [.07, .52, .18, 6], [.93, .52, .22, -7], [.28, .89, .32, 4], [.74, .89, .32, -5]];
     var grps = [1, 2, 3, 4, 5, 6].map(function (g, i) { var o = mkGrp(g); o.i = i; sStage.appendChild(o.el); return o; });
-    var sW = 0, sH = 0, svcF = -1;
+    var sW = 0, sH = 0, svcF = -9, sLast = '';
     layouts.push(function () {
-      sW = sStage.clientWidth; sH = sStage.clientHeight; svcF = -1;
-      grps.forEach(function (g) { var w = Math.min(sW * (mobile ? .6 : .7), sH * (mobile ? .74 : .66) * g.G[0] / g.G[1]); g.w = w; g.h = w * g.G[1] / g.G[0]; g.el.style.width = w + 'px'; g.el.style.height = g.h + 'px'; });
+      sW = sStage.clientWidth; sH = sStage.clientHeight; svcF = -9;
+      var D = Math.min(sW, sH * 1.2), dw = D * (mobile ? .64 : .58), pos = mobile ? POS_M : POS_D;
+      dev.style.width = dw + 'px'; scr.style.fontSize = (dw * .834 / (mobile ? 16 : 22)) + 'px';
+      var sr = sStage.getBoundingClientRect();
+      grps.forEach(function (g, i) {
+        var q = pos[i], w = D * q[2]; g.w = w; g.h = w * g.G[1] / g.G[0]; g.r = q[3];
+        g.el.style.width = w + 'px'; g.el.style.height = g.h + 'px';
+        g.x0 = q[0] * sW - w / 2; g.y0 = q[1] * sH - g.h / 2;
+        var tr = tiles[i].getBoundingClientRect();
+        g.x1 = tr.left - sr.left + tr.width / 2 - w / 2; g.y1 = tr.top - sr.top + tr.height / 2 - g.h / 2; g.k1 = tr.width * .6 / w;
+      });
     });
     updaters.push(function () {
       var sr = sStage.getBoundingClientRect();
       var refY = mobile ? sr.bottom + (vh - sr.bottom) * .45 : (navH + vh) / 2;
       var c = items.map(function (it) { var r = it.getBoundingClientRect(); return r.top + r.height / 2; });
       var f = 0, n = c.length;
-      if (refY >= c[n - 1]) f = n - 1; else if (refY > c[0]) { for (var i = 0; i < n - 1; i++) { if (refY < c[i + 1]) { f = i + (refY - c[i]) / (c[i + 1] - c[i]); break; } } }
+      /* vor der ersten Leistung läuft f bis −1.5 zurück: dann liegt das ganze Chaos auf dem Tisch, der Bildschirm ist aus */
+      if (refY >= c[n - 1]) f = n - 1; else if (refY <= c[0]) f = Math.max(-1.5, (refY - c[0]) / (c[1] - c[0]));
+      else { for (var i = 0; i < n - 1; i++) { if (refY < c[i + 1]) { f = i + (refY - c[i]) / (c[i + 1] - c[i]); break; } } }
       var b = Math.floor(f), ff = b + smooth(clamp((f - b - .3) / .4));
-      if (reduce) ff = Math.round(f);
-      svcF = svcF < 0 ? ff : svcF + (ff - svcF) * .2;
+      if (reduce) ff = n;                                   /* ohne Bewegung: gleich der aufgeräumte Endzustand */
+      svcF = svcF < -5 ? ff : svcF + (ff - svcF) * .2;
       var busy = Math.abs(ff - svcF) > .002; if (!busy) svcF = ff;
-      var s = mobile ? .34 : .3, seen = sr.bottom > navH + 40 && sr.top < vh - 40;
-      grps.forEach(function (g) {
-        var d = g.i - svcF, cx = sW / 2 - g.w / 2, cy = sH / 2 - g.h / 2, x, y, r, k, ad = Math.abs(d);
-        if (seen && ad < .1) vidSet(g, true); else if (!seen || ad > .22) vidSet(g, false);
-        var px = sW - g.w * (.5 + s / 2) - sW * .03, py = sH - g.h * (.5 + s / 2) - sH * .04;
-        if (d <= 0) { var t = easeIO(clamp(-d)); x = lerp(cx, -g.w * 1.15, t); y = lerp(cy, cy - sH * .18, t); r = -14 * t; k = 1 - .2 * t; }
-        else { var u = easeIO(clamp(d)), m = Math.max(0, d - 1); x = lerp(cx, px, u) - m * sW * .05; y = lerp(cy, py, u) - m * sH * .012; r = PILE_ROT[g.i] * u; k = lerp(1, s, u); }
-        g.el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) rotate(' + r + 'deg) scale(' + k + ')';
-        g.el.style.zIndex = d < -.5 ? 20 : d < .5 ? 30 : 46 - g.i;
+      var seen = sr.bottom > navH + 40 && sr.top < vh - 40, left = 0;
+      scr.style.setProperty('--off', (1 - clamp((svcF + .95) / .3)).toFixed(3));
+      grps.forEach(function (g, i) {
+        var t = clamp((svcF - i + .7) / .6), e = easeIO(t), k = lerp(1, g.k1, e);
+        /* der nächste Stapel bewegt sich kurz (Loop), bevor er in den Bildschirm wandert */
+        var next = t === 0 && svcF > i - 1.6;
+        if (seen && next) vidSet(g, true); else vidSet(g, false);
+        g.el.style.transform = 'translate3d(' + lerp(g.x0, g.x1, e) + 'px,' + lerp(g.y0, g.y1, e) + 'px,0) rotate(' + (g.r * (1 - e)) + 'deg) scale(' + k + ')';
+        g.el.style.opacity = (1 - clamp((t - .7) / .3)).toFixed(3);
+        g.el.style.visibility = t >= 1 ? 'hidden' : '';
+        g.el.style.zIndex = t > 0 ? 9 : 2;
+        var kt = clamp((t - .6) / .4);
+        tiles[i].style.setProperty('--k', kt.toFixed(3));
+        tiles[i].classList.toggle('on', kt > .9 && Math.abs(svcF - i) < .5);
+        if (t < .7) left++;
       });
+      var lbl = left ? fmt(data(sLeft, 'left'), left) : data(sLeft, 'done');
+      if (lbl !== sLast) { txt(sLeft, lbl); sLast = lbl; }
       items.forEach(function (it, i) { it.style.setProperty('--o', (1 - .62 * clamp(Math.abs(i - svcF) * 1.6)).toFixed(3)); });
       return busy;
     });

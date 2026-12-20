@@ -153,6 +153,28 @@ class V3LiveTests(TestCase):
             with translation.override(lang):
                 self.assertContains(self.client.get(reverse("v2:datenschutz")), needle)
 
+    def test_services_scene_tablet_with_six_tiles(self):
+        """Leistungs-Szene: Tablet mit sechs Kacheln, Zähler-Texte übersetzt."""
+        for lang, needles in (("de", ("Ihr System", "Noch {n} Stapel", "Kundenportal")),
+                              ("en", ("Your system", "{n} piles left", "Customer portal"))):
+            with translation.override(lang):
+                html = self.client.get(reverse("v2:home")).content.decode()
+            self.assertEqual(html.count('class="svc-tile"'), 6, lang)
+            self.assertIn("v3/scene/tablet", html)
+            for n in needles:
+                self.assertIn(n, html, f"{lang}: {n}")
+
+    def test_no_negative_it_department_wording(self):
+        """«ohne eigene IT-Abteilung» ersetzt durch «ein Ansprechpartner für Ihre ganze IT» (Rückmeldung 20.12.)."""
+        for name in PAGES:
+            for lang in ("de", "en"):
+                with translation.override(lang):
+                    html = self.client.get(reverse(f"v2:{name}")).content.decode()
+                for bad in ("eigene IT-Abteilung", "keine eigene Informatik", "own IT department", "in-house IT department"):
+                    self.assertNotIn(bad, html, f"{name} [{lang}]")
+        with translation.override("de"):
+            self.assertContains(self.client.get(reverse("v2:it_fuer_kmu")), "ein Ansprechpartner für Ihre ganze")
+
     def test_robots_and_sitemap_without_preview(self):
         resp = self.client.get("/robots.txt")
         self.assertNotContains(resp, "/v3/")

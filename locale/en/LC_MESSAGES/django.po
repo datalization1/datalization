@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 17:32+0100\n"
+"POT-Creation-Date: 2026-12-20 12:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -85,7 +85,7 @@ msgstr ""
 msgid "Kein Interesse"
 msgstr ""
 
-#: leadgen/models.py:26 web/templates/v3/home.html:167
+#: leadgen/models.py:26 web/templates/v3/home.html:186
 msgid "Kunde"
 msgstr "Client"
 
@@ -557,8 +557,9 @@ msgid "Technology Stack"
 msgstr ""
 
 #: web/templates/custom_admin.html:18 web/templates/custom_admin.html:31
+#: web/templates/v3/home.html:95
 msgid "Dashboard"
-msgstr ""
+msgstr "Dashboard"
 
 #: web/templates/custom_admin.html:19 web/templates/custom_admin.html:44
 #: web/templates/custom_admin.html:58
@@ -724,7 +725,7 @@ msgstr ""
 msgid "Menü öffnen"
 msgstr "Open menu"
 
-#: web/templates/v2/base_v2.html:87 web/templates/v3/base.html:85
+#: web/templates/v2/base_v2.html:85 web/templates/v3/base.html:86
 msgid "Zum Inhalt springen"
 msgstr "Skip to content"
 
@@ -1036,7 +1037,7 @@ msgstr "Your business in one system – <em>instead of five programs.</em>"
 
 #: web/templates/v2/home.html:17 web/templates/v2/partials/footer.html:11
 #: web/templates/v2/ueber_datalization.html:47
-#: web/templates/v2/ueber_datalization.html:70 web/templates/v3/home.html:201
+#: web/templates/v2/ueber_datalization.html:70 web/templates/v3/home.html:220
 #: web/templates/v3/partials/footer.html:11
 #: web/templates/v3/ueber_datalization.html:30
 #: web/templates/v3/ueber_datalization.html:65
@@ -1059,7 +1060,7 @@ msgid "Offerten"
 msgstr "Quotes"
 
 #: web/templates/v2/home.html:37 web/templates/v2/odoo.html:24
-#: web/templates/v3/odoo.html:30
+#: web/templates/v3/home.html:92 web/templates/v3/odoo.html:30
 msgid "Rechnungen"
 msgstr "Invoices"
 
@@ -1120,7 +1121,7 @@ msgstr "More on digitalization & development"
 msgid "Dokumente teilen, ohne E-Mail-Chaos"
 msgstr "Share documents without the email chaos"
 
-#: web/templates/v2/home.html:76 web/templates/v3/home.html:130
+#: web/templates/v2/home.html:76 web/templates/v3/home.html:147
 msgid ""
 "Ein Portal, in dem Ihre Kunden ihre Unterlagen finden – statt Anhängen in "
 "zehn Mail-Verläufen."
@@ -1129,7 +1130,7 @@ msgstr ""
 "ten email threads."
 
 #: web/templates/v2/home.html:77 web/templates/v2/seo_treuhand.html:55
-#: web/templates/v3/home.html:131 web/templates/v3/seo_treuhand.html:59
+#: web/templates/v3/home.html:148 web/templates/v3/seo_treuhand.html:59
 msgid "Mehr zu Monekey"
 msgstr "More on Monekey"
 
@@ -1166,7 +1167,7 @@ msgstr ""
 msgid "Odoo & Geschäftssoftware"
 msgstr "More on business software"
 
-#: web/templates/v2/home.html:101 web/templates/v3/home.html:87
+#: web/templates/v2/home.html:101 web/templates/v3/home.html:104
 msgid ""
 "Einführung, Einrichtung und Schulung – Offerten, Rechnungen, Lager, Projekte "
 "und Buchhaltung in einem System."
@@ -1180,19 +1181,19 @@ msgstr ""
 msgid "Digitalisierung & Datenübernahme"
 msgstr "Digitalize without data loss"
 
-#: web/templates/v2/home.html:106 web/templates/v3/home.html:93
+#: web/templates/v2/home.html:106 web/templates/v3/home.html:110
 msgid ""
 "Abläufe aufnehmen, Papier ablösen, Daten verlustfrei aus alten Systemen "
 "übernehmen."
 msgstr ""
 "Map processes, replace paper, migrate data from old systems without loss."
 
-#: web/templates/v2/home.html:110 web/templates/v3/home.html:98
+#: web/templates/v2/home.html:110 web/templates/v3/home.html:115
 #: web/templates/v3/it_fuer_kmu.html:52
 msgid "Softwareentwicklung"
 msgstr "Software development"
 
-#: web/templates/v2/home.html:111 web/templates/v3/home.html:99
+#: web/templates/v2/home.html:111 web/templates/v3/home.html:116
 msgid ""
 "Apps, Kundenportale und Schnittstellen, wenn Standardsoftware nicht reicht."
 msgstr ""
@@ -1202,19 +1203,19 @@ msgstr ""
 msgid "Daten & Analyse"
 msgstr ""
 
-#: web/templates/v2/home.html:116 web/templates/v3/home.html:105
+#: web/templates/v2/home.html:116 web/templates/v3/home.html:122
 msgid ""
 "Saubere Daten, automatische Auswertungen und Dashboards – Ihre Zahlen auf "
 "einen Blick."
 msgstr ""
 "Clean data, automatic reports and dashboards – your figures at a glance."
 
-#: web/templates/v2/home.html:120 web/templates/v3/home.html:110
+#: web/templates/v2/home.html:120 web/templates/v3/home.html:127
 #: web/templates/v3/it_fuer_kmu.html:56
 msgid "IT-Projektleitung"
 msgstr "IT project management"
 
-#: web/templates/v2/home.html:121 web/templates/v3/home.html:111
+#: web/templates/v2/home.html:121 web/templates/v3/home.html:128
 msgid ""
 "Planung, Anbieter-Koordination und Einführung – Ihr IT-Projekt sauber "
 "geführt bis zum Ziel."
@@ -1226,7 +1227,7 @@ msgstr ""
 msgid "IT-Support & Microsoft 365"
 msgstr ""
 
-#: web/templates/v2/home.html:126 web/templates/v3/home.html:117
+#: web/templates/v2/home.html:126 web/templates/v3/home.html:134
 msgid ""
 "Lizenzen, Geräte, E-Mail und Sicherheit – damit Ihre IT läuft und Sie "
 "arbeiten können."
@@ -1238,8 +1239,7 @@ msgstr ""
 msgid "Werkzeuge"
 msgstr ""
 
-#: web/templates/v2/home.html:138 web/templates/v3/home.html:162
-#: web/templates/v3/home.html:163
+#: web/templates/v2/home.html:138 web/templates/v3/home.html:181
 msgid "Umgesetzte Projekte"
 msgstr "Completed projects"
 
@@ -1275,7 +1275,7 @@ msgstr ""
 msgid "Umsetzung."
 msgstr "Implementation."
 
-#: web/templates/v2/home.html:169 web/templates/v3/home.html:188
+#: web/templates/v2/home.html:169 web/templates/v3/home.html:207
 msgid "Einführung, Datenübernahme, Schulung – zum vereinbarten Festpreis."
 msgstr "Setup, data migration, training – at the agreed fixed price."
 
@@ -1309,11 +1309,11 @@ msgid "Arbeiten am Schreibtisch mit Laptop, Notizen und Auswertungen"
 msgstr "Working at a desk with laptop, notes and reports"
 
 #: web/templates/v2/home.html:185 web/templates/v2/ueber_datalization.html:54
-#: web/templates/v3/home.html:196 web/templates/v3/ueber_datalization.html:70
+#: web/templates/v3/home.html:215 web/templates/v3/ueber_datalization.html:70
 msgid "Wofür Datalization steht"
 msgstr "What Datalization stands for"
 
-#: web/templates/v2/home.html:186 web/templates/v3/home.html:197
+#: web/templates/v2/home.html:186 web/templates/v3/home.html:216
 msgid "Ein System, ein Ansprechpartner, ein klarer Preis."
 msgstr "One system, one contact, one clear price."
 
@@ -1845,7 +1845,7 @@ msgstr ""
 #: web/templates/v2/odoo.html:111 web/templates/v2/seo_buchhaltung.html:65
 #: web/templates/v2/seo_erp_kmu.html:65 web/templates/v2/seo_handwerk.html:65
 #: web/templates/v2/seo_olten.html:50 web/templates/v2/seo_treuhand.html:69
-#: web/templates/v3/home.html:89 web/templates/v3/odoo.html:66
+#: web/templates/v3/home.html:106 web/templates/v3/odoo.html:66
 #: web/templates/v3/seo_buchhaltung.html:69
 #: web/templates/v3/seo_erp_kmu.html:69 web/templates/v3/seo_handwerk.html:69
 #: web/templates/v3/seo_olten.html:54 web/templates/v3/seo_treuhand.html:73
@@ -2081,7 +2081,7 @@ msgstr "Show me once how you work today – I take care of the rest."
 #: web/templates/v2/odoo_einfuehrung.html:129
 #: web/templates/v2/odoo_einfuehrung.html:146
 #: web/templates/v2/odoo_einfuehrung.html:163
-#: web/templates/v2/odoo_einfuehrung.html:180 web/templates/v3/home.html:170
+#: web/templates/v2/odoo_einfuehrung.html:180 web/templates/v3/home.html:189
 #: web/templates/v3/odoo_einfuehrung.html:82
 #: web/templates/v3/odoo_einfuehrung.html:99
 #: web/templates/v3/odoo_einfuehrung.html:116
@@ -3074,7 +3074,6 @@ msgstr ""
 "no need to buy new."
 
 #: web/templates/v2/seo_erp_kmu.html:36 web/templates/v2/seo_handwerk.html:51
-#: web/templates/v3/seo_erp_kmu.html:40 web/templates/v3/seo_handwerk.html:55
 msgid "Ohne eigene IT-Abteilung"
 msgstr "No IT department needed"
 
@@ -3701,7 +3700,7 @@ msgstr ""
 "behind it, for the Zofingen region."
 
 #: web/templates/v2/ueber_datalization.html:7
-#: web/templates/v2/ueber_datalization.html:34 web/templates/v3/home.html:203
+#: web/templates/v2/ueber_datalization.html:34 web/templates/v3/home.html:222
 #: web/templates/v3/ueber_datalization.html:7
 #: web/templates/v3/ueber_datalization.html:50
 msgid "Über Datalization"
@@ -3768,7 +3767,7 @@ msgstr "When something in your business feels tedious –"
 msgid "mit Datalization."
 msgstr "with Datalization."
 
-#: web/templates/v2/ueber_datalization.html:58 web/templates/v3/home.html:199
+#: web/templates/v2/ueber_datalization.html:58 web/templates/v3/home.html:218
 #: web/templates/v3/ueber_datalization.html:72
 msgid "Loyal leben"
 msgstr "Living loyalty"
@@ -3789,7 +3788,7 @@ msgstr ""
 "who knows the system because they built it. A long-term partnership over a "
 "quick deal."
 
-#: web/templates/v2/ueber_datalization.html:64 web/templates/v3/home.html:200
+#: web/templates/v2/ueber_datalization.html:64 web/templates/v3/home.html:219
 #: web/templates/v3/ueber_datalization.html:73
 msgid "Eigenständig lernen"
 msgstr "Learning independently"
@@ -3998,7 +3997,7 @@ msgid "Welche Zahlen fehlen Ihnen heute?"
 msgstr "Which figures are you missing today?"
 
 #: web/templates/v3/data_analytics.html:68
-#: web/templates/v3/digitalisierung.html:74 web/templates/v3/home.html:215
+#: web/templates/v3/digitalisierung.html:74 web/templates/v3/home.html:234
 #: web/templates/v3/it_fuer_kmu.html:71
 #: web/templates/v3/it_projektleitung.html:79
 #: web/templates/v3/it_support_m365.html:69 web/templates/v3/monekey.html:109
@@ -4008,7 +4007,7 @@ msgid "Eine Tasse Kaffee von oben"
 msgstr "A cup of coffee seen from above"
 
 #: web/templates/v3/data_analytics.html:69
-#: web/templates/v3/digitalisierung.html:75 web/templates/v3/home.html:216
+#: web/templates/v3/digitalisierung.html:75 web/templates/v3/home.html:235
 #: web/templates/v3/it_fuer_kmu.html:72
 #: web/templates/v3/it_projektleitung.html:80
 #: web/templates/v3/it_support_m365.html:70 web/templates/v3/monekey.html:110
@@ -4018,7 +4017,7 @@ msgid "Ein Cappuccino von oben"
 msgstr "A cappuccino seen from above"
 
 #: web/templates/v3/data_analytics.html:70
-#: web/templates/v3/digitalisierung.html:76 web/templates/v3/home.html:217
+#: web/templates/v3/digitalisierung.html:76 web/templates/v3/home.html:236
 #: web/templates/v3/it_fuer_kmu.html:73
 #: web/templates/v3/it_projektleitung.html:81
 #: web/templates/v3/it_support_m365.html:71 web/templates/v3/monekey.html:111
@@ -4061,10 +4060,10 @@ msgstr ""
 msgid "6 Stapel, ein Umzug"
 msgstr "6 piles, one move"
 
-#: web/templates/v3/digitalisierung.html:25
+#: web/templates/v3/digitalisierung.html:25 web/templates/v3/home.html:86
 #, python-brace-format
 msgid "Noch {n} Stapel"
-msgstr "{n} piles to go"
+msgstr "{n} piles left"
 
 #: web/templates/v3/digitalisierung.html:25
 msgid "Alles drüben. Nichts verloren."
@@ -4177,12 +4176,9 @@ msgstr "Creating<br>simple<br>solutions"
 #: web/templates/v3/home.html:27
 msgid ""
 "Datalization bringt Ruhe in die IT von KMU: Geschäftssoftware, "
-"Automatisierung und saubere Daten aus einer Hand. Für Betriebe ohne eigene "
-"IT-Abteilung, in der Region Zofingen und darüber hinaus."
-msgstr ""
-"Datalization brings calm to the IT of SMEs: business software, automation "
-"and clean data from a single source. For businesses without their own IT "
-"department, in the Zofingen region and beyond."
+"Automatisierung und saubere Daten aus einer Hand. Ein Ansprechpartner für "
+"Ihre ganze IT, in der Region Zofingen und darüber hinaus."
+msgstr "Datalization brings calm to the IT of SMEs: business software, automation and clean data from a single source. One point of contact for all your IT, in the Zofingen region and beyond."
 
 #: web/templates/v3/home.html:29
 #, python-format
@@ -4309,168 +4305,216 @@ msgstr ""
 "it together into one whole."
 
 #: web/templates/v3/home.html:86
+msgid "Alles an einem Ort"
+msgstr "Everything in one place"
+
+#: web/templates/v3/home.html:91
+msgid "Ihr System"
+msgstr "Your system"
+
+#: web/templates/v3/home.html:92
+msgid "automatisch"
+msgstr "automatic"
+
+#: web/templates/v3/home.html:93
+msgid "Dokumente"
+msgstr "Documents"
+
+#: web/templates/v3/home.html:93
+msgid "übernommen"
+msgstr "migrated"
+
+#: web/templates/v3/home.html:94
+msgid "Kundenportal"
+msgstr "Customer portal"
+
+#: web/templates/v3/home.html:94
+msgid "online"
+msgstr "online"
+
+#: web/templates/v3/home.html:95
+msgid "live"
+msgstr "live"
+
+#: web/templates/v3/home.html:96
+msgid "Projektplan"
+msgstr "Project plan"
+
+#: web/templates/v3/home.html:96
+msgid "im Plan"
+msgstr "on track"
+
+#: web/templates/v3/home.html:97
+msgid "IT &amp; M365"
+msgstr "IT &amp; M365"
+
+#: web/templates/v3/home.html:97
+msgid "läuft"
+msgstr "running"
+
+#: web/templates/v3/home.html:103
 msgid "Odoo &amp; Geschäftssoftware"
 msgstr "Odoo &amp; business software"
 
-#: web/templates/v3/home.html:88
+#: web/templates/v3/home.html:105
 msgid "Räumt vom Tisch: Rechenstreifen, Belegstapel und Stempel."
 msgstr ""
 "Clears off the desk: adding-machine rolls, piles of receipts and stamps."
 
-#: web/templates/v3/home.html:92
+#: web/templates/v3/home.html:109
 msgid "Digitalisierung &amp; Datenübernahme"
 msgstr "Digitalization &amp; data migration"
 
-#: web/templates/v3/home.html:94
+#: web/templates/v3/home.html:111
 msgid "Räumt vom Tisch: Papierstapel und Ordner."
 msgstr "Clears off the desk: paper piles and binders."
 
-#: web/templates/v3/home.html:95 web/templates/v3/it_fuer_kmu.html:48
+#: web/templates/v3/home.html:112 web/templates/v3/it_fuer_kmu.html:48
 msgid "Mehr zur Digitalisierung"
 msgstr "More on digitalization"
 
-#: web/templates/v3/home.html:100
+#: web/templates/v3/home.html:117
 msgid "Räumt vom Tisch: Skizzen auf dem Block und Klebezettel."
 msgstr "Clears off the desk: sketches on the pad and sticky notes."
 
-#: web/templates/v3/home.html:101 web/templates/v3/it_fuer_kmu.html:52
+#: web/templates/v3/home.html:118 web/templates/v3/it_fuer_kmu.html:52
 msgid "Mehr zur Softwareentwicklung"
 msgstr "More on software development"
 
-#: web/templates/v3/home.html:104
+#: web/templates/v3/home.html:121
 msgid "Daten &amp; Analyse"
 msgstr "Data &amp; Analytics"
 
-#: web/templates/v3/home.html:106
+#: web/templates/v3/home.html:123
 msgid "Räumt vom Tisch: ausgedruckte Tabellen, Leuchtstift und Lupe."
 msgstr ""
 "Clears off the desk: printed spreadsheets, highlighter and magnifying glass."
 
-#: web/templates/v3/home.html:107
+#: web/templates/v3/home.html:124
 msgid "Mehr zu Daten &amp; Analyse"
 msgstr "More on data &amp; analytics"
 
-#: web/templates/v3/home.html:112
+#: web/templates/v3/home.html:129
 msgid "Räumt vom Tisch: vollgekritzelte Agenda und Visitenkarten-Sammlung."
 msgstr ""
 "Clears off the desk: a scribbled-over diary and a pile of business cards."
 
-#: web/templates/v3/home.html:113 web/templates/v3/it_fuer_kmu.html:56
+#: web/templates/v3/home.html:130 web/templates/v3/it_fuer_kmu.html:56
 msgid "Mehr zur IT-Projektleitung"
 msgstr "More on IT project management"
 
-#: web/templates/v3/home.html:116 web/templates/v3/it_fuer_kmu.html:60
+#: web/templates/v3/home.html:133 web/templates/v3/it_fuer_kmu.html:60
 msgid "IT-Support &amp; Microsoft 365"
 msgstr "IT support &amp; Microsoft 365"
 
-#: web/templates/v3/home.html:118
+#: web/templates/v3/home.html:135
 msgid "Räumt vom Tisch: Kabelsalat."
 msgstr "Clears off the desk: the cable tangle."
 
-#: web/templates/v3/home.html:119
+#: web/templates/v3/home.html:136
 msgid "Mehr zum IT-Support"
 msgstr "More on IT support"
 
-#: web/templates/v3/home.html:123
+#: web/templates/v3/home.html:140
 msgid "<b>Werkzeuge:</b> Odoo, Microsoft 365, Azure, Power BI, Python / Django"
 msgstr "<b>Tools:</b> Odoo, Microsoft 365, Azure, Power BI, Python / Django"
 
-#: web/templates/v3/home.html:128
+#: web/templates/v3/home.html:145
 msgid "Monekey, das Dokumentenportal von Datalization"
 msgstr "Monekey, the document portal by Datalization"
 
-#: web/templates/v3/home.html:129
+#: web/templates/v3/home.html:146
 msgid ""
 "Dokumente teilen, ohne <span style=\"white-space:nowrap\">E-Mail-Chaos</span>"
 msgstr ""
 "Share documents without <span style=\"white-space:nowrap\">email chaos</span>"
 
-#: web/templates/v3/home.html:135 web/templates/v3/monekey.html:74
+#: web/templates/v3/home.html:152 web/templates/v3/monekey.html:74
 msgid "<b>Kundenportal</b><span>Muster AG</span>"
 msgstr "<b>Customer portal</b><span>Sample Ltd</span>"
 
-#: web/templates/v3/home.html:137 web/templates/v3/monekey.html:76
+#: web/templates/v3/home.html:154 web/templates/v3/monekey.html:76
 msgid "<b>Verträge</b><span>12 Dokumente</span>"
 msgstr "<b>Contracts</b><span>12 documents</span>"
 
-#: web/templates/v3/home.html:138 web/templates/v3/monekey.html:77
+#: web/templates/v3/home.html:155 web/templates/v3/monekey.html:77
 msgid "<b>Abrechnungen</b><span>8 Dokumente</span>"
 msgstr "<b>Statements</b><span>8 documents</span>"
 
-#: web/templates/v3/home.html:139 web/templates/v3/monekey.html:78
+#: web/templates/v3/home.html:156 web/templates/v3/monekey.html:78
 msgid "<b>Steuerunterlagen</b><span>23 Dokumente</span>"
 msgstr "<b>Tax documents</b><span>23 documents</span>"
 
-#: web/templates/v3/home.html:140 web/templates/v3/monekey.html:79
+#: web/templates/v3/home.html:157 web/templates/v3/monekey.html:79
 msgid "<b>Protokolle</b><span>5 Dokumente</span>"
 msgstr "<b>Minutes</b><span>5 documents</span>"
 
-#: web/templates/v3/home.html:143
+#: web/templates/v3/home.html:160
 msgid "<b>AW: AW: WG: Unterlagen</b><span>3 Anhänge</span>"
 msgstr "<b>RE: RE: FW: Documents</b><span>3 attachments</span>"
 
-#: web/templates/v3/home.html:144
+#: web/templates/v3/home.html:161
 msgid "<b>Vertrag_final_v3_NEU.pdf</b><span>1 Anhang</span>"
 msgstr "<b>Contract_final_v3_NEW.pdf</b><span>1 attachment</span>"
 
-#: web/templates/v3/home.html:145
+#: web/templates/v3/home.html:162
 msgid "<b>Fwd: Scan_0047.pdf</b><span>1 Anhang</span>"
 msgstr "<b>Fwd: Scan_0047.pdf</b><span>1 attachment</span>"
 
-#: web/templates/v3/home.html:146
+#: web/templates/v3/home.html:163
 msgid "<b>AW: Welche Version gilt jetzt?</b><span>Ohne Anhang</span>"
 msgstr "<b>RE: Which version is the current one?</b><span>No attachment</span>"
 
-#: web/templates/v3/home.html:147
+#: web/templates/v3/home.html:164
 msgid "<b>Abrechnung (korrigiert) (2).xlsx</b><span>1 Anhang</span>"
 msgstr "<b>Statement (corrected) (2).xlsx</b><span>1 attachment</span>"
 
-#: web/templates/v3/home.html:148
+#: web/templates/v3/home.html:165
 msgid "<b>WG: AW: Nochmals der Anhang</b><span>2 Anhänge</span>"
 msgstr "<b>FW: RE: The attachment again</b><span>2 attachments</span>"
 
-#: web/templates/v3/home.html:149
+#: web/templates/v3/home.html:166
 msgid "<b>Erinnerung: Unterlagen fehlen noch</b><span>Ohne Anhang</span>"
 msgstr "<b>Reminder: documents still missing</b><span>No attachment</span>"
 
-#: web/templates/v3/home.html:150
+#: web/templates/v3/home.html:167
 msgid "<b>AW: Hat jemand das Protokoll?</b><span>Ohne Anhang</span>"
 msgstr "<b>RE: Does anyone have the minutes?</b><span>No attachment</span>"
 
-#: web/templates/v3/home.html:151
+#: web/templates/v3/home.html:168
 msgid "<b>IMG_2291.jpg</b><span>1 Anhang</span>"
 msgstr "<b>IMG_2291.jpg</b><span>1 attachment</span>"
 
-#: web/templates/v3/home.html:152
+#: web/templates/v3/home.html:169
 msgid "<b>AW: AW: AW: Danke!</b><span>Ohne Anhang</span>"
 msgstr "<b>RE: RE: RE: Thanks!</b><span>No attachment</span>"
 
-#: web/templates/v3/home.html:153 web/templates/v3/monekey.html:82
+#: web/templates/v3/home.html:170 web/templates/v3/monekey.html:82
 #: web/templates/v3/softwareentwicklung.html:33
 msgid "Beispielansicht mit erfundenen Daten"
 msgstr "Sample view with made-up data"
 
-#: web/templates/v3/home.html:162
+#: web/templates/v3/home.html:181
 msgid "Eine Auswahl"
 msgstr "A selection"
 
-#: web/templates/v3/home.html:168
+#: web/templates/v3/home.html:187
 msgid "Ausgangslage"
 msgstr "Starting point"
 
-#: web/templates/v3/home.html:169
+#: web/templates/v3/home.html:188
 msgid "Lösung"
 msgstr "Solution"
 
-#: web/templates/v3/home.html:171
+#: web/templates/v3/home.html:190
 msgid "Technik"
 msgstr "Technology"
 
-#: web/templates/v3/home.html:180
+#: web/templates/v3/home.html:199
 msgid "Vier Schritte&nbsp;– ohne Überraschungen"
 msgstr "Four steps&nbsp;– no surprises"
 
-#: web/templates/v3/home.html:181
+#: web/templates/v3/home.html:200
 msgid ""
 "Sie wissen vorher, was es kostet. Jedes Projekt startet mit einer Pauschale "
 "und einem klar umrissenen Umfang. Mehraufwand gibt es nur, wenn Sie ihm "
@@ -4479,11 +4523,11 @@ msgstr ""
 "You know the cost in advance. Every project starts with a fixed fee and a "
 "clearly defined scope. Extra work only happens if you agree to it beforehand."
 
-#: web/templates/v3/home.html:186
+#: web/templates/v3/home.html:205
 msgid "Erstgespräch (kostenlos)"
 msgstr "First call (free)"
 
-#: web/templates/v3/home.html:186
+#: web/templates/v3/home.html:205
 msgid ""
 "Wir hören zuerst zu: 30 Minuten, kostenlos und ohne Verkaufsgespräch. Danach "
 "wissen Sie, ob wir zueinander passen."
@@ -4491,11 +4535,11 @@ msgstr ""
 "We listen first: 30 minutes, free and without a sales pitch. Afterwards you "
 "know whether we are a good fit."
 
-#: web/templates/v3/home.html:187 web/templates/v3/ueber_datalization.html:34
+#: web/templates/v3/home.html:206 web/templates/v3/ueber_datalization.html:34
 msgid "Digitalisierungs-Check"
 msgstr "Digitalization check"
 
-#: web/templates/v3/home.html:187
+#: web/templates/v3/home.html:206
 msgid ""
 "Wir analysieren Ihre heutigen Abläufe und zeigen konkret, was sich lohnt – "
 "inklusive Festpreisofferte."
@@ -4503,16 +4547,16 @@ msgstr ""
 "We analyse your current processes and show concretely what is worthwhile – "
 "including a fixed-price quote."
 
-#: web/templates/v3/home.html:188 web/templates/v3/it_projektleitung.html:35
+#: web/templates/v3/home.html:207 web/templates/v3/it_projektleitung.html:35
 #: web/templates/v3/ueber_datalization.html:35
 msgid "Umsetzung"
 msgstr "Implementation"
 
-#: web/templates/v3/home.html:189 web/templates/v3/ueber_datalization.html:36
+#: web/templates/v3/home.html:208 web/templates/v3/ueber_datalization.html:36
 msgid "Betreuung"
 msgstr "Ongoing support"
 
-#: web/templates/v3/home.html:189
+#: web/templates/v3/home.html:208
 msgid ""
 "Nach dem Go-Live lassen wir Sie nicht allein: Support, Updates und "
 "Weiterentwicklung gehören dazu."
@@ -4520,11 +4564,11 @@ msgstr ""
 "After go-live we do not leave you on your own: support, updates and further "
 "development are part of it."
 
-#: web/templates/v3/home.html:199 web/templates/v3/ueber_datalization.html:72
+#: web/templates/v3/home.html:218 web/templates/v3/ueber_datalization.html:72
 msgid "Loyalität ist sehr teuer. Nicht jeder kann es sich leisten."
 msgstr "Loyalty is very expensive. Not everyone can afford it."
 
-#: web/templates/v3/home.html:199
+#: web/templates/v3/home.html:218
 msgid ""
 "Wir verlieren unser Ziel nicht aus den Augen, auch wenn ein anderer Weg "
 "bequemer wäre. Zu unseren Entscheidungen stehen wir – und was wir zusagen, "
@@ -4533,17 +4577,17 @@ msgstr ""
 "We keep our goal in sight, even when another path would be more comfortable. "
 "We stand by our decisions – and what we promise holds."
 
-#: web/templates/v3/home.html:200 web/templates/v3/ueber_datalization.html:73
+#: web/templates/v3/home.html:219 web/templates/v3/ueber_datalization.html:73
 msgid "Lernen, ohne zu denken, ist eitel; denken, ohne zu lernen, gefährlich."
 msgstr ""
 "Learning without thought is labour lost; thought without learning is "
 "perilous."
 
-#: web/templates/v3/home.html:200 web/templates/v3/ueber_datalization.html:73
+#: web/templates/v3/home.html:219 web/templates/v3/ueber_datalization.html:73
 msgid "Konfuzius"
 msgstr "Confucius"
 
-#: web/templates/v3/home.html:200
+#: web/templates/v3/home.html:219
 msgid ""
 "Zuerst verstehen, wie Sie wirklich arbeiten – dann bauen. Ihr Team wird so "
 "eingearbeitet, dass Sie am Ende selbständig sind, nicht abhängig."
@@ -4551,15 +4595,15 @@ msgstr ""
 "First understand how you really work – then build. Your team is trained so "
 "that you end up independent, not dependent."
 
-#: web/templates/v3/home.html:201 web/templates/v3/ueber_datalization.html:74
+#: web/templates/v3/home.html:220 web/templates/v3/ueber_datalization.html:74
 msgid "Wir können den Wind nicht ändern, aber die Segel anders setzen."
 msgstr "We cannot change the wind, but we can adjust the sails."
 
-#: web/templates/v3/home.html:201 web/templates/v3/ueber_datalization.html:74
+#: web/templates/v3/home.html:220 web/templates/v3/ueber_datalization.html:74
 msgid "Aristoteles"
 msgstr "Aristotle"
 
-#: web/templates/v3/home.html:201
+#: web/templates/v3/home.html:220
 msgid ""
 "Gute Digitalisierung macht den Alltag leichter, nicht komplizierter. Das "
 "Ziel ist Ruhe – nicht noch ein Tool mehr."
@@ -4567,11 +4611,11 @@ msgstr ""
 "Good digitalization makes everyday work easier, not more complicated. The "
 "goal is calm – not yet another tool."
 
-#: web/templates/v3/home.html:207
+#: web/templates/v3/home.html:226
 msgid "Lernen wir uns kennen"
 msgstr "Let us get to know each other"
 
-#: web/templates/v3/home.html:208
+#: web/templates/v3/home.html:227
 msgid ""
 "30 Minuten, kostenlos, unverbindlich – danach wissen Sie, ob wir zueinander "
 "passen. Wir hören zuerst zu, ganz ohne Verkaufsgespräch."
@@ -4579,7 +4623,7 @@ msgstr ""
 "30 minutes, free, no obligation – afterwards you know whether we are a good "
 "fit. We listen first, with no sales pitch at all."
 
-#: web/templates/v3/home.html:210
+#: web/templates/v3/home.html:229
 #, python-format
 msgid ""
 "<a class=\"btn\" href=\"%(u_booking)s\">Termin wählen</a> <a class=\"btn btn-"
@@ -4590,7 +4634,7 @@ msgstr ""
 "ghost\" href=\"https://www.odoo.com/r/aff-datalization\" target=\"_blank\" "
 "rel=\"sponsored noopener\">Try Odoo</a>"
 
-#: web/templates/v3/home.html:218
+#: web/templates/v3/home.html:237
 msgid "Wo ein Problem ist, da ist auch eine Lösung."
 msgstr "Where there is a problem, there is a solution."
 
@@ -4600,20 +4644,16 @@ msgid "<a href=\"%(u_home)s\">Startseite</a> / IT für KMU"
 msgstr "<a href=\"%(u_home)s\">Home</a> / IT for SMEs"
 
 #: web/templates/v3/it_fuer_kmu.html:21
-msgid "IT für KMU&nbsp;– ohne eigene IT-Abteilung."
-msgstr "IT for SMEs&nbsp;– without your own IT department."
+msgid "IT für KMU&nbsp;– ein Ansprechpartner für Ihre ganze&nbsp;IT."
+msgstr "IT for SMEs&nbsp;– one point of contact for all your&nbsp;IT."
 
 #: web/templates/v3/it_fuer_kmu.html:23
 msgid ""
-"Sie brauchen keine eigene Informatik, um digital effizient zu arbeiten. Wir "
+"Sie konzentrieren sich auf Ihr Geschäft, wir kümmern uns um die IT. Wir "
 "digitalisieren Ihre Abläufe, bauen, was fehlt, und führen Ihre IT-Projekte "
 "bis zum Ziel. Bei uns sprechen Sie immer mit der Person, die auch die Arbeit "
 "macht."
-msgstr ""
-"You do not need your own IT department to work digitally and efficiently. We "
-"digitalize your processes, build what is missing and lead your IT projects "
-"to the finish. With us, you always talk to the person who actually does the "
-"work."
+msgstr "You focus on your business, we take care of the IT. We digitalize your processes, build what is missing and lead your IT projects to the finish line. With us, you always speak to the person who actually does the work."
 
 #: web/templates/v3/it_fuer_kmu.html:24 web/templates/v3/it_fuer_kmu.html:68
 #: web/templates/v3/it_projektleitung.html:23
@@ -5204,7 +5244,10 @@ msgid ""
 "Am Anfang steht der Digitalisierungs-Check: Wir schauen uns Ihre heutigen "
 "Abläufe an und zeigen Ihnen, wo sich Odoo lohnt – und wo nicht. Sie erhalten "
 "einen konkreten Vorschlag mit Festpreisofferte. Erst dann entscheiden Sie."
-msgstr "It starts with the digitalization check: we look at your current processes and show you where Odoo pays off – and where it doesn't. You get a concrete proposal with a fixed-price quote. Only then do you decide."
+msgstr ""
+"It starts with the digitalization check: we look at your current processes "
+"and show you where Odoo pays off – and where it doesn't. You get a concrete "
+"proposal with a fixed-price quote. Only then do you decide."
 
 #: web/templates/v3/odoo_einfuehrung.html:32
 msgid ""
@@ -5220,19 +5263,25 @@ msgstr "Show us once how you work today – we take care of the rest."
 msgid ""
 "Kunden, Artikel, offene Posten, Historie: Wir übernehmen Ihre bestehenden "
 "Daten sauber ins neue System. Nichts geht verloren."
-msgstr "Customers, products, open items, history: we migrate your existing data cleanly into the new system. Nothing gets lost."
+msgstr ""
+"Customers, products, open items, history: we migrate your existing data "
+"cleanly into the new system. Nothing gets lost."
 
 #: web/templates/v3/odoo_einfuehrung.html:97
 msgid ""
 "Wir holen Ihre Daten aus dem Altsystem, bereinigen sie und bringen sie "
 "strukturiert ins neue."
-msgstr "We pull your data from the old system, clean it up and bring it into the new one in a structured way."
+msgstr ""
+"We pull your data from the old system, clean it up and bring it into the new "
+"one in a structured way."
 
 #: web/templates/v3/odoo_einfuehrung.html:114
 msgid ""
 "Wir richten in Odoo ein, was sich bei Ihnen wiederholt: Rechnungsläufe, "
 "Mahnungen, Berichte, Dateiablage."
-msgstr "In Odoo we set up whatever repeats for you: invoice runs, reminders, reports, file storage."
+msgstr ""
+"In Odoo we set up whatever repeats for you: invoice runs, reminders, "
+"reports, file storage."
 
 #: web/templates/v3/odoo_einfuehrung.html:115
 msgid "Uns zeigen, welche Routine-Aufgaben am meisten Zeit fressen."
@@ -5250,7 +5299,8 @@ msgstr "We go through your real processes; whatever snags, we fine-tune."
 msgid ""
 "Wir zeigen Ihrem Team die tägliche Arbeit – an Ihren echten Daten, nicht an "
 "Demo-Beispielen."
-msgstr "We show your team the daily work – on your real data, not on demo examples."
+msgstr ""
+"We show your team the daily work – on your real data, not on demo examples."
 
 #: web/templates/v3/odoo_einfuehrung.html:160
 msgid "Der kontrollierte Umstieg auf den produktiven Betrieb – wir sind dabei."
@@ -5259,7 +5309,8 @@ msgstr "The controlled switch to live operation – we are there with you."
 #: web/templates/v3/odoo_einfuehrung.html:165
 msgid ""
 "Wir schalten geplant auf Odoo um; am Go-Live-Tag sind wir für Sie erreichbar."
-msgstr "We switch to Odoo on a planned date; on go-live day we are reachable for you."
+msgstr ""
+"We switch to Odoo on a planned date; on go-live day we are reachable for you."
 
 #: web/templates/v3/odoo_einfuehrung.html:200
 msgid ""
@@ -5267,13 +5318,18 @@ msgid ""
 "ein, wir coachen Sie stundenweise durch die Entscheidungen und "
 "Stolpersteine. Sie lernen Ihr System von Grund auf kennen – und zahlen nur "
 "die Begleitung."
-msgstr "For very small budgets there's the guided route: you set up Odoo yourself and we coach you by the hour through the decisions and pitfalls. You get to know your system inside out – and only pay for the guidance."
+msgstr ""
+"For very small budgets there's the guided route: you set up Odoo yourself "
+"and we coach you by the hour through the decisions and pitfalls. You get to "
+"know your system inside out – and only pay for the guidance."
 
 #: web/templates/v3/odoo_partner_zofingen.html:36
 msgid ""
 "Erstgespräch und Prozessaufnahme bei Ihnen im Betrieb – wir sehen, wie Sie "
 "wirklich arbeiten"
-msgstr "First call and process mapping right at your business – we see how you really work"
+msgstr ""
+"First call and process mapping right at your business – we see how you "
+"really work"
 
 #: web/templates/v3/odoo_partner_zofingen.html:54
 msgid "Was wir anbieten"
@@ -5283,7 +5339,9 @@ msgstr "What we offer"
 msgid ""
 "Wir übernehmen Kunden, Artikel, offene Posten und Historie sauber ins neue "
 "System. Nichts geht verloren – nachvollziehbar und geprüft."
-msgstr "We migrate customers, products, open items and history cleanly into the new system. Nothing gets lost – traceable and verified."
+msgstr ""
+"We migrate customers, products, open items and history cleanly into the new "
+"system. Nothing gets lost – traceable and verified."
 
 #: web/templates/v3/seo_buchhaltung.html:67
 msgid ""
@@ -5293,7 +5351,17 @@ msgid ""
 "gleicht sich selbst ab. Weniger doppelt erfassen, weniger Fehler – und am "
 "Monatsende keine Excel-Bastelei. Die Einführung begleiten wir persönlich, "
 "inklusive sauberer Übernahme Ihrer bestehenden Buchhaltungsdaten."
-msgstr "We rely on Odoo – there, accounting is not an island program but hangs directly off quotes, orders, inventory and purchasing. An invoice grows out of the order, the entry out of the invoice, the incoming payment reconciles itself. Less double entry, fewer errors – and no Excel fiddling at month-end. We handle the implementation personally, including a clean migration of your existing accounting data."
+msgstr ""
+"We rely on Odoo – there, accounting is not an island program but hangs "
+"directly off quotes, orders, inventory and purchasing. An invoice grows out "
+"of the order, the entry out of the invoice, the incoming payment reconciles "
+"itself. Less double entry, fewer errors – and no Excel fiddling at month-"
+"end. We handle the implementation personally, including a clean migration of "
+"your existing accounting data."
+
+#: web/templates/v3/seo_erp_kmu.html:40 web/templates/v3/seo_handwerk.html:55
+msgid "Ein Ansprechpartner für alles"
+msgstr "One point of contact for everything"
 
 #: web/templates/v3/seo_erp_kmu.html:65
 msgid "Unsere Lösung: Odoo"
@@ -5307,7 +5375,12 @@ msgid ""
 "Buchhaltung in einem System, modular erweiterbar und ohne Abhängigkeit von "
 "einem einzelnen Produkt. Die Einführung begleiten wir persönlich – von der "
 "Datenübernahme bis zur Schulung."
-msgstr "As business software we rely on Odoo – an established standard used by millions of companies worldwide, sized right for a small business. Sales, purchasing, inventory, projects, invoices and accounting in one system, modular and without dependence on a single product. We handle the implementation personally – from data migration to training."
+msgstr ""
+"As business software we rely on Odoo – an established standard used by "
+"millions of companies worldwide, sized right for a small business. Sales, "
+"purchasing, inventory, projects, invoices and accounting in one system, "
+"modular and without dependence on a single product. We handle the "
+"implementation personally – from data migration to training."
 
 #: web/templates/v3/seo_handwerk.html:67
 msgid ""
@@ -5317,7 +5390,12 @@ msgid ""
 "Modular aufgebaut, sodass Sie nur das nutzen, was Sie wirklich brauchen, und "
 "später erweitern können. Wir führen es persönlich ein, übernehmen Ihre "
 "bestehenden Daten und schulen Ihr Team – zum Festpreis."
-msgstr "As software we rely on Odoo – sized right for a trade or craft business. Quote, order, work report, materials, invoice and accounting all connect: entered once, available everywhere. Built modularly, so you only use what you really need and can expand later. We implement it personally, migrate your existing data and train your team – at a fixed price."
+msgstr ""
+"As software we rely on Odoo – sized right for a trade or craft business. "
+"Quote, order, work report, materials, invoice and accounting all connect: "
+"entered once, available everywhere. Built modularly, so you only use what "
+"you really need and can expand later. We implement it personally, migrate "
+"your existing data and train your team – at a fixed price."
 
 #: web/templates/v3/seo_olten.html:19
 msgid ""
@@ -5325,13 +5403,19 @@ msgid ""
 "Betriebe bei der Einführung von Odoo. Statt anonymem Support aus der Ferne "
 "arbeiten wir vor Ort mit Ihnen: Wir sehen, wie Ihr Betrieb wirklich läuft, "
 "und bauen die Lösung, die dazu passt."
-msgstr "Olten sits right in the heart of the Swiss Mittelland – and this is exactly where we support small companies in rolling out Odoo. Instead of anonymous support from afar, we work with you on site: we see how your business really runs and build the solution that fits."
+msgstr ""
+"Olten sits right in the heart of the Swiss Mittelland – and this is exactly "
+"where we support small companies in rolling out Odoo. Instead of anonymous "
+"support from afar, we work with you on site: we see how your business really "
+"runs and build the solution that fits."
 
 #: web/templates/v3/seo_olten.html:31
 msgid ""
 "Erstgespräch und Prozessaufnahme bei Ihnen im Betrieb in Olten – wir sehen "
 "Ihre Abläufe mit eigenen Augen."
-msgstr "First call and process review at your company in Olten – we see your workflows with our own eyes."
+msgstr ""
+"First call and process review at your company in Olten – we see your "
+"workflows with our own eyes."
 
 #: web/templates/v3/seo_olten.html:50
 msgid "Was wir für Betriebe in Olten tun"
@@ -5343,7 +5427,11 @@ msgid ""
 "und wiederkehrende Abläufe an einem Ort, modular auf Ihr Büro zugeschnitten. "
 "Wir führen es persönlich ein, übernehmen Ihre bestehenden Daten sauber und "
 "schulen Ihr Team – zum Festpreis."
-msgstr "If needed, Odoo comes on top as your business software: invoices, accounting and recurring workflows in one place, modular and tailored to your office. We implement it personally, migrate your existing data cleanly and train your team – at a fixed price."
+msgstr ""
+"If needed, Odoo comes on top as your business software: invoices, accounting "
+"and recurring workflows in one place, modular and tailored to your office. "
+"We implement it personally, migrate your existing data cleanly and train "
+"your team – at a fixed price."
 
 #: web/templates/v3/softwareentwicklung.html:18
 #, python-format
@@ -5511,7 +5599,11 @@ msgid ""
 "wird – nicht komplizierter. Ein System statt fünf, ein Ansprechpartner, ein "
 "klarer Preis. Dahinter steht eine Person, die Ihre Lösung selbst baut und "
 "weiss, wie sie funktioniert."
-msgstr "Datalization sets up small companies digitally so that daily work gets easier – not more complicated. One system instead of five, one contact, one clear price. Behind it stands a person who builds your solution personally and knows how it works."
+msgstr ""
+"Datalization sets up small companies digitally so that daily work gets "
+"easier – not more complicated. One system instead of five, one contact, one "
+"clear price. Behind it stands a person who builds your solution personally "
+"and knows how it works."
 
 #: web/templates/v3/ueber_datalization.html:22
 #: web/templates/v3/ueber_datalization.html:33
@@ -5602,7 +5694,12 @@ msgid ""
 "Kosten-Nutzen – mit dem Technischen: Software, Daten, Schnittstellen. So "
 "entstehen keine Theoriefolien, sondern eine Lösung, die läuft – und eine "
 "Ansprechperson, die Ihr System kennt, weil sie es gebaut hat."
-msgstr "Behind it stands Tihomir Danesic, business economist (BSc FHNW) and data scientist (MSc HSLU). He combines the business side – processes, numbers, cost-benefit – with the technical side: software, data, interfaces. The result isn't theory slides but a solution that runs – and a contact who knows your system because they built it."
+msgstr ""
+"Behind it stands Tihomir Danesic, business economist (BSc FHNW) and data "
+"scientist (MSc HSLU). He combines the business side – processes, numbers, "
+"cost-benefit – with the technical side: software, data, interfaces. The "
+"result isn't theory slides but a solution that runs – and a contact who "
+"knows your system because they built it."
 
 #: web/templates/v3/ueber_datalization.html:55
 msgid "BSc FHNW"
@@ -5704,200 +5801,3 @@ msgstr ""
 #: web/views.py:512
 msgid "Ihre Nachricht wurde erfolgreich gesendet."
 msgstr ""
-
-#~ msgid "„Loyalität ist sehr teuer. Nicht jeder kann es sich leisten.“"
-#~ msgstr "\"Loyalty is very expensive. Not everyone can afford it.\""
-
-#~ msgid ""
-#~ "„Lernen, ohne zu denken, ist eitel; denken, ohne zu lernen, gefährlich.“"
-#~ msgstr ""
-#~ "\"Learning without thought is labour lost; thought without learning is "
-#~ "perilous.\""
-
-#~ msgid "„Wir können den Wind nicht ändern, aber die Segel anders setzen.“"
-#~ msgstr "\"We cannot change the wind, but we can adjust the sails.\""
-
-#~ msgid "Ruhe nach dem Chaos."
-#~ msgstr "Calm after the chaos."
-
-#~ msgid "Neugier statt Besserwisserei."
-#~ msgstr "Curiosity over know-it-all."
-
-#~ msgid "Ich bin da, auch nächstes Jahr."
-#~ msgstr "I am here, next year too."
-
-#~ msgid ""
-#~ "Wer mit Datalization arbeitet, hat auch in einem Jahr noch dieselbe "
-#~ "Ansprechperson – die das System kennt, weil sie es gebaut hat."
-#~ msgstr ""
-#~ "Whoever works with Datalization still has the same contact person a year "
-#~ "later – one who knows the system because they built it."
-
-#, fuzzy
-#~| msgid "Verkauf & CRM"
-#~ msgid "Verkauf &amp; CRM"
-#~ msgstr "Sales & CRM"
-
-#, fuzzy
-#~| msgid "Rechnungen & Buchhaltung"
-#~ msgid "Rechnungen &amp; Buchhaltung"
-#~ msgstr "Invoicing & accounting"
-
-#, fuzzy
-#~| msgid "Website & Shop"
-#~ msgid "Website &amp; Shop"
-#~ msgstr "Website & shop"
-
-#~ msgid ""
-#~ "Aufgeräumter Arbeitsplatz mit Laptop, Notizbuch und Kaffee im Morgenlicht"
-#~ msgstr "A tidy workspace with laptop, notebook and coffee in morning light"
-
-#~ msgid ""
-#~ "Wo Standardsoftware aufhört, entwickle ich das fehlende Stück: "
-#~ "Webanwendungen und interne Tools, Schnittstellen zwischen Ihren Systemen, "
-#~ "Odoo-Erweiterungen und Automatisierungen – auf Ihren Ablauf zugeschnitten "
-#~ "und wartbar gebaut."
-#~ msgstr ""
-#~ "Where standard software ends, I build the missing piece: web applications "
-#~ "and internal tools, interfaces between your systems, Odoo extensions and "
-#~ "automations – tailored to your workflow and built to be maintainable."
-
-#~ msgid ""
-#~ "Sie haben eine Idee und wollen daraus eine einfache Lösung machen – genau "
-#~ "da komme ich ins Spiel."
-#~ msgstr ""
-#~ "You have an idea and want to turn it into a simple solution – that's "
-#~ "exactly where I come in."
-
-#~ msgid "[Foto Tihomir Danesic]"
-#~ msgstr "[Photo Tihomir Danesic]"
-
-#~ msgid ""
-#~ "Bei mir sprechen Sie immer mit der Person, die Ihre Lösung auch baut."
-#~ msgstr ""
-#~ "With me you always talk to the person who actually builds your solution."
-
-#~ msgid ""
-#~ "Ich bin Tihomir Danesic, Gründer von Datalization – Betriebsökonom und "
-#~ "Data Scientist, zuhause in Software, Daten und den Abläufen kleiner "
-#~ "Betriebe."
-#~ msgstr ""
-#~ "I'm Tihomir Danesic, founder of Datalization – a business economist and "
-#~ "data scientist, at home in software, data and the workings of small "
-#~ "businesses."
-
-#~ msgid ""
-#~ "Und falls Ihr Unternehmen eine Nummer zu gross für mich ist, sage ich "
-#~ "Ihnen das im Erstgespräch offen – und gerne auch, wer dann die bessere "
-#~ "Wahl ist."
-#~ msgstr ""
-#~ "And if your company is a size too big for me, I'll tell you so openly in "
-#~ "the first call – and gladly point you to who'd be the better choice."
-
-#~ msgid "Ein System für den ganzen Betrieb"
-#~ msgstr "One system for the whole business"
-
-#~ msgid ""
-#~ "Ich führe bei Ihnen Odoo ein – die Geschäftssoftware, mit der weltweit "
-#~ "Millionen von Betrieben arbeiten, vom Zweipersonen-Atelier bis zum "
-#~ "Produktionsbetrieb. Verkauf, Einkauf, Lager, Projekte, Rechnungen und "
-#~ "Buchhaltung greifen ineinander: einmal erfassen, überall verfügbar."
-#~ msgstr ""
-#~ "I implement Odoo for you – the business software used by millions of "
-#~ "companies worldwide, from a two-person studio to a manufacturing "
-#~ "operation. Sales, purchasing, inventory, projects, invoices and "
-#~ "accounting all work together: enter once, available everywhere."
-
-#~ msgid "Über Datalization – Tihomir Danesic | Datalization"
-#~ msgstr "About Datalization – Tihomir Danesic | Datalization"
-
-#~ msgid ""
-#~ "Hinter Datalization steht eine Person: Tihomir Danesic, Betriebsökonom "
-#~ "und Data Scientist. Loyal, neugierig, auf einfache Lösungen fokussiert – "
-#~ "für kleine Betriebe in der Region Zofingen."
-#~ msgstr ""
-#~ "Behind Datalization is one person: Tihomir Danesic, a business economist "
-#~ "and data scientist. Loyal, curious, focused on simple solutions – for "
-#~ "small businesses in the Zofingen region."
-
-#~ msgid ""
-#~ "Hinter Datalization steht eine Person: Tihomir Danesic. Betriebsökonom, "
-#~ "Data Scientist – und Ihr Ansprechpartner, der die Lösung baut und auch "
-#~ "danach erreichbar bleibt."
-#~ msgstr ""
-#~ "Behind Datalization is one person: Tihomir Danesic. Business economist, "
-#~ "data scientist – and your point of contact, who builds the solution and "
-#~ "stays reachable afterwards."
-
-#~ msgid "[Grosses Foto Tihomir Danesic]"
-#~ msgstr "[Large photo Tihomir Danesic]"
-
-#~ msgid ""
-#~ "Datalization ist das Unternehmen von Tihomir Danesic – Betriebsökonom "
-#~ "(BSc FHNW) und Data Scientist (MSc HSLU) mit Jahren Erfahrung in "
-#~ "Datenmanagement, Produktentwicklung und Software. 2025 gegründet, mit "
-#~ "einem klaren Fokus: kleine Betriebe digital so aufzustellen, dass der "
-#~ "Alltag leichter wird – nicht komplizierter."
-#~ msgstr ""
-#~ "Datalization is the company of Tihomir Danesic – a business economist "
-#~ "(BSc FHNW) and data scientist (MSc HSLU) with years of experience in data "
-#~ "management, product development and software. Founded in 2025 with a "
-#~ "clear focus: setting small businesses up digitally so that everyday work "
-#~ "gets easier – not more complicated."
-
-#~ msgid ""
-#~ "Was mich unterscheidet: Ich verbinde das Betriebswirtschaftliche "
-#~ "(Abläufe, Zahlen, Kosten-Nutzen) mit dem Technischen (Software, Daten, "
-#~ "Schnittstellen). Sie bekommen keine Theoriefolien, sondern eine Lösung, "
-#~ "die läuft – und eine Person, die auch nächstes Jahr noch erreichbar ist, "
-#~ "wenn Sie eine Frage haben."
-#~ msgstr ""
-#~ "What sets me apart: I combine the business side (processes, numbers, cost-"
-#~ "benefit) with the technical side (software, data, interfaces). You don't "
-#~ "get theory slides, but a solution that works – and a person who's still "
-#~ "reachable next year when you have a question."
-
-#~ msgid "Woran Sie mich messen können"
-#~ msgstr "What you can measure me by"
-
-#~ msgid ""
-#~ "Ich baue keine Lösung, um dann zu verschwinden. Wer mit mir arbeitet, hat "
-#~ "auch in einem Jahr noch dieselbe Ansprechperson – die das System kennt, "
-#~ "weil sie es gebaut hat. Lieber eine langfristige Partnerschaft als der "
-#~ "schnelle Abschluss."
-#~ msgstr ""
-#~ "I don't build a solution only to disappear. Anyone who works with me "
-#~ "still has the same contact a year later – one who knows the system "
-#~ "because they built it. I'd rather have a long-term partnership than a "
-#~ "quick deal."
-
-#~ msgid ""
-#~ "Ich komme nicht mit der fertigen Meinung, sondern mit Fragen. Zuerst "
-#~ "verstehe ich, wie Sie wirklich arbeiten – dann baue ich. Und ich zeige es "
-#~ "Ihrem Team so, dass Sie am Ende selbständig sind, nicht abhängig von mir."
-#~ msgstr ""
-#~ "I don't come with a ready-made opinion, but with questions. First I "
-#~ "understand how you really work – then I build. And I show your team in a "
-#~ "way that leaves you independent in the end, not dependent on me."
-
-#~ msgid "[Foto draussen – unterwegs / Zug / Region]"
-#~ msgstr "[Outdoor photo – on the move / train / region]"
-
-#~ msgid "[Foto draussen – Zofingen / Wiggertal]"
-#~ msgstr "[Outdoor photo – Zofingen / Wiggertal]"
-
-#~ msgid ""
-#~ "Kleines Schweizer Städtchen am bewaldeten Hang – typisches Mittelland"
-#~ msgstr "A small Swiss town on a wooded hillside – typical Mittelland"
-
-#~ msgid "Mittelland-Stadt am Fluss, eingebettet in grüne Hügel"
-#~ msgstr "A Mittelland town by the river, nestled in green hills"
-
-#~ msgid "Handwerker arbeitet am Laptop in seiner Werkstatt"
-#~ msgstr "A craftsman working on a laptop in his workshop"
-
-#~ msgid "Betriebsinhaber arbeitet konzentriert am Laptop in seiner Werkstatt"
-#~ msgstr "A business owner focused on a laptop in their workshop"
-
-#~ msgid "Screenshot der Odoo-Oberfläche mit Projektübersicht"
-#~ msgstr "Screenshot of the Odoo interface showing a project overview"
