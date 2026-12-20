@@ -24,7 +24,7 @@
     <div class="hero-copy">
       <h1 class="slogan">{% blocktrans trimmed %}Einfache<br>Lösungen<br>schaffen{% endblocktrans %}<span class="dot" aria-hidden="true"></span><span class="sr">.</span></h1>
       <div class="hero-side">
-        <p>{% blocktrans trimmed %}Datalization bringt Ruhe in die IT von KMU: Geschäftssoftware, Automatisierung und saubere Daten aus einer Hand. Für Betriebe ohne eigene IT-Abteilung, in der Region Zofingen und darüber hinaus.{% endblocktrans %}</p>
+        <p>{% blocktrans trimmed %}Datalization bringt Ruhe in die IT von KMU: Geschäftssoftware, Automatisierung und saubere Daten aus einer Hand. Ein Ansprechpartner für Ihre ganze IT, in der Region Zofingen und darüber hinaus.{% endblocktrans %}</p>
         <div class="hero-cta">
           {% blocktrans trimmed %}<a class="btn" href="{{ u_booking }}">Kostenloses Erstgespräch</a>
           <span class="partner">Odoo Learning-Partner</span>{% endblocktrans %}
@@ -80,7 +80,23 @@
     <p class="lead">{% blocktrans trimmed %}Von der Geschäftssoftware über eigene Anwendungen bis zum IT-Betrieb: Datalization deckt ab, was ein Betrieb für seine Digitalisierung braucht – und verbindet es zu einem Ganzen.{% endblocktrans %}</p>
   </div>
   <div class="svc-body">
-    <div class="svc-stage" aria-hidden="true"></div>
+    {% comment %}Leistungs-Szene: Die sechs Stapel liegen um das Tablet und wandern beim Scrollen
+    Leistung für Leistung als Kachel in den Bildschirm (das Skript setzt die Gegenstände dazu).{% endcomment %}
+    {% trans "Noch {n} Stapel" as t_left %}{% trans "Alles an einem Ort" as t_done %}
+    <div class="svc-stage" aria-hidden="true">
+      <div class="svc-dev">
+        <img src="{% static 'v3/scene/tablet.webp' %}" alt="" width="1094" height="866" decoding="async">
+        <div class="svc-scr">
+          <p class="svc-bar"><b><i></i>{% trans "Ihr System" %}</b><span data-left="{{ t_left }}" data-done="{{ t_done }}">{{ t_done }}</span></p>
+          <span class="svc-tile" style="--c:#7b5ea7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v18l-2.5-1.5L12 21l-2.5-1.5L7 21z"/><path d="M10 8h4M10 12h4"/></svg>{% trans "Rechnungen" %}<small>✓ {% trans "automatisch" %}</small></span>
+          <span class="svc-tile" style="--c:#5a7d9a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>{% trans "Dokumente" %}<small>✓ {% trans "übernommen" %}</small></span>
+          <span class="svc-tile" style="--c:#c2703a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h5M8 16h8"/></svg>{% trans "Kundenportal" %}<small>✓ {% trans "online" %}</small></span>
+          <span class="svc-tile" style="--c:#E0862E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M10 20V5M15 20v-7M20 20V8"/></svg>{% trans "Dashboard" %}<small>✓ {% trans "live" %}</small></span>
+          <span class="svc-tile" style="--c:#4f8a6b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2 2 4-4"/></svg>{% trans "Projektplan" %}<small>✓ {% trans "im Plan" %}</small></span>
+          <span class="svc-tile" style="--c:#4a4744"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/><path d="M12 7v5l3 2"/></svg>{% trans "IT &amp; M365" %}<small>✓ {% trans "läuft" %}</small></span>
+        </div>
+      </div>
+    </div>
     <ul class="svc-list">
       <li class="svc-item">
         <h3>{% blocktrans trimmed %}Odoo &amp; Geschäftssoftware{% endblocktrans %}</h3>
