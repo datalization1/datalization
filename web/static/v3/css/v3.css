@@ -238,9 +238,10 @@ section[id] { scroll-margin-top: var(--nav); }
 @media (max-width:760px){
   .svc-body{grid-template-columns:minmax(0,1fr);gap:0}
   /* Bühne läuft unten weich in die Tischfläche aus statt harter Kante + Linie (Rückmeldung 19.12.):
-     die Texte tauchen sanft darunter ab. */
+     die Texte tauchen sanft darunter ab. Verlauf am 20.12. verlängert: läuft über rund 9 % der Fensterhöhe aus
+     (vorher fest ca. 40 px); v3.js hält den Text der aktiven Leistung unterhalb dieses Bereichs. */
   .svc-stage{height:calc(var(--vh)*46);z-index:2;margin-inline:calc(var(--gut)*-1);background:var(--desk);
-    box-shadow:0 34px 26px -8px var(--desk)}   /* weicher Verlauf unterhalb der Bühne, ohne die Gegenstände zu überdecken */
+    box-shadow:0 calc(var(--vh)*7.4) calc(var(--vh)*6.2) calc(var(--vh)*-1.4) var(--desk)}   /* weicher Verlauf unterhalb der Bühne, ohne die Gegenstände zu überdecken */
   .svc-item{min-height:calc(var(--vh)*52)}
   .svc-list{padding-top:calc(var(--vh)*34)}
   .svc-tile small{display:none}
