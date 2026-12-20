@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 12:19+0100\n"
+"POT-Creation-Date: 2026-12-20 13:53+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4572,8 +4572,8 @@ msgid "Loyalität ist sehr teuer. Nicht jeder kann es sich leisten."
 msgstr "Loyalty is very expensive. Not everyone can afford it."
 
 #: web/templates/v3/home.html:218 web/templates/v3/ueber_datalization.html:72
-msgid "Verfasser unbekannt"
-msgstr "Author unknown"
+msgid "Anonym"
+msgstr "Anonymous"
 
 #: web/templates/v3/home.html:218
 msgid ""
