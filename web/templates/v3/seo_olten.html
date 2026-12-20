@@ -3,7 +3,7 @@
 {% get_current_language as LANGUAGE_CODE %}
 
 {% block title %}{% trans "Odoo Partner Olten – Geschäftssoftware für Betriebe in Olten | Datalization" %}{% endblock %}
-{% block meta_description %}{% trans "Ihr Odoo-Partner in Olten: ERP-Einführung, Datenübernahme und Betreuung für kleine Betriebe in Olten und Umgebung. Persönlich, vor Ort, mit Festpreisofferte." %}{% endblock %}
+{% block meta_description %}{% trans "Ihr Odoo-Partner in Olten: ERP-Einführung, Datenübernahme und Betreuung für kleine Betriebe in Olten und Umgebung. Persönlich, vor Ort, mit transparenter Offerte." %}{% endblock %}
 {% block og_title %}{% trans "Ihr Odoo-Partner in Olten" %}{% endblock %}
 
 {% block extra_css %}<link rel="stylesheet" href="{% static 'v3/css/v2c.css' %}"><link rel="stylesheet" href="{% static 'v3/css/v2c-theme.css' %}">{% endblock %}
@@ -49,7 +49,7 @@
     <div class="split reveal">
       <h2>{% trans "Was wir für Betriebe in Olten tun" %}</h2>
       <div>
-        <p>{% blocktrans trimmed %}Odoo-Einführung mit Datenübernahme und Schulung, Automatisierung Ihrer Abläufe, individuelle Erweiterungen und laufende Betreuung – alles mit Festpreisofferte vor Projektstart. Offerten, Rechnungen, Lager und Buchhaltung landen in einem System, zugeschnitten auf Ihren Betrieb in Olten.{% endblocktrans %}</p>
+        <p>{% blocktrans trimmed %}Odoo-Einführung mit Datenübernahme und Schulung, Automatisierung Ihrer Abläufe, individuelle Erweiterungen und laufende Betreuung – alles mit transparenter Offerte vor Projektstart. Offerten, Rechnungen, Lager und Buchhaltung landen in einem System, zugeschnitten auf Ihren Betrieb in Olten.{% endblocktrans %}</p>
         <div class="inlinelinks">
           <a href="{% url 'v2:odoo' %}">{% trans "Mehr zu Odoo" %} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
           <a href="{% url 'v2:odoo_einfuehrung' %}">{% trans "So läuft eine Einführung ab" %} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>

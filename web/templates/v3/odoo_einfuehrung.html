@@ -3,7 +3,7 @@
 {% get_current_language as LANGUAGE_CODE %}
 
 {% block title %}{% trans "Odoo einführen – Ablauf, Datenübernahme & Schulung | Datalization" %}{% endblock %}
-{% block meta_description %}{% trans "Wie eine Odoo-Einführung für kleine Betriebe abläuft: vom Digitalisierungs-Check über Datenübernahme und Schulung bis zur Betreuung – zum Festpreis." %}{% endblock %}
+{% block meta_description %}{% trans "Wie eine Odoo-Einführung für kleine Betriebe abläuft: vom Digitalisierungs-Check über Datenübernahme und Schulung bis zur Betreuung – mit transparenter Offerte." %}{% endblock %}
 {% block og_title %}{% trans "Odoo einführen" %}{% endblock %}
 
 {% block extra_css %}<link rel="stylesheet" href="{% static 'v3/css/v2c.css' %}"><link rel="stylesheet" href="{% static 'v3/css/v2c-theme.css' %}">{% endblock %}
@@ -16,7 +16,7 @@
     <div>
       <div class="crumb"><span class="dot" aria-hidden="true"></span><a href="{% url 'v2:home' %}">{% trans "Startseite" %}</a><span aria-hidden="true">/</span><a href="{% url 'v2:odoo' %}">Odoo</a><span aria-hidden="true">/</span><span>{% trans "Odoo einführen" %}</span></div>
       <h1>{% trans "Eine Einführung ohne Überraschungen." %}</h1>
-      <p>{% blocktrans trimmed %}Am Anfang steht der Digitalisierungs-Check: Wir schauen uns Ihre heutigen Abläufe an und zeigen Ihnen, wo sich Odoo lohnt – und wo nicht. Sie erhalten einen konkreten Vorschlag mit Festpreisofferte. Erst dann entscheiden Sie.{% endblocktrans %}</p>
+      <p>{% blocktrans trimmed %}Am Anfang steht der Digitalisierungs-Check: Wir schauen uns Ihre heutigen Abläufe an und zeigen Ihnen, wo sich Odoo lohnt – und wo nicht. Sie erhalten einen konkreten Vorschlag mit transparenter Offerte. Erst dann entscheiden Sie.{% endblocktrans %}</p>
       {% include 'v2/partials/odoo_subnav.html' %}
     </div>
   </div>
@@ -43,8 +43,8 @@
       </article>
       <article class="card reveal">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"></path><path d="M9 12.5l1.8 1.8 3.7-3.8"></path></svg></div>
-        <h3>{% trans "Festpreisofferte" %}</h3>
-        <p>{% blocktrans trimmed %}Sie erhalten einen konkreten Vorschlag mit Festpreis. Erst dann entscheiden Sie.{% endblocktrans %}</p>
+        <h3>{% trans "Transparente Offerte" %}</h3>
+        <p>{% blocktrans trimmed %}Sie erhalten einen konkreten Vorschlag mit klarem Umfang und transparenten Kosten. Erst dann entscheiden Sie.{% endblocktrans %}</p>
       </article>
     </div>
     <div class="timenote reveal">
@@ -202,7 +202,7 @@
     <div class="box reveal">
       <div class="box-text">
         <span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
-        <span>{% blocktrans trimmed %}Vor jedem Projekt erhalten Sie eine Festpreisofferte. Was sie kostet und enthält, besprechen wir im kostenlosen Erstgespräch.{% endblocktrans %}</span>
+        <span>{% blocktrans trimmed %}Vor jedem Projekt erhalten Sie eine transparente Offerte. Was sie kostet und enthält, besprechen wir im kostenlosen Erstgespräch.{% endblocktrans %}</span>
       </div>
       <div class="box-actions">
         <a class="btn" href="{% url 'v2:booking' %}" data-loader>{% trans "Kostenloses Erstgespräch" %} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
