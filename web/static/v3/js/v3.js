@@ -304,18 +304,25 @@
     var sStage = $q('.svc-stage'), items = $a('.svc-item'), dev = $q('.svc-dev', sStage), scr = $q('.svc-scr', sStage);
     var tiles = $a('.svc-tile', sStage), sLeft = $q('.svc-bar span', sStage);
     var POS_D = [[.2, .2, .3, -9], [.79, .19, .36, 7], [.12, .58, .2, 6], [.88, .57, .26, -7], [.36, .83, .32, 4], [.73, .84, .32, -5]];
-    var POS_M = [[.16, .13, .3, -9], [.82, .12, .34, 7], [.07, .52, .18, 6], [.93, .52, .22, -7], [.28, .89, .32, 4], [.74, .89, .32, -5]];
+    var POS_M = [[.14, .1, .27, -9], [.84, .1, .31, 7], [.07, .52, .18, 6], [.93, .52, .2, -7], [.24, .92, .28, 4], [.82, .92, .27, -5]];
     var grps = [1, 2, 3, 4, 5, 6].map(function (g, i) { var o = mkGrp(g); o.i = i; sStage.appendChild(o.el); return o; });
-    var sW = 0, sH = 0, svcF = -9, sLast = '';
+    var sW = 0, sH = 0, svcF = -9, sLast = '', iOff = [];
     layouts.push(function () {
       sW = sStage.clientWidth; sH = sStage.clientHeight; svcF = -9;
       var D = Math.min(sW, sH * 1.2), dw = D * (mobile ? .64 : .58), pos = mobile ? POS_M : POS_D;
       dev.style.width = dw + 'px'; scr.style.fontSize = (dw * .834 / (mobile ? 16 : 22)) + 'px';
       var sr = sStage.getBoundingClientRect();
+      /* Abstand vom Rand des Listenpunkts bis zum Beginn seines Textes (Überschrift) */
+      iOff = items.map(function (it) { var k = it.firstElementChild; return k ? k.getBoundingClientRect().top - it.getBoundingClientRect().top : 0; });
       grps.forEach(function (g, i) {
         var q = pos[i], w = D * q[2]; g.w = w; g.h = w * g.G[1] / g.G[0]; g.r = q[3];
         g.el.style.width = w + 'px'; g.el.style.height = g.h + 'px';
-        g.x0 = q[0] * sW - w / 2; g.y0 = q[1] * sH - g.h / 2;
+        /* Kein Stapel wird am Bühnenrand abgeschnitten (Rückmeldung 20.12.): Die Mitte rückt so weit ein,
+           dass die gedrehte Fläche samt Schattenrand ganz in der Bühne liegt. */
+        var a = Math.abs(g.r) * Math.PI / 180, bw = (w * Math.cos(a) + g.h * Math.sin(a)) / 2, bh = (w * Math.sin(a) + g.h * Math.cos(a)) / 2;
+        var pad = Math.max(6, w * .06);
+        var cx = clamp(q[0] * sW, bw + pad, sW - bw - pad), cy = clamp(q[1] * sH, bh + pad, sH - bh - pad);
+        g.x0 = cx - w / 2; g.y0 = cy - g.h / 2;
         var tr = tiles[i].getBoundingClientRect();
         g.x1 = tr.left - sr.left + tr.width / 2 - w / 2; g.y1 = tr.top - sr.top + tr.height / 2 - g.h / 2; g.k1 = tr.width * .6 / w;
       });
@@ -323,7 +330,10 @@
     updaters.push(function () {
       var sr = sStage.getBoundingClientRect();
       var refY = mobile ? sr.bottom + (vh - sr.bottom) * .45 : (navH + vh) / 2;
-      var c = items.map(function (it) { var r = it.getBoundingClientRect(); return r.top + r.height / 2; });
+      /* Handy: Der Text der aktiven Leistung beginnt immer unterhalb des Verlaufs unter der Bühne (10 % der Fensterhöhe),
+         auch auf kleinen Bildschirmen, auf denen der Textblock höher ist als der Platz darunter. */
+      var gap = refY - sr.bottom - vh * .1;
+      var c = items.map(function (it, i) { var r = it.getBoundingClientRect(), m = r.top + r.height / 2; return mobile ? Math.min(m, r.top + (iOff[i] || 0) + gap) : m; });
       var f = 0, n = c.length;
       /* vor der ersten Leistung läuft f bis −1.5 zurück: dann liegt das ganze Chaos auf dem Tisch, der Bildschirm ist aus */
       if (refY >= c[n - 1]) f = n - 1; else if (refY <= c[0]) f = Math.max(-1.5, (refY - c[0]) / (c[1] - c[0]));
