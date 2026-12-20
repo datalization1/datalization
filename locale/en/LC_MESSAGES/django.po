@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 12:08+0100\n"
+"POT-Creation-Date: 2026-12-20 13:53+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4178,7 +4178,10 @@ msgid ""
 "Datalization bringt Ruhe in die IT von KMU: Geschäftssoftware, "
 "Automatisierung und saubere Daten aus einer Hand. Ein Ansprechpartner für "
 "Ihre ganze IT, in der Region Zofingen und darüber hinaus."
-msgstr "Datalization brings calm to the IT of SMEs: business software, automation and clean data from a single source. One point of contact for all your IT, in the Zofingen region and beyond."
+msgstr ""
+"Datalization brings calm to the IT of SMEs: business software, automation "
+"and clean data from a single source. One point of contact for all your IT, "
+"in the Zofingen region and beyond."
 
 #: web/templates/v3/home.html:29
 #, python-format
@@ -4568,6 +4571,10 @@ msgstr ""
 msgid "Loyalität ist sehr teuer. Nicht jeder kann es sich leisten."
 msgstr "Loyalty is very expensive. Not everyone can afford it."
 
+#: web/templates/v3/home.html:218 web/templates/v3/ueber_datalization.html:72
+msgid "Anonym"
+msgstr "Anonymous"
+
 #: web/templates/v3/home.html:218
 msgid ""
 "Wir verlieren unser Ziel nicht aus den Augen, auch wenn ein anderer Weg "
@@ -4653,7 +4660,10 @@ msgid ""
 "digitalisieren Ihre Abläufe, bauen, was fehlt, und führen Ihre IT-Projekte "
 "bis zum Ziel. Bei uns sprechen Sie immer mit der Person, die auch die Arbeit "
 "macht."
-msgstr "You focus on your business, we take care of the IT. We digitalize your processes, build what is missing and lead your IT projects to the finish line. With us, you always speak to the person who actually does the work."
+msgstr ""
+"You focus on your business, we take care of the IT. We digitalize your "
+"processes, build what is missing and lead your IT projects to the finish "
+"line. With us, you always speak to the person who actually does the work."
 
 #: web/templates/v3/it_fuer_kmu.html:24 web/templates/v3/it_fuer_kmu.html:68
 #: web/templates/v3/it_projektleitung.html:23
