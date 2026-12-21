@@ -2,8 +2,8 @@
 {% load i18n static %}
 {% get_current_language as LANGUAGE_CODE %}
 
-{% block title %}{% trans "Odoo für Handwerk & Gewerbe – Software für Handwerksbetriebe | Datalization" %}{% endblock %}
-{% block meta_description %}{% trans "Software für Handwerk & Gewerbe: Offerten, Rapporte, Material und Rechnungen in einem System – vom Smartphone auf der Baustelle bis zur Buchhaltung. Odoo, persönlich eingeführt für kleine Betriebe in der Region Zofingen." %}{% endblock %}
+{% block title %}{% trans "Odoo für Handwerker und Gewerbe | Datalization Zofingen" %}{% endblock %}
+{% block meta_description %}{% trans "Odoo für Handwerker und Gewerbe: Offerten, Rapporte, Material und Rechnungen in einem System – vom Smartphone auf der Baustelle bis zur Buchhaltung." %}{% endblock %}
 {% block og_title %}{% trans "Software für Handwerk & Gewerbe – vom Rapport bis zur Rechnung" %}{% endblock %}
 
 {% block extra_css %}<link rel="stylesheet" href="{% static 'v3/css/v2c.css' %}"><link rel="stylesheet" href="{% static 'v3/css/v2c-theme.css' %}">{% endblock %}
@@ -15,7 +15,7 @@
   <div class="wrap">
     <div>
       <div class="crumb"><span class="dot" aria-hidden="true"></span><a href="{% url 'v2:home' %}">{% trans "Startseite" %}</a><span aria-hidden="true">/</span><span>{% trans "Handwerk & Gewerbe" %}</span></div>
-      <h1>{% trans "Software für Handwerk & Gewerbe – vom Rapport bis zur Rechnung." %}</h1>
+      <h1>{% trans "Software für Handwerker & Gewerbe – vom Rapport bis zur Rechnung." %}</h1>
       <p>{% blocktrans trimmed %}Im Handwerk passiert die Arbeit nicht am Schreibtisch, sondern auf der Baustelle und im Kundenkontakt. Die Software muss da mithalten: Offerte raus, Stunden und Material direkt erfasst, Rechnung noch am selben Abend. Mit einem System, das von der Offerte bis zur Buchhaltung alles verbindet, verlieren Sie weniger Zeit im Büro – und keine Leistung mehr unverrechnet.{% endblocktrans %}</p>
     </div>
   </div>

@@ -2,8 +2,8 @@
 {% load i18n static %}
 {% get_current_language as LANGUAGE_CODE %}
 
-{% block title %}{% trans "Odoo einführen – Ablauf, Datenübernahme & Schulung | Datalization" %}{% endblock %}
-{% block meta_description %}{% trans "Wie eine Odoo-Einführung für kleine Betriebe abläuft: vom Digitalisierungs-Check über Datenübernahme und Schulung bis zur Betreuung – mit transparenter Offerte." %}{% endblock %}
+{% block title %}{% trans "Odoo-Einführung für KMU: Ablauf & Schulung | Datalization" %}{% endblock %}
+{% block meta_description %}{% trans "So läuft eine Odoo-Einführung für KMU ab: vom Digitalisierungs-Check über Datenübernahme und Schulung bis zur Betreuung – mit transparenter Offerte." %}{% endblock %}
 {% block og_title %}{% trans "Odoo einführen" %}{% endblock %}
 
 {% block extra_css %}<link rel="stylesheet" href="{% static 'v3/css/v2c.css' %}"><link rel="stylesheet" href="{% static 'v3/css/v2c-theme.css' %}">{% endblock %}
@@ -15,7 +15,7 @@
   <div class="wrap">
     <div>
       <div class="crumb"><span class="dot" aria-hidden="true"></span><a href="{% url 'v2:home' %}">{% trans "Startseite" %}</a><span aria-hidden="true">/</span><a href="{% url 'v2:odoo' %}">Odoo</a><span aria-hidden="true">/</span><span>{% trans "Odoo einführen" %}</span></div>
-      <h1>{% trans "Eine Einführung ohne Überraschungen." %}</h1>
+      <h1>{% trans "Odoo-Einführung ohne Überraschungen." %}</h1>
       <p>{% blocktrans trimmed %}Am Anfang steht der Digitalisierungs-Check: Wir schauen uns Ihre heutigen Abläufe an und zeigen Ihnen, wo sich Odoo lohnt – und wo nicht. Sie erhalten einen konkreten Vorschlag mit transparenter Offerte. Erst dann entscheiden Sie.{% endblocktrans %}</p>
       {% include 'v2/partials/odoo_subnav.html' %}
     </div>
