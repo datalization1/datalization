@@ -226,3 +226,15 @@ class V3LiveTests(TestCase):
             title, _, h1 = parts(name, "de")
             self.assertIn(in_title, title, name)
             self.assertIn(in_h1, h1.replace("\xa0", " "), name)
+
+    def test_sitemap_lists_every_content_page(self):
+        """Alle Inhaltsseiten stehen in der Sitemap (die drei IT-Seiten fehlten bis 21.12.2026).
+        Ausgenommen: Formular- und Danke-Seite."""
+        sm = self.client.get("/sitemap.xml").content.decode()
+        for name in PAGES:
+            if name in ("booking", "booking_thanks"):
+                continue
+            for lang in ("de", "en"):
+                with translation.override(lang):
+                    url = reverse(f"v2:{name}")
+                self.assertIn(f"{url}</loc>", sm, f"{name} [{lang}] fehlt in der Sitemap")
