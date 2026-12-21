@@ -282,3 +282,20 @@ class V3LiveTests(TestCase):
         self.assertIn("User-agent: CCBot\n", blocked)
         self.assertTrue(blocked.rstrip().endswith("Disallow: /"))
         self.assertIn("User-agent: *\nAllow: /\nDisallow: /custom-admin/", body)
+
+    def test_bing_verification_meta_and_file(self):
+        """Bing Webmaster Tools: Meta-Tag auf jeder Seite genau einmal und Datei /BingSiteAuth.xml; ohne Code beides weg."""
+        from django.test import override_settings
+        with override_settings(BING_SITE_VERIFICATION="ABC123DEF"):
+            for name in ("home", "odoo", "impressum"):
+                for lang in ("de", "en"):
+                    with translation.override(lang):
+                        page = self.client.get(reverse(f"v2:{name}")).content.decode()
+                    self.assertEqual(page.count('<meta name="msvalidate.01" content="ABC123DEF">'), 1, f"{name} [{lang}]")
+            resp = self.client.get("/BingSiteAuth.xml")
+            self.assertEqual(resp.status_code, 200)
+            self.assertEqual(resp["Content-Type"], "application/xml")
+            self.assertIn("<user>ABC123DEF</user>", resp.content.decode())
+        with override_settings(BING_SITE_VERIFICATION=""):
+            self.assertNotContains(self.client.get(reverse("v2:home")), "msvalidate")
+            self.assertEqual(self.client.get("/BingSiteAuth.xml").status_code, 404)

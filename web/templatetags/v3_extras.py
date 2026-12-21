@@ -41,6 +41,14 @@ def _expand(names):
 
 
 @register.simple_tag
+def bing_verification():
+    """Meta-Tag zur Bestätigung in den Bing Webmaster Tools (settings.BING_SITE_VERIFICATION)."""
+    from django.conf import settings
+    code = "".join(ch for ch in getattr(settings, "BING_SITE_VERIFICATION", "") if ch.isalnum())
+    return mark_safe(f'<meta name="msvalidate.01" content="{code}">') if code else ""
+
+
+@register.simple_tag
 def google_tag():
     """Google-Tag für Google Ads (Conversion-Tracking). Nur auf der Live-Seite (DEBUG aus) und nur,
     wenn settings.GOOGLE_TAG_ID gesetzt ist. Gehört direkt hinter <head>, einmal pro Seite."""

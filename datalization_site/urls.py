@@ -63,6 +63,14 @@ def robots_txt(request):
     )
 
 
+def bing_site_auth(_request):
+    """Zweite Bestätigungsart der Bing Webmaster Tools: Datei mit dem Code unter fester Adresse (ohne Weiterleitung)."""
+    code = "".join(ch for ch in getattr(settings, "BING_SITE_VERIFICATION", "") if ch.isalnum())
+    if not code:
+        raise Http404("Bing-Bestätigung ist nicht eingerichtet")
+    return HttpResponse(f'<?xml version="1.0"?>\n<users>\n\t<user>{code}</user>\n</users>\n', content_type="application/xml")
+
+
 def llms_txt(request):
     """Faktenblatt für KI-Assistenten (Konvention llms.txt, kein offizieller Standard): wer, was, wo, für wen.
     Ohne Strassenadresse (kein Kundenstandort), ohne E-Mail-Adresse, ohne Preisversprechen, ohne Kundennamen."""
@@ -201,6 +209,7 @@ urlpatterns = [
     path("", redirect_to_lang_root, name="root"),                 # <— Fix für 404 auf /
     path("robots.txt", robots_txt),
     path("llms.txt", llms_txt),
+    path("BingSiteAuth.xml", bing_site_auth),
     path("favicon.ico", favicon_ico, name="favicon_ico"),
     path("favicon-48.png", favicon_png, name="favicon_png"),
     path("site-icon.svg", site_icon_svg, name="site_icon_svg"),

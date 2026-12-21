@@ -44,6 +44,9 @@ ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "")
 # Lädt nur ausserhalb von DEBUG (Live-Seite), siehe web/templatetags/v3_extras.py → google_tag.
 # Leer setzen (GOOGLE_TAG_ID=""), um das Tag abzuschalten.
 GOOGLE_TAG_ID = os.getenv("GOOGLE_TAG_ID", "GTM-KCPL7SB4")
+# Bestätigungscode der Bing Webmaster Tools (öffentlich, steht im Seitenquelltext). Wird als Meta-Tag
+# msvalidate.01 und als /BingSiteAuth.xml ausgeliefert. Leer setzen, um beides abzuschalten.
+BING_SITE_VERIFICATION = os.getenv("BING_SITE_VERIFICATION", "A3AD3D6085D810B342F8B79D782DE8A5")
 
 _csrf_defaults = ["https://*.herokuapp.com"]
 if DEBUG:
