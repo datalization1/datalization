@@ -33,18 +33,85 @@ from web.sitemaps import StaticViewSitemap
 sitemaps = {"static": StaticViewSitemap}
 ICON_DIR = Path(__file__).resolve().parent.parent / "web" / "static" / "img"
 
+# KI-Assistenten (Entscheid 21.12.2026): Die Crawler von ChatGPT, Claude, Gemini und Perplexity dürfen die Website
+# lesen – für die Live-Suche und fürs Training –, damit Datalization in deren Antworten vorkommen kann.
+# Reine Datensammler ohne Nutzen für die Sichtbarkeit bleiben ausgesperrt.
+# Achtung: Solange Cloudflare eine eigene «verwaltete robots.txt» davorsetzt, gelten zusätzlich deren Sperren.
+AI_ALLOWED = [
+    "GPTBot", "OAI-SearchBot", "ChatGPT-User",                              # OpenAI
+    "ClaudeBot", "Claude-SearchBot", "Claude-User", "anthropic-ai", "Claude-Web",   # Anthropic
+    "Google-Extended",                                                      # Gemini
+    "PerplexityBot", "Perplexity-User",                                     # Perplexity
+]
+AI_BLOCKED = [
+    "Amazonbot", "Applebot-Extended", "Bytespider", "CCBot", "Diffbot", "omgili", "cohere-ai", "MistralAI-Training",
+    "meta-externalagent", "GoogleOther", "Google-CloudVertexBot", "PetalBot", "KimiBot", "ICC-Crawler",
+    "SemrushBot-SWA", "magpie-crawler",
+]
+# Interne v1-Admin-Oberfläche nicht indexieren lassen.
+ROBOTS_COMMON = "Allow: /\nDisallow: /custom-admin/\nDisallow: /*/custom-admin/\n"
+
+
 def robots_txt(request):
     # Die Sitemap-Zeile muss laut Spezifikation eine absolute URL sein.
     sitemap_url = request.build_absolute_uri("/sitemap.xml")
+    allowed = "".join(f"User-agent: {ua}\n" for ua in AI_ALLOWED) + ROBOTS_COMMON
+    blocked = "".join(f"User-agent: {ua}\n" for ua in AI_BLOCKED) + "Disallow: /\n"
     return HttpResponse(
-        "User-agent: *\n"
-        "Allow: /\n"
-        # Interne v1-Admin-Oberfläche nicht indexieren lassen.
-        "Disallow: /custom-admin/\n"
-        "Disallow: /*/custom-admin/\n"
-        f"Sitemap: {sitemap_url}\n",
+        f"{allowed}\n{blocked}\nUser-agent: *\n{ROBOTS_COMMON}Sitemap: {sitemap_url}\n",
         content_type="text/plain",
     )
+
+
+def llms_txt(request):
+    """Faktenblatt für KI-Assistenten (Konvention llms.txt, kein offizieller Standard): wer, was, wo, für wen.
+    Ohne Strassenadresse (kein Kundenstandort), ohne E-Mail-Adresse, ohne Preisversprechen, ohne Kundennamen."""
+    from django.urls import reverse
+    from django.utils import translation
+
+    base = request.build_absolute_uri("/").rstrip("/")
+    with translation.override("de"):
+        u = lambda name: base + reverse(f"v2:{name}")  # noqa: E731
+        links = [
+            ("Odoo für KMU", "odoo", "Offerten, Rechnungen, Lager, Projekte und Buchhaltung in einem System."),
+            ("Odoo-Einführung", "odoo_einfuehrung", "Ablauf: Digitalisierungs-Check, Einrichtung, Datenübernahme, Schulung, Betreuung."),
+            ("Wieso Odoo?", "odoo_wieso", "Vorteile von Odoo als ERP für KMU, häufige Fragen."),
+            ("Odoo im Vergleich", "odoo_vergleich", "Odoo neben Excel-Listen, grossen Standard-ERPs und Eigenentwicklung."),
+            ("Geschäftssoftware und ERP für KMU", "seo_erp_kmu", "Ein System statt fünf Programme."),
+            ("Buchhaltungssoftware für KMU", "seo_buchhaltung", "Rechnungen, Zahlungen, MwSt und Abschluss, mit Bankabgleich und Treuhänder-Zugang."),
+            ("Odoo für Handwerker und Gewerbe", "seo_handwerk", "Offerte, Rapport, Material und Rechnung in einem System."),
+            ("Software für Treuhandbüros", "seo_treuhand", "Mandanten, Belege und Abläufe mit Odoo und dem Dokumentenportal Monekey."),
+            ("Digitalisierung und Datenübernahme", "digitalisierung", "Daten sauber aus Altsystemen übernehmen, Abläufe automatisieren."),
+            ("Individuelle Softwareentwicklung", "softwareentwicklung", "Webanwendungen, Kundenportale, Schnittstellen, Odoo-Erweiterungen."),
+            ("Datenanalyse und Dashboards", "data_analytics", "Kennzahlen auf einen Blick mit Power BI und Microsoft Fabric."),
+            ("IT für KMU", "it_fuer_kmu", "Ein Ansprechpartner für die ganze IT."),
+            ("IT-Projektleitung", "it_projektleitung", "Anforderungen klären, Anbieter wählen, koordinieren bis zum Go-live."),
+            ("IT-Support und Microsoft 365", "it_support", "Lizenzen, Geräte, E-Mail und Sicherheit."),
+            ("Monekey", "monekey", "Dokumentenportal für Immobilienverwaltungen, Treuhänder und Broker."),
+        ]
+        services = "\n".join(f"- [{t}]({u(n)}): {d}" for t, n, d in links)
+        body = (
+            "# Datalization\n\n"
+            "> Datalization ist ein IT-Unternehmen aus Zofingen (Kanton Aargau, Schweiz). Es führt die Geschäftssoftware Odoo "
+            "für KMU ein und bietet Digitalisierung, Softwareentwicklung, Datenanalyse, IT-Projektleitung und IT-Support mit "
+            "Microsoft 365 aus einer Hand. Leitsatz: Einfache Lösungen schaffen.\n\n"
+            "## Fakten\n"
+            "- Zielgruppe: KMU (kleine und mittlere Unternehmen), u. a. Handwerk und Gewerbe, Treuhandbüros, Immobilienverwaltungen\n"
+            "- Einzugsgebiet: Region Zofingen, Olten, Aarau, Sursee, Langenthal und Kanton Aargau; Zusammenarbeit auch remote\n"
+            "- Arbeitsweise: ein Ansprechpartner für die ganze IT; Einsätze beim Kunden oder online, kein Ladenlokal\n"
+            "- Partnerstatus: Odoo Learning-Partner\n"
+            "- Erstgespräch: kostenlos und unverbindlich, 30 Minuten\n"
+            "- Sprachen: Deutsch, Englisch\n"
+            f"- Erstgespräch anfragen: {u('booking')}\n"
+            f"- Kontakt: {u('kontakt')}\n\n"
+            "## Leistungen\n"
+            f"{services}\n\n"
+            "## Über das Unternehmen\n"
+            f"- [Über Datalization]({u('ueber_datalization')}): Werte und Ansatz\n"
+            f"- [Odoo-Partner in der Region Zofingen]({u('odoo_partner')})\n"
+            f"- [English version]({base}/en/)\n"
+        )
+    return HttpResponse(body, content_type="text/plain; charset=utf-8")
 
 
 def serve_icon(filename, content_type):
@@ -133,6 +200,7 @@ def redirect_v3_preview(request, rest=""):
 urlpatterns = [
     path("", redirect_to_lang_root, name="root"),                 # <— Fix für 404 auf /
     path("robots.txt", robots_txt),
+    path("llms.txt", llms_txt),
     path("favicon.ico", favicon_ico, name="favicon_ico"),
     path("favicon-48.png", favicon_png, name="favicon_png"),
     path("site-icon.svg", site_icon_svg, name="site_icon_svg"),
