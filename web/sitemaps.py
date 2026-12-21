@@ -20,6 +20,7 @@ class StaticViewSitemap(Sitemap):
         "v2:data_analytics": 0.9,
         "v2:digitalisierung": 0.9,
         "v2:softwareentwicklung": 0.9,
+        "v2:it_fuer_kmu": 0.9,
         "v2:monekey": 0.9,
         "v2:odoo_partner": 0.9,
         "v2:impressum": 0.3,
@@ -37,6 +38,10 @@ class StaticViewSitemap(Sitemap):
             "v2:data_analytics",
             "v2:digitalisierung",
             "v2:softwareentwicklung",
+            # IT-Seiten fehlten bis 21.12.2026 in der Sitemap (bei der SEO-Auswertung bemerkt)
+            "v2:it_fuer_kmu",
+            "v2:it_projektleitung",
+            "v2:it_support",
             "v2:monekey",
             "v2:odoo_partner",
             "v2:ueber_datalization",
