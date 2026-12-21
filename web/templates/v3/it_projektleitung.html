@@ -2,8 +2,8 @@
 {% load i18n static %}
 {% get_current_language as LANGUAGE_CODE %}
 
-{% block title %}{% if LANGUAGE_CODE == 'de' %}IT-Projektleitung für KMU – von der Idee bis zum Go-live | Datalization Zofingen{% else %}IT project management for SMEs – from idea to go-live | Datalization Zofingen{% endif %}{% endblock %}
-{% block meta_description %}{% if LANGUAGE_CODE == 'de' %}Ihr IT-Projekt sauber geführt: Anforderungen klären, Anbieter wählen, koordinieren bis zum Go-live – auch wenn ich es nicht selbst baue. Ein Ansprechpartner, in der Region Zofingen.{% else %}Your IT project run properly: clarify requirements, select vendors, coordinate through go-live – even when I don't build it myself. One point of contact, in the Zofingen region.{% endif %}{% endblock %}
+{% block title %}{% if LANGUAGE_CODE == 'de' %}IT-Projektleitung für KMU | Datalization Zofingen{% else %}IT project management for SMEs | Datalization Zofingen{% endif %}{% endblock %}
+{% block meta_description %}{% if LANGUAGE_CODE == 'de' %}IT-Projektleitung für KMU: Anforderungen klären, Anbieter wählen und koordinieren bis zum Go-live – auch wenn wir es nicht selbst bauen. Region Zofingen.{% else %}IT project management for SMEs: clarify requirements, select vendors and coordinate through go-live – even when we don't build it ourselves.{% endif %}{% endblock %}
 {% block og_title %}{% if LANGUAGE_CODE == 'de' %}IT-Projektleitung – Ihr Projekt bis zum Ziel geführt{% else %}IT project management – your project led to the finish{% endif %}{% endblock %}
 {% block page %}pl{% endblock %}
 
@@ -17,7 +17,7 @@
   <div class="sp-stage">
     <div class="sp-text">
       <p class="crumb">{% blocktrans trimmed %}<a href="{{ u_home }}">Startseite</a> / <a href="{{ u_it_fuer_kmu }}">IT für KMU</a> / IT-Projektleitung{% endblocktrans %}</p>
-      <h1 class="h1">{% blocktrans trimmed %}Ihr IT-Projekt&nbsp;– sauber geführt bis zum Ziel.{% endblocktrans %}</h1>
+      <h1 class="h1">{% blocktrans trimmed %}IT-Projektleitung für KMU&nbsp;– sauber geführt bis zum Ziel.{% endblocktrans %}</h1>
       <div class="sp-more">
         <p class="lead">{% blocktrans trimmed %}Ein IT-Projekt scheitert selten an der Technik, sondern an der Koordination: unklare Anforderungen, zu viele Beteiligte, niemand, der den Überblick behält. Genau diese Rolle übernehmen wir – von den Anforderungen über die Anbieterwahl bis zum Go-live. Das gilt auch dann, wenn die Umsetzung jemand anderes macht.{% endblocktrans %}</p>
         <div class="sp-row">{% blocktrans trimmed %}<a class="btn" href="{{ u_booking }}">Kostenloses Erstgespräch buchen</a>{% endblocktrans %}</div>

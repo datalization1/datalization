@@ -196,3 +196,33 @@ class V3LiveTests(TestCase):
         sm = self.client.get("/sitemap.xml").content.decode()
         self.assertNotIn("/v3/", sm)
         self.assertIn("/de/odoo/", sm)
+
+    def test_titles_and_descriptions_fit_search_results(self):
+        """SEO-Paket 1 (21.12.2026): Titel höchstens 60 Zeichen, Beschreibung höchstens 155 – sonst schneidet
+        Google ab. Der gesuchte Begriff steht in Titel und Überschrift der wichtigsten Seiten."""
+        import html as htmllib
+
+        def parts(name, lang):
+            with translation.override(lang):
+                page = self.client.get(reverse(f"v2:{name}")).content.decode()
+            pick = lambda rx: htmllib.unescape(re.sub(r"<[^>]+>", "", (re.search(rx, page, re.S) or [None, ""])[1])).strip()
+            return pick(r"<title>(.*?)</title>"), pick(r'<meta name="description" content="([^"]*)"'), pick(r"<h1[^>]*>(.*?)</h1>")
+
+        for name in PAGES:
+            for lang in ("de", "en"):
+                title, desc, _ = parts(name, lang)
+                self.assertLessEqual(len(title), 60, f"{name} [{lang}] Titel: {title}")
+                self.assertLessEqual(len(desc), 155, f"{name} [{lang}] Beschreibung: {desc}")
+                if lang == "de":
+                    self.assertNotIn("kleine Betriebe", desc, name)
+                    self.assertNotIn("Kleinbetriebe", title + desc, name)
+        for name, in_title, in_h1 in (("odoo_einfuehrung", "Odoo-Einführung", "Odoo-Einführung"),
+                                      ("digitalisierung", "Digitalisierung für KMU", "Digitalisierung für KMU"),
+                                      ("it_projektleitung", "IT-Projektleitung für KMU", "IT-Projektleitung für KMU"),
+                                      ("seo_handwerk", "Odoo für Handwerker", "Handwerker"),
+                                      ("seo_buchhaltung", "Buchhaltungssoftware für KMU", "Buchhaltungssoftware für KMU"),
+                                      ("seo_treuhand", "Treuhandsoftware", "Treuhänder"),
+                                      ("seo_erp_kmu", "Geschäftssoftware", "Geschäftssoftware für KMU")):
+            title, _, h1 = parts(name, "de")
+            self.assertIn(in_title, title, name)
+            self.assertIn(in_h1, h1.replace("\xa0", " "), name)

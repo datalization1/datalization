@@ -2,8 +2,8 @@
 {% load i18n static %}
 {% get_current_language as LANGUAGE_CODE %}
 
-{% block title %}{% trans "Buchhaltungssoftware für KMU & kleine Betriebe | Datalization" %}{% endblock %}
-{% block meta_description %}{% trans "Buchhaltungssoftware für kleine Betriebe: Rechnungen, Zahlungen, MwSt und Abschluss in einem System. Mit Bankabgleich, Mahnwesen und Zugang für Ihren Treuhänder – persönlich eingeführt in der Region Zofingen." %}{% endblock %}
+{% block title %}{% trans "Buchhaltungssoftware für KMU in der Schweiz | Datalization" %}{% endblock %}
+{% block meta_description %}{% trans "Buchhaltungssoftware für KMU: Rechnungen, Zahlungen, MwSt und Abschluss in einem System – mit Bankabgleich, Mahnwesen und Zugang für Ihren Treuhänder." %}{% endblock %}
 {% block og_title %}{% trans "Buchhaltungssoftware, die mit Ihrem Betrieb mitdenkt" %}{% endblock %}
 
 {% block extra_css %}<link rel="stylesheet" href="{% static 'v3/css/v2c.css' %}"><link rel="stylesheet" href="{% static 'v3/css/v2c-theme.css' %}">{% endblock %}
@@ -15,7 +15,7 @@
   <div class="wrap">
     <div>
       <div class="crumb"><span class="dot" aria-hidden="true"></span><a href="{% url 'v2:home' %}">{% trans "Startseite" %}</a><span aria-hidden="true">/</span><span>{% trans "Buchhaltungssoftware" %}</span></div>
-      <h1>{% trans "Buchhaltungssoftware, die mit Ihrem Betrieb mitdenkt." %}</h1>
+      <h1>{% trans "Buchhaltungssoftware für KMU, die mitdenkt." %}</h1>
       <p>{% blocktrans trimmed %}Rechnungen schreiben, Zahlungen abgleichen, die MwSt-Abrechnung vorbereiten – Buchhaltung frisst Zeit, wenn sie in Excel und losen Belegen stattfindet. Eine gute Buchhaltungssoftware nimmt Ihnen die Routine ab und zeigt Ihnen jederzeit, wie Ihr Betrieb finanziell dasteht.{% endblocktrans %}</p>
     </div>
   </div>
