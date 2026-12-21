@@ -31,24 +31,25 @@
   <meta property="og:url" content="{{ request.build_absolute_uri|default:'' }}">
   <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'v2/brand/icon-512.png' %}">
 
-  {# LocalBusiness / ProfessionalService JSON-LD #}
-  {# PLATZHALTER: Adresse und Telefon unten direkt eintragen (streetAddress, postalCode, telephone). #}
-  {% with company_name="Datalization" street="Bärengasse 3" postal="4800" city="Zofingen" region="Aargau" country="CH" vat_id="CHE-169.329.947" email="info@datalization.ch" %}
+  {# LocalBusiness / ProfessionalService JSON-LD: maschinenlesbare Fakten für Suchmaschinen und KI-Assistenten. #}
+  {% comment %}Bewusst OHNE Strasse und Hausnummer: Datalization hat keinen Kundenstandort (Home-Office), im
+  Google-Profil ist die Adresse verborgen. Die volle Adresse steht nur im Impressum (Pflicht). Stand 21.12.2026.{% endcomment %}
+  {% with company_name="Datalization" postal="4800" city="Zofingen" region="Aargau" country="CH" vat_id="CHE-169.329.947" email="info@datalization.ch" base=request.scheme|add:"://"|add:request.get_host de=LANGUAGE_CODE|slice:":2" %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "{{ company_name }}",
-    "description": "{% if LANGUAGE_CODE == 'de' %}Geschäftssoftware (Odoo), Digitalisierung, Datenübernahme und Automatisierung für kleine Betriebe in der Region Zofingen und im Aargau.{% else %}Business software (Odoo), digitalization, data migration and automation for small businesses in the Zofingen region and across Aargau.{% endif %}",
-    "url": "{{ request.scheme }}://{{ request.get_host }}/{{ LANGUAGE_CODE }}/",
-    "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'v2/brand/icon-512.png' %}",
-    "logo": "{{ request.scheme }}://{{ request.get_host }}{% static 'v2/brand/icon-512.png' %}",
+    "slogan": "{% if de == 'de' %}Einfache Lösungen schaffen{% else %}Creating simple solutions{% endif %}",
+    "description": "{% if de == 'de' %}Datalization führt die Geschäftssoftware Odoo für KMU ein und bietet Digitalisierung, Softwareentwicklung, Datenanalyse, IT-Projektleitung und IT-Support mit Microsoft 365 aus einer Hand – in der Region Zofingen, Olten und im Aargau.{% else %}Datalization implements the Odoo business software for SMEs and provides digitalization, software development, data analytics, IT project management and Microsoft 365 support from a single source – in the Zofingen region, Olten and across Aargau.{% endif %}",
+    "url": "{{ base }}/{{ LANGUAGE_CODE }}/",
+    "image": "{{ base }}{% static 'v2/brand/icon-512.png' %}",
+    "logo": "{{ base }}{% static 'v2/brand/icon-512.png' %}",
     "email": "{{ email }}",
     "vatID": "{{ vat_id }}",
     "founder": { "@type": "Person", "name": "Tihomir Danesic" },
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "{{ street }}",
       "postalCode": "{{ postal }}",
       "addressLocality": "{{ city }}",
       "addressRegion": "{{ region }}",
@@ -57,10 +58,29 @@
     "areaServed": [
       { "@type": "City", "name": "Zofingen" },
       { "@type": "City", "name": "Olten" },
+      { "@type": "City", "name": "Aarau" },
+      { "@type": "City", "name": "Sursee" },
+      { "@type": "City", "name": "Langenthal" },
       { "@type": "AdministrativeArea", "name": "Wiggertal" },
       { "@type": "AdministrativeArea", "name": "Aargau" }
     ],
-    "knowsAbout": ["Odoo", "ERP", "CRM", "Datenmigration", "Automatisierung", "Dokumentenportal"],
+    "knowsLanguage": ["de", "en"],
+    "knowsAbout": ["Odoo", "ERP", "Geschäftssoftware", "Buchhaltungssoftware", "Digitalisierung", "Datenmigration", "Softwareentwicklung", "Datenanalyse", "Power BI", "IT-Projektleitung", "Microsoft 365", "Dokumentenportal"],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "{% if de == 'de' %}Leistungen{% else %}Services{% endif %}",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "{% if de == 'de' %}Odoo-Einführung für KMU{% else %}Odoo implementation for SMEs{% endif %}", "url": "{{ base }}{% url 'v2:odoo_einfuehrung' %}" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "{% if de == 'de' %}Geschäftssoftware und ERP für KMU{% else %}Business software and ERP for SMEs{% endif %}", "url": "{{ base }}{% url 'v2:seo_erp_kmu' %}" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "{% if de == 'de' %}Buchhaltungssoftware für KMU{% else %}Accounting software for SMEs{% endif %}", "url": "{{ base }}{% url 'v2:seo_buchhaltung' %}" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "{% if de == 'de' %}Digitalisierung und Datenübernahme{% else %}Digitalization and data migration{% endif %}", "url": "{{ base }}{% url 'v2:digitalisierung' %}" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "{% if de == 'de' %}Individuelle Softwareentwicklung{% else %}Custom software development{% endif %}", "url": "{{ base }}{% url 'v2:softwareentwicklung' %}" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "{% if de == 'de' %}Datenanalyse und Dashboards{% else %}Data analytics and dashboards{% endif %}", "url": "{{ base }}{% url 'v2:data_analytics' %}" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "{% if de == 'de' %}IT-Projektleitung{% else %}IT project management{% endif %}", "url": "{{ base }}{% url 'v2:it_projektleitung' %}" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "{% if de == 'de' %}IT-Support und Microsoft 365{% else %}IT support and Microsoft 365{% endif %}", "url": "{{ base }}{% url 'v2:it_support' %}" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "{% if de == 'de' %}Monekey Dokumentenportal{% else %}Monekey document portal{% endif %}", "url": "{{ base }}{% url 'v2:monekey' %}" } }
+      ]
+    },
     "sameAs": ["https://www.linkedin.com/company/datalization1/"]
   }
   </script>

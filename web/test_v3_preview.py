@@ -238,3 +238,47 @@ class V3LiveTests(TestCase):
                 with translation.override(lang):
                     url = reverse(f"v2:{name}")
                 self.assertIn(f"{url}</loc>", sm, f"{name} [{lang}] fehlt in der Sitemap")
+
+    def test_structured_data_valid_without_street_address(self):
+        """KI-Sichtbarkeit (21.12.2026): JSON-LD ist auf allen Seiten gültig; die Firmenangaben nennen KMU und die
+        Leistungen, aber keine Strasse (kein Kundenstandort, Home-Office)."""
+        import json
+        for name in PAGES:
+            for lang in ("de", "en"):
+                with translation.override(lang):
+                    page = self.client.get(reverse(f"v2:{name}")).content.decode()
+                blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
+                self.assertTrue(blocks, f"{name} [{lang}] ohne JSON-LD")
+                data = [json.loads(b) for b in blocks]          # wirft bei ungültigem JSON
+                org = next(d for d in data if d.get("@type") == "ProfessionalService")
+                self.assertNotIn("streetAddress", org["address"], f"{name} [{lang}]")
+                self.assertNotIn("Bärengasse", json.dumps(org, ensure_ascii=False), f"{name} [{lang}]")
+                self.assertEqual(org["address"]["addressLocality"], "Zofingen")
+                self.assertIn("KMU" if lang == "de" else "SMEs", org["description"])
+                offers = org["hasOfferCatalog"]["itemListElement"]
+                self.assertEqual(len(offers), 9)
+                for o in offers:
+                    self.assertRegex(o["itemOffered"]["url"], rf"^https?://[^/]+/{lang}/.+/$")
+
+    def test_llms_txt_fact_sheet(self):
+        resp = self.client.get("/llms.txt")
+        self.assertEqual(resp.status_code, 200)
+        self.assertTrue(resp["Content-Type"].startswith("text/plain"))
+        body = resp.content.decode()
+        for needle in ("# Datalization", "Odoo Learning-Partner", "/de/odoo/einfuehrung/", "/de/booking/", "KMU", "kein Ladenlokal"):
+            self.assertIn(needle, body)
+        for bad in ("Bärengasse", "Festpreis", "eigene IT-Abteilung", "@"):
+            self.assertNotIn(bad, body)
+
+    def test_robots_allows_ai_assistants_and_blocks_scrapers(self):
+        body = self.client.get("/robots.txt").content.decode()
+        groups = [g for g in body.split("\n\n") if g.strip()]
+        allowed = next(g for g in groups if "User-agent: GPTBot" in g)
+        for ua in ("OAI-SearchBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "PerplexityBot"):
+            self.assertIn(f"User-agent: {ua}\n", allowed)
+        self.assertIn("Allow: /\n", allowed)
+        self.assertNotIn("Disallow: /\n", allowed)
+        blocked = next(g for g in groups if "User-agent: Bytespider" in g)
+        self.assertIn("User-agent: CCBot\n", blocked)
+        self.assertTrue(blocked.rstrip().endswith("Disallow: /"))
+        self.assertIn("User-agent: *\nAllow: /\nDisallow: /custom-admin/", body)
