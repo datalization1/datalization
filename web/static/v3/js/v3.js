@@ -655,12 +655,32 @@
 
   /* ---------- Menü (Handy) ---------- */
   var menuBtn = nav && $q('.menu-btn', nav);
-  function closeMenu() { if (!nav) return; nav.classList.remove('open'); if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false'); }
+  var menuEl = nav && $q('#menu', nav), menuY = 0;
+  /* Höhe = wirklich sichtbare Fläche unter der Leiste (innerHeight folgt den Browser-Leisten, CSS-Einheiten nicht überall) */
+  function menuSize() {
+    if (!menuEl || !nav.classList.contains('open')) return;
+    var vv = window.visualViewport, h = (vv ? vv.height : window.innerHeight) - nav.getBoundingClientRect().bottom;
+    menuEl.style.height = Math.max(160, Math.round(h)) + 'px';
+  }
+  function setMenu(o) {
+    if (!nav) return;
+    nav.classList.toggle('open', o); document.documentElement.classList.toggle('menu-open', o);
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', o ? 'true' : 'false');
+    if (menuEl) { if (o) { menuEl.scrollTop = 0; menuSize(); } else menuEl.style.height = ''; }
+  }
+  function closeMenu() { setMenu(false); }
   if (menuBtn) {
-    menuBtn.addEventListener('click', function () {
-      var o = !nav.classList.contains('open');
-      nav.classList.toggle('open', o); menuBtn.setAttribute('aria-expanded', o ? 'true' : 'false');
-    });
+    menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 760) closeMenu(); else menuSize(); });
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', menuSize);
+    /* Solange das Menü offen ist, scrollt nur das Menü: Wischen daneben und am Listenende bewegt die Seite nicht. */
+    document.addEventListener('touchstart', function (e) { menuY = e.touches[0].clientY; }, { passive: true });
+    document.addEventListener('touchmove', function (e) {
+      if (!nav.classList.contains('open') || e.touches.length > 1) return;
+      if (!menuEl.contains(e.target)) { if (!menuBtn.contains(e.target)) e.preventDefault(); return; }
+      var dy = e.touches[0].clientY - menuY, top = menuEl.scrollTop <= 0, end = menuEl.scrollTop + menuEl.clientHeight >= menuEl.scrollHeight - 1;
+      if ((top && dy > 0) || (end && dy < 0)) e.preventDefault();
+    }, { passive: false });
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
 
