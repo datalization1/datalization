@@ -94,7 +94,14 @@ section[id] { scroll-margin-top: var(--nav); }
 @media (max-width: 760px) {
   .nav { gap: 10px; }
   .menu-btn { display: grid; }
-  .nav nav { display: none; position: absolute; left: 0; right: 0; top: var(--nav); flex-direction: column; gap: 0; padding: 4px var(--gut) 20px; background: var(--ink); border-top: 1px solid var(--night-rule); font-size: 21px; font-weight: 600; max-height: calc(var(--vh) * 100 - var(--nav)); overflow-y: auto; }
+  .nav nav { display: none; position: absolute; left: 0; right: 0; top: var(--nav); flex-direction: column; gap: 0; padding: 4px var(--gut) 20px; background: var(--ink); border-top: 1px solid var(--night-rule); font-size: 21px; font-weight: 600; overflow-y: auto;
+    /* Menü füllt den Bildschirm unter der Leiste und scrollt selbst (Rückmeldung 22.12.): Höhe setzt v3.js aus der
+       tatsächlich sichtbaren Fläche; ohne Skript gilt dvh bzw. vh. Unten Luft, damit die Sprachauswahl über
+       schwebenden Browser-Leisten (iOS) erreichbar bleibt. */
+    height: calc(100vh - var(--nav)); height: calc(100dvh - var(--nav));
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+  html.menu-open { overflow: hidden; }
   .nav.open nav { display: flex; }
   .nav nav a { padding: 15px 0; border-bottom: 1px solid var(--night-rule); color: var(--white); }
   .nav nav a[aria-current="page"] { border-bottom-color: var(--night-rule); color: var(--dot); }
