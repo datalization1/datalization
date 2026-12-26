@@ -137,16 +137,37 @@ class V3LiveTests(TestCase):
         self.assertContains(resp, "Tell us how your business works today")
         self.assertNotContains(resp, "Erzählen Sie uns")
 
-    def test_google_tag_only_live_and_once(self):
+    def test_google_tag_only_after_consent(self):
+        """Google-Tag wird nicht mehr direkt geladen, sondern erst nach Zustimmung im Cookie-Banner."""
         from django.test import override_settings
         with override_settings(DEBUG=False, GOOGLE_TAG_ID="GTM-TEST123"):
             for name in ("home", "booking_thanks", "datenschutz"):
                 html = self.client.get(reverse(f"v2:{name}")).content.decode()
-                self.assertEqual(html.count("googletagmanager.com/gtm.js?id=GTM-TEST123"), 1, name)
-        with override_settings(DEBUG=True, GOOGLE_TAG_ID="GTM-TEST123"):
-            self.assertNotContains(self.client.get(reverse("v2:home")), "googletagmanager")
-        with override_settings(DEBUG=False, GOOGLE_TAG_ID=""):
-            self.assertNotContains(self.client.get(reverse("v2:home")), "googletagmanager")
+                self.assertEqual(html.count('id="dlConsent"'), 1, name)
+                self.assertIn("data-consent-open", html, name)            # Footer-Link
+                self.assertNotIn('src="https://www.googletagmanager.com', html, name)   # kein direktes Laden
+                self.assertIn("GTM\\u002DTEST123", html, name)           # ID im Consent-Skript
+        with override_settings(DEBUG=True, TRACKING_IN_DEBUG=False, GOOGLE_TAG_ID="GTM-TEST123"):
+            self.assertNotContains(self.client.get(reverse("v2:home")), "dlConsent")
+        with override_settings(DEBUG=False, GOOGLE_TAG_ID="", GOOGLE_GA4_ID="", CLARITY_ID=""):
+            html = self.client.get(reverse("v2:home")).content.decode()
+            self.assertNotIn("dlConsent", html)
+            self.assertNotIn("googletagmanager", html)
+
+    def test_conversion_flag_once_after_booking(self):
+        from unittest.mock import patch
+        from django.test import override_settings
+        data = {"first_name": "E", "last_name": "B", "email": "e@example.com", "branches": "odoo",
+                "start_mode": "morning", "language": "de", "website": ""}
+        with override_settings(DEBUG=False, GOOGLE_TAG_ID="GTM-TEST123", GOOGLE_ADS_ID="AW-1",
+                               GOOGLE_ADS_LABEL_BOOKING="bk", TURNSTILE_ENABLED=False,
+                               EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend"), \
+                patch("web.views._validate_turnstile", return_value=True):
+            resp = self.client.post(reverse("v2:booking_submit"), data, follow=True)
+            self.assertContains(resp, 'KIND = "booking"')
+            self.assertContains(resp, 'CONVERSION = "AW\\u002D1/bk"')
+            again = self.client.get(reverse("v2:booking_thanks"))
+            self.assertContains(again, 'KIND = ""')
 
     def test_privacy_policy_mentions_google_ads(self):
         for lang, needle in (("de", "Google Ads und Conversion-Tracking"), ("en", "Google Ads and conversion tracking")):

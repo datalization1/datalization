@@ -10,4 +10,9 @@ Anliegen: {{ msg.service|default:"-" }}
 Nachricht:
 {{ msg.message }}
 
+Herkunft: {{ msg.source|default:"-" }}
+Einstiegsseite: {{ msg.landing_page|default:"-" }}{% if msg.referrer %}
+Verweis von: {{ msg.referrer }}{% endif %}{% if msg.utm %}
+Kampagne: {{ msg.utm }}{% endif %}
+
 Gesendet am: {{ msg.created }}{% endautoescape %}

@@ -23,6 +23,7 @@
           <div><strong>Thema:</strong> {{ b.branches|default:"–" }}</div>
           {% if b.pains %}<div><strong>Wunschdatum:</strong> {{ b.pains }}</div>{% endif %}
           {% if b.start_mode %}<div><strong>Wunschzeit:</strong> {{ b.start_mode }}</div>{% endif %}
+          {% if b.source %}<div class="dla-muted" title="{{ b.landing_page }}{% if b.utm %} · {{ b.utm }}{% endif %}">Herkunft: {{ b.source }}</div>{% endif %}
           {% if b.notes %}<details class="msg"><summary>Nachricht anzeigen</summary><p>{{ b.notes }}</p></details>{% endif %}
         </td>
         <td>{% if b.handled %}<span class="badge done">erledigt</span>{% else %}<span class="badge open">offen</span>{% endif %}</td>

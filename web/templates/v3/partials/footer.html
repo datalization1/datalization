@@ -46,6 +46,7 @@
     <nav class="foot-legal" aria-label="{% trans 'Rechtliches' %}">
       <a href="{% url 'v2:impressum' %}">{% if LANGUAGE_CODE == 'de' %}Impressum{% else %}Imprint{% endif %}</a>
       <a href="{% url 'v2:datenschutz' %}">{% if LANGUAGE_CODE == 'de' %}Datenschutz{% else %}Privacy{% endif %}</a>
+      {% if google_tag_id or google_ga4_id or clarity_id %}<a href="#" data-consent-open>{% if LANGUAGE_CODE == 'de' %}Cookie-Einstellungen{% else %}Cookie settings{% endif %}</a>{% endif %}
     </nav>
   </div>
 </footer>

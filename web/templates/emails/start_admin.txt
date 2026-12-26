@@ -10,5 +10,10 @@ Kontakt:
 Nachricht/Notiz:
 {{ req.notes|default:"(keine Notiz)" }}
 
+Herkunft: {{ req.source|default:"-" }}
+Einstiegsseite: {{ req.landing_page|default:"-" }}{% if req.referrer %}
+Verweis von: {{ req.referrer }}{% endif %}{% if req.utm %}
+Kampagne: {{ req.utm }}{% endif %}
+
 --
 Datalization Erstgespräch-Formular{% endautoescape %}

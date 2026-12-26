@@ -1,4 +1,4 @@
-"""Holt Website-Kontaktanfragen nach, die noch nicht im Odoo-CRM gelandet sind.
+"""Holt Website-Kontakt- und Terminanfragen nach, die noch nicht im Odoo-CRM gelandet sind.
 
 Normalfall: Der Push passiert direkt beim Absenden (siehe web/odoo_sync.py).
 Falls Odoo dabei nicht erreichbar war, bleibt odoo_lead_id leer – dieser Befehl
@@ -13,8 +13,8 @@ from datetime import timedelta
 from django.core.management.base import BaseCommand
 from django.utils import timezone
 
-from web.models import ContactMessage
-from web.odoo_sync import push_contact
+from web.models import ContactMessage, StartRequest
+from web.odoo_sync import push_booking, push_contact
 from leadgen import odoo_crm
 
 
@@ -33,19 +33,24 @@ class Command(BaseCommand):
                 "Odoo nicht konfiguriert (ODOO_URL/DB/USERNAME/API_KEY fehlen) – nichts getan."))
             return
 
-        qs = ContactMessage.objects.filter(odoo_lead_id__isnull=True)
-        if not opts["all"]:
-            qs = qs.filter(created__gte=timezone.now() - timedelta(days=opts["days"]))
+        since = None if opts["all"] else timezone.now() - timedelta(days=opts["days"])
+        items = []
+        for model, push in ((ContactMessage, push_contact), (StartRequest, push_booking)):
+            qs = model.objects.filter(odoo_lead_id__isnull=True)
+            if since:
+                qs = qs.filter(created__gte=since)
+            items += [(obj, push) for obj in qs]
+        items.sort(key=lambda t: t[0].created)
 
-        total = qs.count()
+        total = len(items)
         if not total:
             self.stdout.write("Keine offenen Anfragen – alles synchron.")
             return
 
         ok = fail = 0
-        for msg in qs.order_by("created"):
+        for msg, push in items:
             try:
-                lead_id = push_contact(msg)
+                lead_id = push(msg)
                 if lead_id:
                     ok += 1
                     self.stdout.write(f"  ✓ {msg.email} → Odoo-Lead {lead_id}")

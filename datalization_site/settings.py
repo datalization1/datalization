@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 
 from pathlib import Path
 import os
+import sys
 from django.contrib.messages import constants as messages
 from dotenv import load_dotenv
 
@@ -40,10 +41,24 @@ ALLOWED_HOSTS = os.getenv(
 # Passwort der eigenständigen Admin – aus der Umgebung, NICHT im Code.
 ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "")
 
-# Google-Tag (Google Ads Conversion-Tracking: Terminanfrage = Seite /<lang>/termin/danke/).
-# Lädt nur ausserhalb von DEBUG (Live-Seite), siehe web/templatetags/v3_extras.py → google_tag.
+# --- Tracking & Cookie-Einwilligung (web/templates/v3/partials/consent.html) ---
+# Alles hier lädt erst nach Zustimmung im Cookie-Banner (ausser Cloudflare, cookielos).
+# Lokal (DEBUG) ist alles aus, ausser TRACKING_IN_DEBUG=1 (zum Testen des Banners).
+# Google-Tag aus Google Ads (Conversion Terminanfrage = Seite /<lang>/termin/danke/) → Kategorie Marketing.
 # Leer setzen (GOOGLE_TAG_ID=""), um das Tag abzuschalten.
 GOOGLE_TAG_ID = os.getenv("GOOGLE_TAG_ID", "GTM-KCPL7SB4")
+# Optional: Google-Ads-Konto "AW-…" + Conversion-Labels für direkte Conversion-Events.
+GOOGLE_ADS_ID = os.getenv("GOOGLE_ADS_ID", "")
+GOOGLE_ADS_LABEL_CONTACT = os.getenv("GOOGLE_ADS_LABEL_CONTACT", "")
+GOOGLE_ADS_LABEL_BOOKING = os.getenv("GOOGLE_ADS_LABEL_BOOKING", "")
+# Optional: Google Analytics 4 ("G-…") → Kategorie Statistik (Schalter nur sichtbar, wenn gesetzt).
+GOOGLE_GA4_ID = os.getenv("GOOGLE_GA4_ID", "")
+# Cloudflare Web Analytics: cookielos, braucht keine Einwilligung.
+# Token ist öffentlich (steht im Seitenquelltext), darum hier als Standardwert.
+CF_ANALYTICS_TOKEN = os.getenv("CF_ANALYTICS_TOKEN", "7a2b636edf2c42e39867a72e19ea1910")
+# Optional: Microsoft Clarity (Heatmaps, Sitzungsaufnahmen) → Kategorie Statistik.
+CLARITY_ID = os.getenv("CLARITY_ID", "zz38aiptwi")   # öffentlich (Seitenquelltext)
+TRACKING_IN_DEBUG = os.getenv("TRACKING_IN_DEBUG", "0") == "1"
 # Bestätigungscode der Bing Webmaster Tools (öffentlich, steht im Seitenquelltext). Wird als Meta-Tag
 # msvalidate.01 und als /BingSiteAuth.xml ausgeliefert. Leer setzen, um beides abzuschalten.
 BING_SITE_VERIFICATION = os.getenv("BING_SITE_VERIFICATION", "A3AD3D6085D810B342F8B79D782DE8A5")
@@ -110,6 +125,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "web.context_processors.hreflang",
                 "web.context_processors.site_verification",
+                "web.context_processors.tracking",
             ],
         },
     },
@@ -344,6 +360,10 @@ ODOO_URL = os.getenv("ODOO_URL", "")            # z. B. https://deinefirma.odoo.
 ODOO_DB = os.getenv("ODOO_DB", "")              # Datenbankname
 ODOO_USERNAME = os.getenv("ODOO_USERNAME", "")  # Login-E-Mail
 ODOO_API_KEY = os.getenv("ODOO_API_KEY", "")    # API-Key (oder Passwort)
+
+# Tests dürfen NIE ins echte Odoo schreiben (.env wird oben auch für `manage.py test` geladen).
+if len(sys.argv) > 1 and sys.argv[1] == "test":
+    ODOO_URL = ODOO_DB = ODOO_USERNAME = ODOO_API_KEY = ""
 
 # Neue Treffer automatisch nach Odoo pushen, sobald konfiguriert.
 # Auf False setzen, wenn du nur selektiv via Admin-Aktion pushen willst.

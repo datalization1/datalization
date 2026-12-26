@@ -94,7 +94,20 @@ class CaseStudy(models.Model):
         ordering = ["-date"]
 
 
-class ContactMessage(models.Model):
+class AttributionFields(models.Model):
+    """Herkunft einer Website-Anfrage (siehe web/attribution.py). Wird beim Absenden
+    aus versteckten Formularfeldern übernommen – kein Cookie, nur für diese Anfrage."""
+    source = models.CharField(_("Herkunft"), max_length=80, blank=True,
+                              help_text=_("z. B. Google Ads, Google (organisch), LinkedIn, Direkt"))
+    landing_page = models.CharField(_("Einstiegsseite"), max_length=300, blank=True)
+    referrer = models.CharField(_("Verweisende Seite"), max_length=300, blank=True)
+    utm = models.CharField(_("Kampagnen-Parameter"), max_length=300, blank=True)
+
+    class Meta:
+        abstract = True
+
+
+class ContactMessage(AttributionFields):
     created = models.DateTimeField(auto_now_add=True)
     
     first_name = models.CharField(_("First name"), max_length=80)
@@ -127,7 +140,7 @@ class ContactMessage(models.Model):
         return f"{self.first_name} {self.last_name}{company_str} – {self.created:%Y-%m-%d}"
 
 
-class StartRequest(models.Model):
+class StartRequest(AttributionFields):
     created = models.DateTimeField(auto_now_add=True)
     first_name = models.CharField(_("First name"), max_length=80)
     last_name = models.CharField(_("Last name"), max_length=80)
@@ -141,6 +154,10 @@ class StartRequest(models.Model):
     language = models.CharField(_("Language"), max_length=5, default="de")
 
     handled = models.BooleanField(_("Processed"), default=False)
+
+    # Direkt-Push ins Odoo-CRM (Terminanfrage → crm.lead), wie bei ContactMessage.
+    odoo_lead_id = models.IntegerField(_("Odoo lead id"), null=True, blank=True)
+    odoo_synced_at = models.DateTimeField(_("Odoo synced at"), null=True, blank=True)
 
     class Meta:
         ordering = ["-created"]

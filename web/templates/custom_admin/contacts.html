@@ -21,6 +21,7 @@
         </td>
         <td>
           <div><strong>{{ c.service|default:"–" }}</strong></div>
+          {% if c.source %}<div class="dla-muted" title="{{ c.landing_page }}{% if c.utm %} · {{ c.utm }}{% endif %}">Herkunft: {{ c.source }}</div>{% endif %}
           <details class="msg"><summary>Nachricht anzeigen</summary><p>{{ c.message }}</p></details>
         </td>
         <td>{% if c.handled %}<span class="badge done">erledigt</span>{% else %}<span class="badge open">offen</span>{% endif %}</td>
