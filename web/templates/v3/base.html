@@ -3,8 +3,6 @@
 <!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE }}">
 <head>
-  {# Google-Tag (Google Ads Conversion-Tracking), nur auf der Live-Seite #}
-  {% google_tag %}
   {% bing_verification %}
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -101,6 +99,8 @@
   <link rel="stylesheet" href="{% static 'v3/css/v3.css' %}">
   {% block extra_css %}{% endblock %}
   <script>document.documentElement.classList.add('js');</script>
+  {# Cloudflare Web Analytics: cookielos, ohne Einwilligung #}
+  {% if cf_analytics_token %}<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ cf_analytics_token|escapejs }}"}'></script>{% endif %}
 </head>
 
 <body data-page="{% block page %}{% endblock %}">
@@ -119,6 +119,29 @@
   {# Adressen der Szenen-Dateien (mit Hash nach collectstatic) für v3.js #}
   {% block assets %}{% v3_assets "scene/* loops/* masks/*" %}{% endblock %}
   <script src="{% static 'v3/js/v3.js' %}" defer></script>
+  {% include 'v3/partials/consent.html' %}
+  {# Herkunft von Anfragen: erster Seitenaufruf der Sitzung → versteckte Felder beim Absenden (web/attribution.py). Kein Cookie. #}
+  <script>
+    (function () {
+      var KEY = "dl_src", d = null;
+      try { d = JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) {}
+      if (!d) {
+        var ref = document.referrer || "";
+        try { if (ref && new URL(ref).hostname === location.hostname) ref = ""; } catch (e) { ref = ""; }
+        d = { landing: location.pathname + location.search, referrer: ref, utm: location.search };
+        try { sessionStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+      }
+      document.addEventListener("submit", function (e) {
+        var f = e.target;
+        if (!f || (f.method || "").toLowerCase() !== "post") return;
+        [["dl_landing", d.landing], ["dl_referrer", d.referrer], ["dl_utm", d.utm]].forEach(function (p) {
+          var el = f.querySelector('input[name="' + p[0] + '"]');
+          if (!el) { el = document.createElement("input"); el.type = "hidden"; el.name = p[0]; f.appendChild(el); }
+          el.value = (p[1] || "").slice(0, 300);
+        });
+      }, true);
+    })();
+  </script>
   {% block extra_js %}{% endblock %}
 </body>
 </html>

@@ -1,0 +1,195 @@
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+{% comment %}
+  Cookie-Einwilligung mit Kategorien.
+  - Notwendig: immer aktiv (Spam-Schutz, Speicherung dieser Wahl).
+  - Statistik: Google Analytics 4 und/oder Microsoft Clarity – nur sichtbar, wenn
+    GOOGLE_GA4_ID bzw. CLARITY_ID gesetzt ist.
+  - Marketing: Google-Tag aus Google Ads (GOOGLE_TAG_ID, Conversion-Messung +
+    Remarketing), optional zusätzlich direkte Ads-Conversions (GOOGLE_ADS_ID + Labels).
+  Cloudflare Web Analytics ist cookielos und läuft ohne Einwilligung (Kopf).
+  Google-Skripte werden ERST nach Zustimmung nachgeladen – vorher geht keine
+  Anfrage an Google. Die Wahl liegt in localStorage ("dl_consent", JSON);
+  "Cookie-Einstellungen" im Footer öffnet die Einstellungen erneut.
+{% endcomment %}
+{% if google_tag_id or google_ga4_id or clarity_id %}
+{% with de=LANGUAGE_CODE|slice:":2" %}
+<div class="consent" id="dlConsent" role="dialog" aria-modal="false" aria-labelledby="dlConsentTitle" hidden>
+  <p class="consent-title" id="dlConsentTitle">{% if de == 'de' %}Ihre Privatsphäre{% else %}Your privacy{% endif %}</p>
+  <p class="consent-text">
+    {% if de == 'de' %}
+      Mit Ihrer Zustimmung messen wir, wie die Website genutzt wird und ob unsere Anzeigen wirken. Änderbar jederzeit im Seitenfuss.
+    {% else %}
+      With your consent we measure how the website is used and whether our ads work. You can change this any time in the footer.
+    {% endif %}
+    <a href="{% url 'v2:datenschutz' %}">{% if de == 'de' %}Datenschutz{% else %}Privacy policy{% endif %}</a>
+  </p>
+
+  <div class="consent-prefs" id="dlConsentPrefs" hidden>
+    <div class="consent-cat">
+      <div class="consent-cat-head">
+        <span class="consent-cat-name">{% if de == 'de' %}Notwendig{% else %}Necessary{% endif %}</span>
+        <span class="consent-always">{% if de == 'de' %}Immer aktiv{% else %}Always on{% endif %}</span>
+      </div>
+      <p class="consent-cat-text">{% if de == 'de' %}Spam-Schutz der Formulare und Speicherung Ihrer Cookie-Wahl.{% else %}Spam protection for forms and storing your cookie choice.{% endif %}</p>
+    </div>
+    {% if google_ga4_id or clarity_id %}
+    <div class="consent-cat">
+      <label class="consent-cat-head" for="dlConsentStat">
+        <span class="consent-cat-name">{% if de == 'de' %}Statistik und Analyse{% else %}Statistics and analytics{% endif %}</span>
+        <input class="consent-switch" type="checkbox" id="dlConsentStat" data-cat="statistik">
+      </label>
+      <p class="consent-cat-text">{% if de == 'de' %}{% if google_ga4_id %}Google Analytics{% endif %}{% if google_ga4_id and clarity_id %} und {% endif %}{% if clarity_id %}Microsoft Clarity{% endif %}: welche Seiten besucht werden und wie Besucher die Website nutzen{% if clarity_id %} (Klick- und Scroll-Auswertungen, anonymisierte Sitzungsaufnahmen ohne Formulareingaben){% endif %}. Hilft uns, die Website zu verbessern.{% else %}{% if google_ga4_id %}Google Analytics{% endif %}{% if google_ga4_id and clarity_id %} and {% endif %}{% if clarity_id %}Microsoft Clarity{% endif %}: which pages are visited and how visitors use the website{% if clarity_id %} (click and scroll analysis, anonymised session recordings without form input){% endif %}. Helps us improve the website.{% endif %}</p>
+    </div>
+    {% endif %}
+    {% if google_tag_id %}
+    <div class="consent-cat">
+      <label class="consent-cat-head" for="dlConsentMkt">
+        <span class="consent-cat-name">{% if de == 'de' %}Marketing{% else %}Marketing{% endif %}</span>
+        <input class="consent-switch" type="checkbox" id="dlConsentMkt" data-cat="marketing">
+      </label>
+      <p class="consent-cat-text">{% if de == 'de' %}Google Ads: misst, ob eine Anzeige zu einer Anfrage geführt hat, und kann Ihnen später passende Anzeigen von Datalization auf anderen Websites zeigen.{% else %}Google Ads: measures whether an ad led to an enquiry and may later show you relevant Datalization ads on other websites.{% endif %}</p>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="consent-actions">
+    <button type="button" class="consent-btn consent-btn--link" data-consent-action="prefs" id="dlConsentPrefsBtn">{% if de == 'de' %}Einstellungen{% else %}Settings{% endif %}</button>
+    <button type="button" class="consent-btn consent-btn--ghost" data-consent-action="necessary">{% if de == 'de' %}Nur notwendige{% else %}Necessary only{% endif %}</button>
+    <button type="button" class="consent-btn consent-btn--ghost" data-consent-action="save" id="dlConsentSave" hidden>{% if de == 'de' %}Auswahl speichern{% else %}Save selection{% endif %}</button>
+    <button type="button" class="consent-btn" data-consent-action="all">{% if de == 'de' %}Alle akzeptieren{% else %}Accept all{% endif %}</button>
+  </div>
+</div>
+{% endwith %}
+<script>
+  (function () {
+    var TAG_ID = "{{ google_tag_id|escapejs }}";
+    var ADS_ID = "{{ google_ads_id|escapejs }}";
+    var KIND = "{{ conversion_kind|escapejs }}";
+    var GA4_ID = "{{ google_ga4_id|escapejs }}";
+    var CLARITY_ID = "{{ clarity_id|escapejs }}";
+    var CONVERSION = "{{ google_ads_conversion|escapejs }}";
+    var KEY = "dl_consent";
+    var VERSION = 1;   // erhöhen, wenn Kategorien dazukommen -> Banner erscheint erneut
+
+    var box = document.getElementById("dlConsent");
+    var prefs = document.getElementById("dlConsentPrefs");
+    var prefsBtn = document.getElementById("dlConsentPrefsBtn");
+    var saveBtn = document.getElementById("dlConsentSave");
+    var swStat = document.getElementById("dlConsentStat");
+    var swMkt = document.getElementById("dlConsentMkt");
+    var active = { statistik: false, clarity: false, marketing: false };   // bereits geladene Dienste
+
+    function read() {
+      try {
+        var c = JSON.parse(localStorage.getItem(KEY) || "null");
+        return c && c.v === VERSION ? c : null;
+      } catch (e) { return null; }
+    }
+    function save(c) {
+      c.v = VERSION; c.ts = new Date().toISOString();
+      try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+    }
+
+    var started = false;
+    function load(src) {
+      var el = document.createElement("script");
+      el.async = true; el.src = src;
+      document.head.appendChild(el);
+    }
+    function startGtag() {
+      window.dataLayer = window.dataLayer || [];
+      if (!window.gtag) { window.gtag = function () { dataLayer.push(arguments); }; }
+      if (started) return;
+      started = true;
+      gtag("consent", "default", {
+        ad_storage: "denied", ad_user_data: "denied",
+        ad_personalization: "denied", analytics_storage: "denied"
+      });
+      gtag("js", new Date());
+    }
+    var GTAG = "https://www.googletagmanager.com/";
+
+    function apply(c) {
+      var wantStat = !!(c.statistik && (GA4_ID || CLARITY_ID));
+      var wantMkt = !!(c.marketing && TAG_ID);
+      if (!wantStat && !wantMkt) return;
+      if (wantStat && CLARITY_ID && !active.clarity) {
+        active.clarity = true;
+        window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+        load("https://www.clarity.ms/tag/" + encodeURIComponent(CLARITY_ID));
+        window.clarity("consent");
+      }
+      if (!GA4_ID && !wantMkt) return;   // nur Clarity gewählt → kein Google nötig
+      startGtag();
+      gtag("consent", "update", {
+        analytics_storage: wantStat ? "granted" : "denied",
+        ad_storage: wantMkt ? "granted" : "denied",
+        ad_user_data: wantMkt ? "granted" : "denied",
+        ad_personalization: wantMkt ? "granted" : "denied"
+      });
+      if (wantStat && GA4_ID && !active.statistik) {
+        active.statistik = true;
+        gtag("config", GA4_ID);
+        load(GTAG + "gtag/js?id=" + encodeURIComponent(GA4_ID));
+      }
+      if (wantMkt && !active.marketing) {
+        active.marketing = true;
+        // Google-Tag aus Google Ads (Container), wie bisher – jetzt erst nach Zustimmung.
+        load(GTAG + "gtm.js?id=" + encodeURIComponent(TAG_ID));
+        if (KIND) { dataLayer.push({ event: "dl_conversion", conversion_type: KIND }); }
+        if (ADS_ID) {
+          gtag("config", ADS_ID);
+          if (CONVERSION) { gtag("event", "conversion", { send_to: CONVERSION }); }
+          load(GTAG + "gtag/js?id=" + encodeURIComponent(ADS_ID));
+        }
+      }
+    }
+
+    function decide(c) {
+      // Widerruf eines bereits geladenen Dienstes: neu laden, damit Google-Skripte weg sind.
+      var revoked = ((active.statistik || active.clarity) && !c.statistik) || (active.marketing && !c.marketing);
+      save(c);
+      close();
+      if (revoked) { location.reload(); return; }
+      apply(c);
+    }
+
+    function openPrefs(show) {
+      prefs.hidden = !show;
+      saveBtn.hidden = !show;
+      prefsBtn.hidden = show;
+    }
+    function open(withPrefs) {
+      var c = read() || { statistik: false, marketing: false };
+      if (swStat) swStat.checked = !!c.statistik;
+      if (swMkt) swMkt.checked = !!c.marketing;
+      openPrefs(!!withPrefs);
+      box.hidden = false;
+    }
+    function close() { box.hidden = true; }
+
+    box.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest("[data-consent-action]") : null;
+      if (!btn) return;
+      var action = btn.getAttribute("data-consent-action");
+      if (action === "prefs") { openPrefs(true); return; }
+      if (action === "all") { decide({ statistik: true, marketing: true }); return; }
+      if (action === "necessary") { decide({ statistik: false, marketing: false }); return; }
+      if (action === "save") {
+        decide({ statistik: !!(swStat && swStat.checked), marketing: !!(swMkt && swMkt.checked) });
+      }
+    });
+
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest ? e.target.closest("[data-consent-open]") : null;
+      if (!a) return;
+      e.preventDefault();
+      open(true);
+    });
+
+    var stored = read();
+    if (stored) { apply(stored); } else { open(false); }
+  })();
+</script>
+{% endif %}

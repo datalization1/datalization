@@ -9,6 +9,10 @@
   <tr><td style="padding:5px 0; color:#6C6860;">Telefon</td><td style="padding:5px 0;">{{ msg.phone|default:"&ndash;" }}</td></tr>
   <tr><td style="padding:5px 0; color:#6C6860;">Anliegen</td><td style="padding:5px 0;">{{ msg.service|default:"&ndash;" }}</td></tr>
   <tr><td style="padding:5px 0; color:#6C6860;">Sprache</td><td style="padding:5px 0;">{{ msg.language }}</td></tr>
+  <tr><td style="padding:5px 0; color:#6C6860;">Herkunft</td><td style="padding:5px 0;">{{ msg.source|default:"&ndash;" }}</td></tr>
+  <tr><td style="padding:5px 0; color:#6C6860;">Einstiegsseite</td><td style="padding:5px 0;">{{ msg.landing_page|default:"&ndash;" }}</td></tr>
+  {% if msg.referrer %}<tr><td style="padding:5px 0; color:#6C6860;">Verweis von</td><td style="padding:5px 0;">{{ msg.referrer }}</td></tr>{% endif %}
+  {% if msg.utm %}<tr><td style="padding:5px 0; color:#6C6860;">Kampagne</td><td style="padding:5px 0;">{{ msg.utm }}</td></tr>{% endif %}
 </table>
 
 <p style="margin:20px 0 6px; font-weight:600;">Nachricht</p>

@@ -9,6 +9,7 @@ Die Formular-Views (Kontakt, Booking) verwenden die bestehende Logik aus
 web/views.py (Token, Honeypot, Turnstile, E-Mail-Versand) wieder – die
 v1-Seiten bleiben dabei unangetastet.
 """
+import logging
 from datetime import timedelta
 
 from django.conf import settings
@@ -24,8 +25,11 @@ from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_http_methods
 
 from . import views as web_views
+from .attribution import apply_attribution
 from .forms import ContactForm, StartForm
 from .models import ContactMessage
+
+logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
 # Scroll-Relaunch (v3) ist seit dem Umschalten die produktive Gestaltung am Root:
@@ -233,6 +237,7 @@ def v2_kontakt(request):
         if not exists:
             msg = form.save(commit=False)
             msg.language = request.LANGUAGE_CODE
+            apply_attribution(msg, request.POST)   # Herkunft (Google Ads, Suche, Direkt …)
             msg.save()
 
             from_email = getattr(settings, "DEFAULT_FROM_EMAIL", "info@datalization.ch")
@@ -267,8 +272,19 @@ def v2_kontakt(request):
             except Exception:
                 pass
 
+            # ---------- Direkt ins Odoo-CRM (wie früher im v1-Formular) ----------
+            # Anfrage landet sofort als Chance im Team „Datalization – Neu-Akquise", Phase „Neu",
+            # mit Herkunft im Beschreibungstext. Fehler dürfen die Anfrage NICHT abbrechen – sie ist
+            # gespeichert und gemailt; nicht gepushte holt `push_unsynced_contacts` nach.
+            try:
+                from .odoo_sync import push_contact
+                push_contact(msg)
+            except Exception:
+                logger.warning("Odoo-Push der Kontaktanfrage %s fehlgeschlagen", msg.pk, exc_info=True)
+
         messages.success(request, "Ihre Nachricht wurde erfolgreich gesendet." if request.LANGUAGE_CODE == "de"
                          else "Your message was sent successfully.")
+        request.session["ads_conversion"] = "contact"   # Conversion auf der Folgeseite
         return _redirect(request, "kontakt")
 
     messages.error(request, "Bitte prüfen Sie Ihre Eingaben." if request.LANGUAGE_CODE == "de"
@@ -302,7 +318,9 @@ def v2_booking_submit(request):
     spam = bool(request.POST.get("website")) or not web_views._validate_turnstile(request)
 
     if form.is_valid() and not spam:
-        req = form.save()
+        req = form.save(commit=False)
+        apply_attribution(req, request.POST)   # Herkunft (Google Ads, Suche, Direkt …)
+        req.save()
 
         from_email = getattr(settings, "DEFAULT_FROM_EMAIL", "info@datalization.ch")
         labels = _booking_labels(req)   # lesbare Thema/Wunschzeit/-datum
@@ -335,7 +353,16 @@ def v2_booking_submit(request):
         except Exception:
             pass
 
+        # Direkt ins Odoo-CRM als Chance „Terminanfrage: …" (Team Neu-Akquise, Phase „Neu").
+        # Fehler dürfen die Buchung NICHT abbrechen; `push_unsynced_contacts` holt nach.
+        try:
+            from .odoo_sync import push_booking
+            push_booking(req)
+        except Exception:
+            logger.warning("Odoo-Push der Terminanfrage %s fehlgeschlagen", req.pk, exc_info=True)
+
         # Eigene Danke-Seite (eigene URL) – für Google-Ads-Conversion-Tracking.
+        request.session["ads_conversion"] = "booking"
         return _redirect(request, "booking_thanks")
 
     messages.error(request, "Bitte prüfen Sie Ihre Eingaben." if request.LANGUAGE_CODE == "de"
