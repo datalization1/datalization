@@ -17,7 +17,7 @@ from leadgen.models import RealEstateLead
 
 EMAIL_RE = re.compile(r"[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}")
 MAILTO_RE = re.compile(r'mailto:([^"\'?>\s]+)', re.I)
-HEADERS = {"User-Agent": "Mozilla/5.0 (Datalization Lead-Tool; +info@datalization.ch)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; contact-page-check/1.1)"}
 SUBPAGES = ["", "/impressum", "/kontakt", "/de/impressum", "/de/kontakt",
             "/contact", "/datenschutz", "/ueber-uns"]
 BAD = ("example.com", "sentry", "wix.com", "@2x", ".png", ".jpg", ".gif",
@@ -25,8 +25,8 @@ BAD = ("example.com", "sentry", "wix.com", "@2x", ".png", ".jpg", ".gif",
 
 
 def _domain(url):
-    u = re.sub(r"^https?://", "", url.lower()).lstrip("www.")
-    return u.split("/")[0]
+    u = re.sub(r"^https?://", "", url.lower()).split("/")[0]
+    return u.removeprefix("www.")
 
 
 def _clean_url(url):

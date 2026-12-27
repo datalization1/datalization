@@ -76,6 +76,10 @@ class Command(BaseCommand):
             if not phone or (r.town and r.town.lower() not in addr):
                 miss += 1
                 continue
+            # Name muss passen – sonst ist es eine andere Firma am gleichen Ort
+            if not google_places.name_matches(r.name, res.get("name", "")):
+                miss += 1
+                continue
             r.phone = phone[:40]
             if res.get("website") and not r.website:
                 r.website = res["website"][:200]

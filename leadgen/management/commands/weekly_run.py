@@ -12,6 +12,7 @@ Ablauf:
   5) Nachgereichte Kontaktdaten in bestehende Leads syncen
   6) Leads→Chancen + E-Mail-Aktivitäten, gedeckelt auf --mail-limit (nur vorbereiten)
   7) Brief-Charge: PDF für --brief-limit Firmen OHNE E-Mail (taggt + Nachfass-Aktivität)
+  7b) Lokale Lead-Liste reports/Leads_Neugruendungen.xlsx fortschreiben (update_lead_list)
   8) FC-Oftringen-Report erzeugen und (wenn konfiguriert) an den Verein mailen
   9) Digest an dich: was raus ging, was nachzufassen ist
 
@@ -258,6 +259,9 @@ class Command(BaseCommand):
             self._step(7, "Brief-Charge übersprungen (--brief-limit ≤ 0)")
             brief_out = "(keine Brief-Charge)"
 
+        self._step("7b", "Lokale Lead-Liste fortschreiben (Excel)")
+        self.lead_list = self._update_lead_list(dry)
+
         self._step(8, "FC-Oftringen-Report erzeugen + mailen")
         self._call(dry, "backfill_founded_on")
         self._fc_report(dry, today, o)
@@ -266,6 +270,21 @@ class Command(BaseCommand):
         self._digest(dry, today, o, brief_out)
 
         self.stdout.write(self.style.SUCCESS(f"\n=== Wochenlauf fertig ({today}) ==="))
+
+    def _update_lead_list(self, dry):
+        """reports/Leads_Neugruendungen.xlsx: neue Firmen anhängen, Lücken ergänzen."""
+        from leadgen.management.commands.update_lead_list import Command as LeadList
+        if dry:
+            self.stdout.write("    [dry-run] manage.py update_lead_list")
+            return None
+        self.stdout.write("    → manage.py update_lead_list")
+        try:
+            cmd = LeadList(stdout=self.stdout)
+            call_command(cmd)
+            return cmd
+        except Exception as e:  # noqa: BLE001 – Liste offen/gesperrt darf den Lauf nicht stoppen
+            self.stdout.write(self.style.ERROR(f"    Lead-Liste nicht aktualisiert: {e}"))
+            return None
 
     # ------------------------------------------------------------- FC report
     def _fc_report(self, dry, today, o):
@@ -317,6 +336,9 @@ class Command(BaseCommand):
             lines.append("Stand Datalization-Pipeline:")
             lines += [f"  {name}: {n}" for name, n in snap.items()]
             lines.append("")
+        ll = getattr(self, "lead_list", None)
+        if ll is not None:
+            lines += [f"Lead-Liste: {ll.added} neue Firmen, {ll.total} total → {ll.path}", ""]
         lines += [
             f"Brief-Charge erzeugt: {brief_out}",
             "→ Öffnen, drucken, unterschreiben, Visitenkarte beilegen, versenden.",

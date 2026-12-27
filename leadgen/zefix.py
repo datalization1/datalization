@@ -43,7 +43,14 @@ def by_uid(uid, timeout=20):
         pubs = [p for p in rec.get("sogcPub") or [] if p.get("registryOfCommerceJournalDate")]
         neu = [p for p in pubs if "(Neueintragung)" in (p.get("message") or "")]
         first = min(neu or pubs, key=lambda p: p["registryOfCommerceJournalDate"], default=None)
+        addr = rec.get("address") or {}
         return {
+            "street": addr.get("street") or "",
+            "house_number": addr.get("houseNumber") or "",
+            "zip_code": str(addr.get("swissZipCode") or ""),
+            "town": addr.get("town") or addr.get("city") or "",
+            "address_addon": addr.get("addon") or addr.get("careOf") or "",
+            "purpose": rec.get("purpose") or "",
             "name": rec.get("name", ""),
             "status": rec.get("status", ""),
             "canton": rec.get("canton", ""),

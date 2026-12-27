@@ -10,4 +10,4 @@ cd "$(dirname "$0")/.."
 # shellcheck disable=SC1091
 source .venv/bin/activate
 
-python manage.py weekly_run
+python manage.py weekly_run --no-odoo   # Leads nur lokal (seit 21.12.2026), nicht mehr nach Odoo
