@@ -572,16 +572,9 @@ section[id] { scroll-margin-top: var(--nav); }
 .ab-about{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:5vw;align-items:center}
 .ab-copy{display:grid;gap:22px;justify-items:start}
 .ab-copy p:not(.lead){font-size:17px;max-width:34em}
-.duo{position:relative;display:grid;grid-template-columns:1fr 1fr;justify-self:center;width:min(100%,580px);padding:6px 0 0}
-.duo article{display:grid;gap:9px;align-content:start;padding:clamp(18px,2.5vw,36px);background:var(--white);box-shadow:0 1px 1px rgba(46,32,12,.1),0 30px 40px -30px rgba(70,46,12,.5);will-change:transform;
-  transform:translateX(calc((1 - var(--d,1))*var(--s)*16%)) rotate(calc((1 - var(--d,1))*var(--s)*5deg))}
-.duo-a{border-radius:16px 0 0 16px} .duo-b{border-radius:0 16px 16px 0;box-shadow:inset 1px 0 0 var(--rule),0 1px 1px rgba(46,32,12,.1),0 30px 40px -30px rgba(70,46,12,.5)}
-.duo small{font-size:13px;color:var(--mute)}
-.duo h3{font-size:clamp(19px,2vw,29px);line-height:1.1;letter-spacing:-.025em}
-.duo ul{display:grid;gap:5px;margin-top:8px;font-size:17px}
-.duo li{position:relative;padding-left:16px} .duo li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--ink)}
-.duo-dot{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-8px 0 0 -11px;border-radius:50%;background:var(--dot);box-shadow:0 0 0 6px var(--white);transform:scale(calc(var(--d,1)*var(--d,1)));z-index:2}
-.duo-say{grid-column:1/-1;margin-top:18px;text-align:center;font-size:clamp(24px,2.3vw,31px);line-height:1;opacity:calc(var(--d,1)*2 - 1)}
+.ab-photo{margin:0;justify-self:center;width:min(100%,480px);display:grid;gap:14px}
+.ab-photo img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 1px 1px rgba(46,32,12,.1),0 30px 40px -30px rgba(70,46,12,.5)}
+.ab-photo figcaption{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:15px;color:var(--mute)} .ab-photo b{color:var(--ink);font-weight:600}
 /* Slogan */
 .ab-slogan{display:grid;gap:18px;justify-items:start}
 .ab-slogan .stance-big{max-width:14em;opacity:calc(.22 + var(--k,1)*.78);transform:translateX(calc((1 - var(--k,1))*-2.5vw))}
@@ -601,7 +594,6 @@ section[id] { scroll-margin-top: var(--nav); }
   .pad{left:38%;top:45%;width:min(56%,calc(78cqh*.8))}
   .ab-vis .bcard{right:3%;bottom:4%;width:clamp(124px,40cqmin,180px)}
   .ab-vals{grid-template-columns:minmax(0,1fr);gap:76px 0;margin-top:72px}
-  .duo ul{font-size:15px}
 }
 
 /* Lange Zitate auf den Zetteln (Entscheid 16.12.: Loyalität, Konfuzius, Aristoteles) kleiner, Quelle darunter */
