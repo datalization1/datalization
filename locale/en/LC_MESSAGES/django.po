@@ -6051,3 +6051,17 @@ msgstr ""
 #: web/views.py:512
 msgid "Ihre Nachricht wurde erfolgreich gesendet."
 msgstr ""
+
+#: web/templates/v3/ueber_datalization.html
+msgid ""
+"Ich bin Tihomir Danesic, Betriebsökonom (BSc FHNW) und Data Scientist (MSc "
+"HSLU). Abläufe, Zahlen und Kosten verstehe ich genauso wie Software, Daten "
+"und Schnittstellen. Darum bekommen Sie von mir keine Theoriefolien, sondern "
+"eine Lösung, die läuft. Und wenn Sie eine Frage haben, sprechen Sie direkt "
+"mit mir: Ich habe Ihr System gebaut und kenne es."
+msgstr ""
+"I'm Tihomir Danesic, business economist (BSc FHNW) and data scientist (MSc "
+"HSLU). I understand processes, figures and costs just as well as software, "
+"data and interfaces. So what you get from me is not a set of theory slides "
+"but a solution that works. And when you have a question, you talk directly "
+"to me: I built your system and I know it."
