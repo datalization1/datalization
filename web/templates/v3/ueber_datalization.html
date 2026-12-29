@@ -43,7 +43,7 @@
 </section>
 <div class="sp-intro"></div>
 
-{# Zwei Ausbildungen, eine Person. Die Karten sind dekorativ, ihr Inhalt steht im Absatz daneben. #}
+{# Die Firma im Text, daneben die Person dahinter (einziges Foto von Tihomir auf der Website). #}
 <section class="sp-sec paper">
   <div class="ab-about">
     <div class="ab-copy">
@@ -51,12 +51,10 @@
       <p class="lead">{% blocktrans trimmed %}Datalization wurde 2025 gegründet, mit einem klaren Fokus: kleine Betriebe digital so aufzustellen, dass der Alltag leichter wird. Weniger Doppelarbeit, saubere Daten, ein System statt fünf Programme – und Technik, die zum Betrieb passt, nicht umgekehrt.{% endblocktrans %}</p>
       <p>{% blocktrans trimmed %}Dahinter steht Tihomir Danesic, Betriebsökonom (BSc FHNW) und Data Scientist (MSc HSLU). Er verbindet das Betriebswirtschaftliche – Abläufe, Zahlen, Kosten-Nutzen – mit dem Technischen: Software, Daten, Schnittstellen. So entstehen keine Theoriefolien, sondern eine Lösung, die läuft – und eine Ansprechperson, die Ihr System kennt, weil sie es gebaut hat.{% endblocktrans %}</p>
     </div>
-    <div class="duo" aria-hidden="true">
-      <article class="duo-a" style="--s:-1"><small>{% trans "BSc FHNW" %}</small><h3>{% trans "Betriebsökonom" %}</h3><ul><li>{% trans "Abläufe" %}</li><li>{% trans "Zahlen" %}</li><li>{% trans "Kosten-Nutzen" %}</li></ul></article>
-      <article class="duo-b" style="--s:1"><small>{% trans "MSc HSLU" %}</small><h3>{% trans "Data Scientist" %}</h3><ul><li>{% trans "Software" %}</li><li>{% trans "Daten" %}</li><li>{% trans "Schnittstellen" %}</li></ul></article>
-      <i class="duo-dot"></i>
-      <p class="hand duo-say">{% trans "Eine Person für beides." %}</p>
-    </div>
+    <figure class="ab-photo">
+      <img src="{% static 'v3/img/tihomir-danesic.webp' %}" alt="{% if LANGUAGE_CODE == 'de' %}Tihomir Danesic jongliert mit Handy, Maus und Notizbuch, dahinter ein Laptop mit Odoo{% else %}Tihomir Danesic juggling a phone, a mouse and a notebook, with a laptop running Odoo behind him{% endif %}" width="1200" height="1500" loading="lazy">
+      <figcaption><b>Tihomir Danesic</b>{% if LANGUAGE_CODE == 'de' %}Gründer · Bild mit KI gestaltet{% else %}Founder · Image created with AI{% endif %}</figcaption>
+    </figure>
   </div>
 </section>
 
