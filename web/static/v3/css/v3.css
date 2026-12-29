@@ -141,7 +141,7 @@ section[id] { scroll-margin-top: var(--nav); }
    Ab hier: Stilblöcke des Prototyps in Originalreihenfolge (Startseite, Unterseiten,
    Textseiten, Abstände). Nicht übernommen: Kopf-Grundstile, Menü, Fusszeile (siehe oben).
    ===================================================================== */
-.hero{position:relative;height:calc(var(--vh)*360)}
+.hero{position:relative;height:calc(var(--vh)*220)}
 .hero-stage{position:sticky;top:var(--nav);height:calc(var(--vh)*100 - var(--nav));overflow:hidden}
 .hero-copy{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,27vw);gap:4vw;align-items:center;padding:calc(var(--vh)*3) var(--gut) calc(var(--vh)*10)}
 .slogan{font-size:clamp(56px,min(12.4vw,calc(var(--vh)*25)),220px);line-height:.9;letter-spacing:-.055em;font-weight:700}
