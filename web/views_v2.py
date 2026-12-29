@@ -192,6 +192,7 @@ def v2_odoo_partner(request):
 
 def v2_ueber_datalization(request):
     return _render(request, "ueber_datalization.html", {
+        "active": "ueber",
         "show_foto": _flag(request, "foto"),
     })
 

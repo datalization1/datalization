@@ -16,7 +16,7 @@
     <div>
       <div class="crumb"><span class="dot" aria-hidden="true"></span><a href="{% url 'v2:home' %}">{% trans "Startseite" %}</a><span aria-hidden="true">/</span><a href="{% url 'v2:odoo' %}">Odoo</a><span aria-hidden="true">/</span><span>{% trans "Im Vergleich" %}</span></div>
       <h1>{% trans "Odoo im Vergleich" %}</h1>
-      <p>{% blocktrans trimmed %}Für einen Kleinbetrieb gibt es grob drei Wege, Abläufe zu digitalisieren. Jeder hat seine Berechtigung – und seine Grenzen. Hier der ehrliche Überblick.{% endblocktrans %}</p>
+      <p>{% blocktrans trimmed %}Für ein KMU gibt es grob drei Wege, Abläufe zu digitalisieren. Jeder hat seine Berechtigung – und seine Grenzen. Hier der ehrliche Überblick.{% endblocktrans %}</p>
       {% include 'v2/partials/odoo_subnav.html' %}
     </div>
   </div>
@@ -34,7 +34,7 @@
       <article class="card reveal">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"></path><path d="M3 21h18M9 21v-6h6v6"></path></svg></div>
         <h3>{% trans "Grosse Standard-ERPs" %}</h3>
-        <p>{% blocktrans trimmed %}Mächtig und für Konzerne gemacht. Aber: teuer, überdimensioniert für einen Kleinbetrieb, mit langer Einführung und Beraterheeren. Sie zahlen für Funktionen, die Sie nie brauchen.{% endblocktrans %}</p>
+        <p>{% blocktrans trimmed %}Mächtig und für Konzerne gemacht. Aber: teuer, überdimensioniert für ein KMU, mit langer Einführung und Beraterheeren. Sie zahlen für Funktionen, die Sie nie brauchen.{% endblocktrans %}</p>
       </article>
       <article class="card reveal">
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5M13 4l-2 16"></path></svg></div>
@@ -47,7 +47,7 @@
       <span class="vmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
       <div>
         <h3>{% trans "Odoo: der Mittelweg" %}</h3>
-        <p>{% blocktrans trimmed %}Ein bewährter Standard, der zu Ihrem Betrieb passt – bezahlbar, in Wochen statt Monaten eingeführt, modular erweiterbar und ohne Abhängigkeit von einem einzelnen Produkt oder Entwickler. Für kleine Betriebe meist die beste Balance aus Kosten, Aufwand und Flexibilität.{% endblocktrans %}</p>
+        <p>{% blocktrans trimmed %}Ein bewährter Standard, der zu Ihrem Betrieb passt – bezahlbar, in Wochen statt Monaten eingeführt, modular erweiterbar und ohne Abhängigkeit von einem einzelnen Produkt oder Entwickler. Für KMU meist die beste Balance aus Kosten, Aufwand und Flexibilität.{% endblocktrans %}</p>
       </div>
     </div>
   </div>
@@ -101,7 +101,7 @@
             <td>{% trans "Den allerersten Start" %}</td>
             <td>{% trans "Konzerne" %}</td>
             <td>{% trans "Spezialfälle" %}</td>
-            <td class="col-odoo">{% trans "Kleinbetriebe" %}</td>
+            <td class="col-odoo">{% trans "KMU" %}</td>
           </tr>
         </tbody>
       </table>
