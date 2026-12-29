@@ -2295,3 +2295,12 @@ msgstr ""
 
 msgid "Ihre Nachricht wurde erfolgreich gesendet."
 msgstr ""
+
+#: web/templates/v3/ueber_datalization.html
+msgid ""
+"Ich bin Tihomir Danesic, Betriebsökonom (BSc FHNW) und Data Scientist (MSc "
+"HSLU). Abläufe, Zahlen und Kosten verstehe ich genauso wie Software, Daten "
+"und Schnittstellen. Darum bekommen Sie von mir keine Theoriefolien, sondern "
+"eine Lösung, die läuft. Und wenn Sie eine Frage haben, sprechen Sie direkt "
+"mit mir: Ich habe Ihr System gebaut und kenne es."
+msgstr ""
