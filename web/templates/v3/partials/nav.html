@@ -27,6 +27,7 @@
     </span>
     <a href="{% url 'v2:monekey' %}"{% if active == 'monekey' %} aria-current="page"{% endif %}>Monekey</a>
     <a href="{% url 'v2:data_analytics' %}"{% if active == 'data_analytics' %} aria-current="page"{% endif %}>{% if LANGUAGE_CODE == 'de' %}Daten &amp; Analyse{% else %}Data &amp; Analytics{% endif %}</a>
+    <a href="{% url 'v2:ueber_datalization' %}"{% if active == 'ueber' %} aria-current="page"{% endif %}>{% if LANGUAGE_CODE == 'de' %}Über Datalization{% else %}About Datalization{% endif %}</a>
     {# Sprachumschalter im aufgeklappten Handy-Menü (schmale Bildschirme) #}
     <span class="lang-m">
       <a class="{% if LANGUAGE_CODE == 'de' %}on{% endif %}" href="{% alt_url 'de' %}" lang="de">Deutsch</a>

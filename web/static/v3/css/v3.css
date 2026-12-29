@@ -90,7 +90,10 @@ section[id] { scroll-margin-top: var(--nav); }
 .menu-btn { display: none; width: 44px; height: 44px; margin-right: -10px; place-items: center; background: none; border: 0; color: var(--white); cursor: pointer; }
 .menu-btn i { display: block; width: 22px; height: 14px; border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; position: relative; }
 .menu-btn i::before { content: ""; position: absolute; left: 0; right: 0; top: 4px; border-top: 2px solid currentColor; }
-@media (max-width: 1000px) and (min-width: 761px) { .nav { gap: 20px; } .nav nav { gap: 18px; } }
+.nav nav > a, .has-sub > a { white-space: nowrap; }
+/* Fünf Menüpunkte: auf kleinen Laptops und Tablets enger, damit nichts umbricht */
+@media (max-width: 1160px) and (min-width: 761px) { .nav { gap: 20px; } .nav nav { gap: 18px; } .btn-sm .long { display: none; } .btn-sm .short { display: inline; } }
+@media (max-width: 985px) and (min-width: 761px) { .nav { gap: 14px; } .nav nav { gap: 14px; font-size: 14px; } .nav > .brand .word { display: none; } }
 @media (max-width: 760px) {
   .nav { gap: 10px; }
   .menu-btn { display: grid; }

@@ -1987,11 +1987,11 @@ msgstr "Typical timeframe"
 #: web/templates/v2/odoo_einfuehrung.html:50
 #: web/templates/v3/odoo_einfuehrung.html:54
 msgid ""
-"Eine Einführung dauert bei kleinen Betrieben meist Wochen, nicht Monate – "
-"abhängig vom Umfang. Den genauen Rahmen halten wir in der Offerte fest."
+"Eine Einführung dauert bei KMU meist Wochen, nicht Monate – abhängig vom "
+"Umfang. Den genauen Rahmen halten wir in der Offerte fest."
 msgstr ""
-"For small businesses an implementation usually takes weeks, not months – "
-"depending on the scope. We set out the exact timeframe in the quote."
+"For SMEs an implementation usually takes weeks, not months – depending on "
+"the scope. We set out the exact timeframe in the quote."
 
 #: web/templates/v2/odoo_einfuehrung.html:58
 #: web/templates/v3/odoo_einfuehrung.html:62
@@ -2297,15 +2297,15 @@ msgstr "Your Odoo partner in the Zofingen region"
 #: web/templates/v2/odoo_partner_zofingen.html:16
 #: web/templates/v3/odoo_partner_zofingen.html:20
 msgid ""
-"Geschäftssoftware einführen heisst zusammenarbeiten – und das geht am besten "
-"in der Nähe. Datalization begleitet kleine Betriebe in Zofingen, Olten, "
-"Sursee, Langenthal und im ganzen Aargau bei der Einführung und Betreuung von "
-"Odoo: vor Ort bei Ihnen, nicht nur per Videocall."
+"Geschäftssoftware einführen heisst zusammenarbeiten – und das geht am "
+"besten in der Nähe. Datalization begleitet KMU in Zofingen, Olten, Sursee, "
+"Langenthal und im ganzen Aargau bei der Einführung und Betreuung von Odoo: "
+"vor Ort bei Ihnen, nicht nur per Videocall."
 msgstr ""
 "Introducing business software means working together – and that works best "
-"nearby. Datalization supports small businesses in Zofingen, Olten, Sursee, "
-"Langenthal and across Aargau with implementing and supporting Odoo: on site "
-"with you, not just by video call."
+"nearby. Datalization supports SMEs in Zofingen, Olten, Sursee, Langenthal "
+"and across Aargau with implementing and supporting Odoo: on site with you, "
+"not just by video call."
 
 #: web/templates/v2/odoo_partner_zofingen.html:23
 #: web/templates/v3/odoo_partner_zofingen.html:27
@@ -2376,12 +2376,11 @@ msgstr "Compared"
 #: web/templates/v2/odoo_vergleich.html:15
 #: web/templates/v3/odoo_vergleich.html:19
 msgid ""
-"Für einen Kleinbetrieb gibt es grob drei Wege, Abläufe zu digitalisieren. "
-"Jeder hat seine Berechtigung – und seine Grenzen. Hier der ehrliche "
-"Überblick."
+"Für ein KMU gibt es grob drei Wege, Abläufe zu digitalisieren. Jeder hat "
+"seine Berechtigung – und seine Grenzen. Hier der ehrliche Überblick."
 msgstr ""
-"For a small business there are roughly three ways to digitalize processes. "
-"Each has its place – and its limits. Here's the honest overview."
+"For an SME there are roughly three ways to digitalize processes. Each has "
+"its place – and its limits. Here's the honest overview."
 
 #: web/templates/v2/odoo_vergleich.html:23
 #: web/templates/v3/odoo_vergleich.html:27
@@ -2414,13 +2413,13 @@ msgstr "Large standard ERPs"
 #: web/templates/v2/odoo_vergleich.html:33
 #: web/templates/v3/odoo_vergleich.html:37
 msgid ""
-"Mächtig und für Konzerne gemacht. Aber: teuer, überdimensioniert für einen "
-"Kleinbetrieb, mit langer Einführung und Beraterheeren. Sie zahlen für "
-"Funktionen, die Sie nie brauchen."
+"Mächtig und für Konzerne gemacht. Aber: teuer, überdimensioniert für ein "
+"KMU, mit langer Einführung und Beraterheeren. Sie zahlen für Funktionen, "
+"die Sie nie brauchen."
 msgstr ""
-"Powerful and built for large corporations. But: expensive, oversized for a "
-"small business, with a long rollout and armies of consultants. You pay for "
-"features you'll never use."
+"Powerful and built for large corporations. But: expensive, oversized for an "
+"SME, with a long rollout and armies of consultants. You pay for features "
+"you'll never use."
 
 #: web/templates/v2/odoo_vergleich.html:37
 #: web/templates/v2/odoo_vergleich.html:62
@@ -2450,12 +2449,12 @@ msgstr "Odoo: the middle ground"
 msgid ""
 "Ein bewährter Standard, der zu Ihrem Betrieb passt – bezahlbar, in Wochen "
 "statt Monaten eingeführt, modular erweiterbar und ohne Abhängigkeit von "
-"einem einzelnen Produkt oder Entwickler. Für kleine Betriebe meist die beste "
-"Balance aus Kosten, Aufwand und Flexibilität."
+"einem einzelnen Produkt oder Entwickler. Für KMU meist die beste Balance "
+"aus Kosten, Aufwand und Flexibilität."
 msgstr ""
-"A proven standard that fits your business – affordable, implemented in weeks "
-"rather than months, modular and without dependence on a single product or "
-"developer. For small businesses usually the best balance of cost, effort and "
+"A proven standard that fits your business – affordable, implemented in "
+"weeks rather than months, modular and without dependence on a single "
+"product or developer. For SMEs usually the best balance of cost, effort and "
 "flexibility."
 
 #: web/templates/v2/odoo_vergleich.html:54
@@ -2592,8 +2591,8 @@ msgstr "Special cases"
 
 #: web/templates/v2/odoo_vergleich.html:100
 #: web/templates/v3/odoo_vergleich.html:104
-msgid "Kleinbetriebe"
-msgstr "Small businesses"
+msgid "KMU"
+msgstr "SMEs"
 
 #: web/templates/v2/odoo_vergleich.html:113
 #: web/templates/v3/odoo_vergleich.html:117
@@ -2634,13 +2633,13 @@ msgstr "One system instead of five"
 
 #: web/templates/v2/odoo_wieso.html:24 web/templates/v3/odoo_wieso.html:28
 msgid ""
-"Viele Kleinbetriebe tippen dieselbe Information mehrfach: einmal in die "
+"Viele KMU tippen dieselbe Information mehrfach: einmal in die "
 "Offerten-Software, einmal in die Buchhaltung, einmal in eine Excel-Liste. "
 "Jede Doppelerfassung kostet Zeit und erzeugt Fehler. In Odoo hängt alles "
 "zusammen – was Sie einmal erfassen, ist überall verfügbar."
 msgstr ""
-"Many small businesses type the same information several times: once into the "
-"quoting software, once into the accounting, once into an Excel list. Every "
+"Many SMEs type the same information several times: once into the quoting "
+"software, once into the accounting, once into an Excel list. Every "
 "duplicate entry costs time and creates errors. In Odoo everything is "
 "connected – what you enter once is available everywhere."
 
@@ -2790,8 +2789,8 @@ msgstr ""
 "call."
 
 #: web/templates/v2/odoo_wieso.html:167 web/templates/v3/odoo_wieso.html:171
-msgid "Ist Odoo auch für kleine Betriebe sinnvoll?"
-msgstr "Does Odoo make sense for small businesses too?"
+msgid "Ist Odoo auch für kleinere KMU sinnvoll?"
+msgstr "Does Odoo make sense for smaller SMEs too?"
 
 #: web/templates/v2/odoo_wieso.html:167 web/templates/v3/odoo_wieso.html:171
 msgid ""
@@ -2861,8 +2860,8 @@ msgstr ""
 
 #: web/templates/v2/seo_buchhaltung.html:22
 #: web/templates/v3/seo_buchhaltung.html:26
-msgid "Was eine Buchhaltungssoftware für kleine Betriebe leisten muss"
-msgstr "What accounting software for small companies has to deliver"
+msgid "Was eine Buchhaltungssoftware für KMU leisten muss"
+msgstr "What accounting software for SMEs has to deliver"
 
 #: web/templates/v2/seo_buchhaltung.html:26
 #: web/templates/v3/seo_buchhaltung.html:30
@@ -3017,18 +3016,18 @@ msgstr "Business software for SMEs – one system instead of five programs."
 #: web/templates/v2/seo_erp_kmu.html:15 web/templates/v3/seo_erp_kmu.html:19
 msgid ""
 "Ein Programm für Offerten, eines für die Buchhaltung, Excel fürs Lager: "
-"Viele kleine Betriebe jonglieren mehrere Werkzeuge, die nicht "
-"zusammenpassen. Eine gute Geschäftssoftware bringt alles in ein System – "
-"weniger Doppelarbeit, weniger Fehler, mehr Überblick."
+"Viele KMU jonglieren mehrere Werkzeuge, die nicht zusammenpassen. Eine gute "
+"Geschäftssoftware bringt alles in ein System – weniger Doppelarbeit, "
+"weniger Fehler, mehr Überblick."
 msgstr ""
 "One program for quotes, one for accounting, Excel for the warehouse: many "
-"small companies juggle several tools that don't fit together. Good business "
-"software brings everything into one system – less duplicate work, fewer "
-"errors, more overview."
+"SMEs juggle several tools that don't fit together. Good business software "
+"brings everything into one system – less duplicate work, fewer errors, more "
+"overview."
 
 #: web/templates/v2/seo_erp_kmu.html:22 web/templates/v3/seo_erp_kmu.html:26
-msgid "Was eine Geschäftssoftware für kleine Betriebe können muss"
-msgstr "What business software for small companies has to do"
+msgid "Was eine Geschäftssoftware für KMU können muss"
+msgstr "What business software for SMEs has to do"
 
 #: web/templates/v2/seo_erp_kmu.html:26 web/templates/v3/seo_erp_kmu.html:30
 msgid "Alles in einem System"
@@ -3684,8 +3683,8 @@ msgstr "About Datalization"
 
 #: web/templates/v2/ueber_datalization.html:16
 #: web/templates/v3/ueber_datalization.html:17
-msgid "Digitalisierung, die kleinen Betrieben wirklich hilft."
-msgstr "Digitalization that genuinely helps small companies."
+msgid "Digitalisierung, die KMU wirklich hilft."
+msgstr "Digitalization that genuinely helps SMEs."
 
 #: web/templates/v2/ueber_datalization.html:17
 msgid ""
@@ -3710,15 +3709,15 @@ msgstr "A laptop and coffee on a wooden table in warm light"
 #: web/templates/v2/ueber_datalization.html:36
 #: web/templates/v3/ueber_datalization.html:51
 msgid ""
-"Datalization wurde 2025 gegründet, mit einem klaren Fokus: kleine Betriebe "
-"digital so aufzustellen, dass der Alltag leichter wird. Weniger "
-"Doppelarbeit, saubere Daten, ein System statt fünf Programme – und Technik, "
-"die zum Betrieb passt, nicht umgekehrt."
+"Datalization wurde 2025 gegründet, mit einem klaren Fokus: KMU digital so "
+"aufzustellen, dass der Alltag leichter wird. Weniger Doppelarbeit, saubere "
+"Daten, ein System statt fünf Programme – und Technik, die zum Betrieb "
+"passt, nicht umgekehrt."
 msgstr ""
-"Datalization was founded in 2025 with a clear focus: to set up small "
-"companies digitally so that daily work gets easier. Less duplicate work, "
-"clean data, one system instead of five programs – and technology that fits "
-"the business, not the other way around."
+"Datalization was founded in 2025 with a clear focus: to set up SMEs "
+"digitally so that daily work gets easier. Less duplicate work, clean data, "
+"one system instead of five programs – and technology that fits the "
+"business, not the other way around."
 
 #: web/templates/v2/ueber_datalization.html:37
 msgid ""
@@ -5525,10 +5524,10 @@ msgstr "Affordable and transparent"
 #: web/templates/v3/seo_erp_kmu.html:51
 msgid ""
 "Vor jedem Projekt eine transparente Offerte – kein Konzern-ERP mit "
-"Funktionen und Kosten, die ein Kleinbetrieb nie braucht."
+"Funktionen und Kosten, die ein KMU nie braucht."
 msgstr ""
-"A transparent quote before every project – not a corporate ERP with features "
-"and costs a small company never needs."
+"A transparent quote before every project – not a corporate ERP with "
+"features and costs an SME never needs."
 
 #: web/templates/v3/seo_erp_kmu.html:65
 msgid "Unsere Lösung: Odoo"
@@ -5538,16 +5537,16 @@ msgstr "Our solution: Odoo"
 msgid ""
 "Als Geschäftssoftware setzen wir auf Odoo – ein etablierter Standard, mit "
 "dem weltweit Millionen von Betrieben arbeiten, richtig dimensioniert für "
-"einen Kleinbetrieb. Verkauf, Einkauf, Lager, Projekte, Rechnungen und "
-"Buchhaltung in einem System, modular erweiterbar und ohne Abhängigkeit von "
-"einem einzelnen Produkt. Die Einführung begleiten wir persönlich – von der "
-"Datenübernahme bis zur Schulung."
+"ein KMU. Verkauf, Einkauf, Lager, Projekte, Rechnungen und Buchhaltung in "
+"einem System, modular erweiterbar und ohne Abhängigkeit von einem einzelnen "
+"Produkt. Die Einführung begleiten wir persönlich – von der Datenübernahme "
+"bis zur Schulung."
 msgstr ""
 "As business software we rely on Odoo – an established standard used by "
-"millions of companies worldwide, sized right for a small business. Sales, "
-"purchasing, inventory, projects, invoices and accounting in one system, "
-"modular and without dependence on a single product. We handle the "
-"implementation personally – from data migration to training."
+"millions of companies worldwide, sized right for an SME. Sales, purchasing, "
+"inventory, projects, invoices and accounting in one system, modular and "
+"without dependence on a single product. We handle the implementation "
+"personally – from data migration to training."
 
 #: web/templates/v3/seo_erp_kmu.html:78
 msgid ""
@@ -5600,15 +5599,15 @@ msgstr "Your Odoo partner in Olten: ERP implementation, data migration and suppo
 
 #: web/templates/v3/seo_olten.html:19
 msgid ""
-"Olten liegt mitten im Mittelland – und genau hier begleiten wir kleine "
-"Betriebe bei der Einführung von Odoo. Statt anonymem Support aus der Ferne "
-"arbeiten wir vor Ort mit Ihnen: Wir sehen, wie Ihr Betrieb wirklich läuft, "
-"und bauen die Lösung, die dazu passt."
+"Olten liegt mitten im Mittelland – und genau hier begleiten wir KMU bei der "
+"Einführung von Odoo. Statt anonymem Support aus der Ferne arbeiten wir vor "
+"Ort mit Ihnen: Wir sehen, wie Ihr Betrieb wirklich läuft, und bauen die "
+"Lösung, die dazu passt."
 msgstr ""
 "Olten sits right in the heart of the Swiss Mittelland – and this is exactly "
-"where we support small companies in rolling out Odoo. Instead of anonymous "
-"support from afar, we work with you on site: we see how your business really "
-"runs and build the solution that fits."
+"where we support SMEs in rolling out Odoo. Instead of anonymous support "
+"from afar, we work with you on site: we see how your business really runs "
+"and build the solution that fits."
 
 #: web/templates/v3/seo_olten.html:31
 msgid ""
@@ -5846,15 +5845,15 @@ msgstr "Datalization sets up SMEs digitally so daily work gets easier: one syste
 
 #: web/templates/v3/ueber_datalization.html:19
 msgid ""
-"Datalization stellt kleine Betriebe digital so auf, dass der Alltag leichter "
-"wird – nicht komplizierter. Ein System statt fünf, ein Ansprechpartner, ein "
-"klarer Preis. Dahinter steht eine Person, die Ihre Lösung selbst baut und "
-"weiss, wie sie funktioniert."
+"Datalization stellt KMU digital so auf, dass der Alltag leichter wird – "
+"nicht komplizierter. Ein System statt fünf, ein Ansprechpartner, ein klarer "
+"Preis. Dahinter steht eine Person, die Ihre Lösung selbst baut und weiss, "
+"wie sie funktioniert."
 msgstr ""
-"Datalization sets up small companies digitally so that daily work gets "
-"easier – not more complicated. One system instead of five, one contact, one "
-"clear price. Behind it stands a person who builds your solution personally "
-"and knows how it works."
+"Datalization sets up SMEs digitally so that daily work gets easier – not "
+"more complicated. One system instead of five, one contact, one clear price. "
+"Behind it stands a person who builds your solution personally and knows how "
+"it works."
 
 #: web/templates/v3/ueber_datalization.html:22
 #: web/templates/v3/ueber_datalization.html:33
