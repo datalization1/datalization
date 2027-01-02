@@ -283,14 +283,19 @@ def v2_kontakt(request):
             except Exception:
                 logger.warning("Odoo-Push der Kontaktanfrage %s fehlgeschlagen", msg.pk, exc_info=True)
 
-        messages.success(request, "Ihre Nachricht wurde erfolgreich gesendet." if request.LANGUAGE_CODE == "de"
-                         else "Your message was sent successfully.")
-        request.session["ads_conversion"] = "contact"   # Conversion auf der Folgeseite
-        return _redirect(request, "kontakt")
+        # Eigene Danke-Seite (eigene URL) – für Google-Ads-Conversion-Tracking.
+        request.session["ads_conversion"] = "contact"
+        return _redirect(request, "kontakt_thanks")
 
     messages.error(request, "Bitte prüfen Sie Ihre Eingaben." if request.LANGUAGE_CODE == "de"
                    else "Please check your input.")
     return _render(request, "kontakt.html", web_views._contact_context(request, form))
+
+
+def v2_kontakt_thanks(request):
+    """Danke-Seite nach erfolgreicher Kontaktanfrage (eigene URL für die
+    Google-Ads-Conversion). Erreichbar unter /de/kontakt/danke/ bzw. /en/…."""
+    return _render(request, "kontakt_thanks.html", {"active": "kontakt"})
 
 
 # ---------------------------------------------------------------------------

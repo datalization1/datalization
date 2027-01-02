@@ -32,6 +32,7 @@ urlpatterns = [
     path("odoo-handwerk-gewerbe/", views_v2.v2_seo_handwerk, name="seo_handwerk"),
     path("odoo-partner-olten/", views_v2.v2_seo_olten, name="seo_olten"),
     path("kontakt/", views_v2.v2_kontakt, name="kontakt"),
+    path("kontakt/danke/", views_v2.v2_kontakt_thanks, name="kontakt_thanks"),
     path("booking/", views_v2.v2_booking, name="booking"),
     path("booking/submit/", views_v2.v2_booking_submit, name="booking_submit"),
     path("termin/danke/", views_v2.v2_booking_thanks, name="booking_thanks"),

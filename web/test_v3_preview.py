@@ -22,7 +22,7 @@ SCENE_PAGES = {"home": "home", "odoo": "odoo", "it_fuer_kmu": "it", "monekey": "
 @NO_MANIFEST
 class V3LiveTests(TestCase):
     def test_24_pages(self):
-        self.assertEqual(len(PAGES), 24)
+        self.assertEqual(len(PAGES), 25)
 
     def test_all_pages_200_v3_and_indexable_de_en(self):
         for name in PAGES:
@@ -33,7 +33,7 @@ class V3LiveTests(TestCase):
                 resp = self.client.get(url)
                 self.assertEqual(resp.status_code, 200, f"{name} [{lang}]")
                 self.assertContains(resp, "v3/css/v3.css", msg_prefix=f"{name} [{lang}]")
-                if name == "booking_thanks":
+                if name in ("booking_thanks", "kontakt_thanks"):
                     self.assertContains(resp, 'name="robots" content="noindex')
                 else:
                     self.assertNotContains(resp, 'name="robots"', msg_prefix=f"{name} [{lang}]")
@@ -169,6 +169,26 @@ class V3LiveTests(TestCase):
             again = self.client.get(reverse("v2:booking_thanks"))
             self.assertContains(again, 'KIND = ""')
 
+    def test_contact_redirects_to_thanks_page_with_conversion_once(self):
+        from unittest.mock import patch
+        from django.test import override_settings
+        data = {"first_name": "E", "last_name": "B", "email": "e@example.com", "service": "Odoo", "website": ""}
+        for lang in ("de", "en"):
+            with translation.override(lang):
+                contact, thanks = reverse("v2:kontakt"), reverse("v2:kontakt_thanks")
+            self.assertEqual(thanks, f"/{lang}/kontakt/danke/")
+            with override_settings(DEBUG=False, GOOGLE_TAG_ID="GTM-TEST123", TURNSTILE_ENABLED=False,
+                                   EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend"), \
+                    patch("web.views._validate_turnstile", return_value=True), \
+                    patch("web.views.CONTACT_FORM_MIN_SECONDS", 0):
+                token = self.client.get(contact).context["contact_form_token"]
+                resp = self.client.post(contact, {**data, "message": f"Wir brauchen Hilfe bei der Einrichtung ({lang}).",
+                                                  "contact_form_token": token}, follow=True)
+                self.assertRedirects(resp, thanks)
+                self.assertContains(resp, 'KIND = "contact"')
+                self.assertContains(resp, "noindex")
+                self.assertContains(self.client.get(thanks), 'KIND = ""')
+
     def test_privacy_policy_mentions_google_ads(self):
         for lang, needle in (("de", "Google Ads und Conversion-Tracking"), ("en", "Google Ads and conversion tracking")):
             with translation.override(lang):
@@ -250,10 +270,10 @@ class V3LiveTests(TestCase):
 
     def test_sitemap_lists_every_content_page(self):
         """Alle Inhaltsseiten stehen in der Sitemap (die drei IT-Seiten fehlten bis 21.12.2026).
-        Ausgenommen: Formular- und Danke-Seite."""
+        Ausgenommen: Formular- und Danke-Seiten."""
         sm = self.client.get("/sitemap.xml").content.decode()
         for name in PAGES:
-            if name in ("booking", "booking_thanks"):
+            if name in ("booking", "booking_thanks", "kontakt_thanks"):
                 continue
             for lang in ("de", "en"):
                 with translation.override(lang):

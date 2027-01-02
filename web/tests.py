@@ -101,7 +101,7 @@ class ContactFormProtectionTests(TestCase):
         url = self._url()
         response = self.client.post(url, self._payload(url))
         self.assertEqual(response.status_code, 302)
-        self.assertEqual(response["Location"], url)
+        self.assertEqual(response["Location"], f"{url}danke/")
         self.assertEqual(ContactMessage.objects.count(), 1)
         self.assertEqual(len(mail.outbox), 2)   # Eingangsmail + Bestätigung
 
