@@ -38,6 +38,12 @@ class V3LiveTests(TestCase):
                 else:
                     self.assertNotContains(resp, 'name="robots"', msg_prefix=f"{name} [{lang}]")
 
+    def test_root_redirect_keeps_click_id(self):
+        for src, dst in {"/": "/de/", "/?gclid=abc&utm_source=google": "/de/?gclid=abc&utm_source=google"}.items():
+            resp = self.client.get(src)
+            self.assertEqual(resp.status_code, 301)
+            self.assertEqual(resp["Location"], dst)
+
     def test_old_preview_urls_redirect_permanently(self):
         cases = {"/de/v3/": "/de/", "/en/v3/": "/en/", "/de/v3/odoo/": "/de/odoo/",
                  "/en/v3/it-support-microsoft-365/": "/en/it-support-microsoft-365/",

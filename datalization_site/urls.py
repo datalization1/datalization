@@ -185,8 +185,12 @@ def site_webmanifest(_):
 # damit Google die /de/-Startseite eindeutig als kanonisch konsolidiert.
 # Ein 301 muss stabil sein -> feste Standardsprache statt der je Request
 # wechselnden get_language()-Fassung verwenden.
+# Query-String bleibt erhalten, sonst gehen Google-Click-ID (gclid) und UTM-Angaben verloren.
 def redirect_to_lang_root(request):
-    return redirect(f"/{settings.LANGUAGE_CODE}/", permanent=True)
+    target = f"/{settings.LANGUAGE_CODE}/"
+    if request.META.get("QUERY_STRING"):
+        target += "?" + request.META["QUERY_STRING"]
+    return redirect(target, permanent=True)
 
 
 # Alte /v2/-Vorschaulinks und /cases/<slug>/ dauerhaft auf den neuen Root
